@@ -1,0 +1,102 @@
+{
+  "n_rows_raw": 22929,
+  "n_cols_raw": 178,
+  "duplicates_raw": 0,
+  "n_rows_after_min_filter": 12848,
+  "goalkeepers_excluded": 959,
+  "n_players_final": 11889,
+  "seasons": [
+    1718,
+    1819,
+    1920,
+    2021,
+    2122,
+    2223,
+    2324,
+    2425
+  ],
+  "n_seasons": 8,
+  "leagues": {
+    "ESP-La Liga": 2505,
+    "ITA-Serie A": 2494,
+    "ENG-Premier League": 2449,
+    "FRA-Ligue 1": 2332,
+    "GER-Bundesliga": 2109
+  },
+  "n_tactical_features": 36,
+  "pillars": {
+    "Création & Finition": 7,
+    "Progression & Percussion": 7,
+    "Passes & Distribution": 8,
+    "Occupation Spatiale (Touches)": 4,
+    "Activité Défensive & Duels": 10
+  },
+  "tactical_features": [
+    "Expected_npxG_p90",
+    "Expected_xAG_p90",
+    "Standard_Sh/90",
+    "Standard_SoT%",
+    "SCA_SCA_p90",
+    "PPA__p90",
+    "CrsPA__p90",
+    "Progression_PrgC_p90",
+    "Progression_PrgP_p90",
+    "Progression_PrgR_p90",
+    "Carries_1/3_p90",
+    "Carries_CPA_p90",
+    "Take-Ons_Att_p90",
+    "Take-Ons_Succ%",
+    "Total_Cmp_p90",
+    "Total_Cmp%",
+    "Long_Att_p90",
+    "Long_Cmp%",
+    "1/3__p90",
+    "Pass Types_Crs_p90",
+    "Pass Types_Sw_p90",
+    "Pass Types_TB_p90",
+    "Touches_Def 3rd_p90",
+    "Touches_Mid 3rd_p90",
+    "Touches_Att 3rd_p90",
+    "Touches_Att Pen_p90",
+    "Tkl_Def 3rd_p90",
+    "Tkl_Mid 3rd_p90",
+    "Tkl_Att 3rd_p90",
+    "Challenges_Tkl%",
+    "Int__p90",
+    "Blocks_Blocks_p90",
+    "Clr__p90",
+    "Performance_Recov_p90",
+    "Aerial Duels_Won_p90",
+    "Aerial Duels_Won%"
+  ],
+  "outliers_winsorized_cells": 3281,
+  "missing_pct_before_imputation": {
+    "Standard_SoT%": 0.387,
+    "Take-Ons_Succ%": 0.866,
+    "Challenges_Tkl%": 0.008,
+    "Aerial Duels_Won%": 0.017
+  },
+  "pairs_corr_ge_095": [],
+  "pairs_corr_090_095": [
+    [
+      "Total_Cmp_p90",
+      "Touches_Mid 3rd_p90",
+      0.9089
+    ]
+  ],
+  "max_pairwise_abs_corr": 0.9089,
+  "n_teams_seasons": 780,
+  "team_indices_check": {
+    "tkl_att_3rd_p90_mean": 0.1966,
+    "tkl_mid_3rd_p90_mean": 0.6479,
+    "tkl_def_3rd_p90_mean": 0.7898,
+    "pressing_by_league_mean": {
+      "ENG-Premier League": 0.122,
+      "ESP-La Liga": -0.146,
+      "FRA-Ligue 1": 0.24,
+      "GER-Bundesliga": -0.052,
+      "ITA-Serie A": -0.163
+    },
+    "ligue1_1920_pressing_mean": -0.092
+  }
+}

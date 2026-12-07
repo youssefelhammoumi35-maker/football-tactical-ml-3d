@@ -1,0 +1,27 @@
+# Environnements virtuels & caches Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# IDE & éditeurs
+.idea/
+.vscode/
+*.swp
+~$*.docx
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Anciens artefacts intermédiaires lourds non utilisés par le pipeline final (Phase 0)
+output_prepared/players_prepared.csv
+output_prepared/X_players_scaled.npy
+output_prepared/preprocessing_artifacts.joblib
+output_prepared/audit_preparation.json
+
+# OS
+.DS_Store
+Thumbs.db

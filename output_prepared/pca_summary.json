@@ -1,0 +1,621 @@
+{
+  "n_samples": 11889,
+  "n_features_input": 36,
+  "n_components_selected": 7,
+  "selection_criteria": {
+    "kaiser_lambda_gt_1": 7,
+    "horn_parallel_analysis_95pct": 7,
+    "selected_cum_variance_pct": 77.42,
+    "pc1_pc3_cum_variance_pct": 61.73
+  },
+  "variance_thresholds": {
+    "75%": {
+      "n_components": 7,
+      "exact_cum_variance_pct": 77.42
+    },
+    "80%": {
+      "n_components": 9,
+      "exact_cum_variance_pct": 82.0
+    },
+    "85%": {
+      "n_components": 11,
+      "exact_cum_variance_pct": 85.71
+    },
+    "90%": {
+      "n_components": 15,
+      "exact_cum_variance_pct": 91.15
+    }
+  },
+  "spectrum_top15": [
+    {
+      "pc": "PC1",
+      "eigenvalue": 13.0111,
+      "horn_95pct": 1.1178,
+      "variance_pct": 36.14,
+      "cum_variance_pct": 36.14
+    },
+    {
+      "pc": "PC2",
+      "eigenvalue": 6.3348,
+      "horn_95pct": 1.104,
+      "variance_pct": 17.6,
+      "cum_variance_pct": 53.73
+    },
+    {
+      "pc": "PC3",
+      "eigenvalue": 2.8786,
+      "horn_95pct": 1.093,
+      "variance_pct": 8.0,
+      "cum_variance_pct": 61.73
+    },
+    {
+      "pc": "PC4",
+      "eigenvalue": 1.888,
+      "horn_95pct": 1.0838,
+      "variance_pct": 5.24,
+      "cum_variance_pct": 66.97
+    },
+    {
+      "pc": "PC5",
+      "eigenvalue": 1.4695,
+      "horn_95pct": 1.0788,
+      "variance_pct": 4.08,
+      "cum_variance_pct": 71.06
+    },
+    {
+      "pc": "PC6",
+      "eigenvalue": 1.2148,
+      "horn_95pct": 1.0726,
+      "variance_pct": 3.37,
+      "cum_variance_pct": 74.43
+    },
+    {
+      "pc": "PC7",
+      "eigenvalue": 1.0783,
+      "horn_95pct": 1.0646,
+      "variance_pct": 3.0,
+      "cum_variance_pct": 77.42
+    },
+    {
+      "pc": "PC8",
+      "eigenvalue": 0.8634,
+      "horn_95pct": 1.0586,
+      "variance_pct": 2.4,
+      "cum_variance_pct": 79.82
+    },
+    {
+      "pc": "PC9",
+      "eigenvalue": 0.7841,
+      "horn_95pct": 1.0528,
+      "variance_pct": 2.18,
+      "cum_variance_pct": 82.0
+    },
+    {
+      "pc": "PC10",
+      "eigenvalue": 0.7125,
+      "horn_95pct": 1.0471,
+      "variance_pct": 1.98,
+      "cum_variance_pct": 83.98
+    },
+    {
+      "pc": "PC11",
+      "eigenvalue": 0.6216,
+      "horn_95pct": 1.042,
+      "variance_pct": 1.73,
+      "cum_variance_pct": 85.71
+    },
+    {
+      "pc": "PC12",
+      "eigenvalue": 0.5763,
+      "horn_95pct": 1.037,
+      "variance_pct": 1.6,
+      "cum_variance_pct": 87.31
+    },
+    {
+      "pc": "PC13",
+      "eigenvalue": 0.5013,
+      "horn_95pct": 1.0314,
+      "variance_pct": 1.39,
+      "cum_variance_pct": 88.7
+    },
+    {
+      "pc": "PC14",
+      "eigenvalue": 0.4453,
+      "horn_95pct": 1.0262,
+      "variance_pct": 1.24,
+      "cum_variance_pct": 89.94
+    },
+    {
+      "pc": "PC15",
+      "eigenvalue": 0.4356,
+      "horn_95pct": 1.0213,
+      "variance_pct": 1.21,
+      "cum_variance_pct": 91.15
+    }
+  ],
+  "loadings": {
+    "PC1": {
+      "variance_pct": 36.14,
+      "eigenvalue": 13.0111,
+      "interpretation": "Hauteur sur le terrain (Défense basse ↔ Présence offensive)",
+      "top_positive": [
+        {
+          "feature": "Progression_PrgR_p90",
+          "label_fr": "Réceptions progressives / 90",
+          "loading": 0.915
+        },
+        {
+          "feature": "Touches_Att 3rd_p90",
+          "label_fr": "Touches tiers offensif / 90",
+          "loading": 0.862
+        },
+        {
+          "feature": "Touches_Att Pen_p90",
+          "label_fr": "Touches surface adverse / 90",
+          "loading": 0.84
+        },
+        {
+          "feature": "Carries_CPA_p90",
+          "label_fr": "Conduites dans la surface / 90",
+          "loading": 0.814
+        },
+        {
+          "feature": "Standard_Sh/90",
+          "label_fr": "Tirs / 90",
+          "loading": 0.802
+        },
+        {
+          "feature": "SCA_SCA_p90",
+          "label_fr": "Actions menant à un tir (SCA / 90)",
+          "loading": 0.796
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "Touches_Def 3rd_p90",
+          "label_fr": "Touches tiers défensif / 90",
+          "loading": -0.86
+        },
+        {
+          "feature": "Clr__p90",
+          "label_fr": "Dégagements / 90",
+          "loading": -0.771
+        },
+        {
+          "feature": "Int__p90",
+          "label_fr": "Interceptions / 90",
+          "loading": -0.684
+        },
+        {
+          "feature": "Aerial Duels_Won%",
+          "label_fr": "% Duels aériens gagnés",
+          "loading": -0.64
+        },
+        {
+          "feature": "Challenges_Tkl%",
+          "label_fr": "% Tacles réussis vs dribbleurs",
+          "loading": -0.587
+        },
+        {
+          "feature": "Tkl_Def 3rd_p90",
+          "label_fr": "Tacles tiers défensif / 90",
+          "loading": -0.566
+        }
+      ]
+    },
+    "PC2": {
+      "variance_pct": 17.6,
+      "eigenvalue": 6.3348,
+      "interpretation": "Construction & Contrôle (Finisseur/Duel ↔ Organisateur)",
+      "top_positive": [
+        {
+          "feature": "Progression_PrgP_p90",
+          "label_fr": "Passes progressives / 90",
+          "loading": 0.877
+        },
+        {
+          "feature": "1/3__p90",
+          "label_fr": "Passes dans le dernier tiers / 90",
+          "loading": 0.784
+        },
+        {
+          "feature": "Touches_Mid 3rd_p90",
+          "label_fr": "Touches tiers médian / 90",
+          "loading": 0.725
+        },
+        {
+          "feature": "Total_Cmp_p90",
+          "label_fr": "Passes réussies / 90",
+          "loading": 0.685
+        },
+        {
+          "feature": "Performance_Recov_p90",
+          "label_fr": "Récupérations de balle / 90",
+          "loading": 0.636
+        },
+        {
+          "feature": "PPA__p90",
+          "label_fr": "Passes dans la surface / 90",
+          "loading": 0.586
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "Aerial Duels_Won_p90",
+          "label_fr": "Duels aériens gagnés / 90",
+          "loading": -0.505
+        },
+        {
+          "feature": "Expected_npxG_p90",
+          "label_fr": "npxG / 90",
+          "loading": -0.365
+        },
+        {
+          "feature": "Touches_Att Pen_p90",
+          "label_fr": "Touches surface adverse / 90",
+          "loading": -0.269
+        },
+        {
+          "feature": "Clr__p90",
+          "label_fr": "Dégagements / 90",
+          "loading": -0.201
+        },
+        {
+          "feature": "Standard_Sh/90",
+          "label_fr": "Tirs / 90",
+          "loading": -0.162
+        },
+        {
+          "feature": "Standard_SoT%",
+          "label_fr": "% Tirs cadrés",
+          "loading": -0.139
+        }
+      ]
+    },
+    "PC3": {
+      "variance_pct": 8.0,
+      "eigenvalue": 2.8786,
+      "interpretation": "Couloirs vs Axe Central (Centres/Latéral ↔ Jeu intérieur précis)",
+      "top_positive": [
+        {
+          "feature": "Long_Cmp%",
+          "label_fr": "% Précision passes longues",
+          "loading": 0.734
+        },
+        {
+          "feature": "Total_Cmp%",
+          "label_fr": "% Précision des passes",
+          "loading": 0.445
+        },
+        {
+          "feature": "Expected_npxG_p90",
+          "label_fr": "npxG / 90",
+          "loading": 0.382
+        },
+        {
+          "feature": "Pass Types_TB_p90",
+          "label_fr": "Passes en profondeur / 90",
+          "loading": 0.327
+        },
+        {
+          "feature": "1/3__p90",
+          "label_fr": "Passes dans le dernier tiers / 90",
+          "loading": 0.326
+        },
+        {
+          "feature": "Standard_Sh/90",
+          "label_fr": "Tirs / 90",
+          "loading": 0.316
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "CrsPA__p90",
+          "label_fr": "Centres dans la surface / 90",
+          "loading": -0.651
+        },
+        {
+          "feature": "Pass Types_Crs_p90",
+          "label_fr": "Centres / 90",
+          "loading": -0.539
+        },
+        {
+          "feature": "Tkl_Def 3rd_p90",
+          "label_fr": "Tacles tiers défensif / 90",
+          "loading": -0.426
+        },
+        {
+          "feature": "Challenges_Tkl%",
+          "label_fr": "% Tacles réussis vs dribbleurs",
+          "loading": -0.294
+        },
+        {
+          "feature": "Blocks_Blocks_p90",
+          "label_fr": "Blocs défensifs / 90",
+          "loading": -0.253
+        },
+        {
+          "feature": "Clr__p90",
+          "label_fr": "Dégagements / 90",
+          "loading": -0.224
+        }
+      ]
+    },
+    "PC4": {
+      "variance_pct": 5.24,
+      "eigenvalue": 1.888,
+      "interpretation": "Pressing & Harcèlement vs Jeu Long",
+      "top_positive": [
+        {
+          "feature": "Tkl_Mid 3rd_p90",
+          "label_fr": "Tacles tiers médian / 90",
+          "loading": 0.693
+        },
+        {
+          "feature": "Tkl_Att 3rd_p90",
+          "label_fr": "Tacles tiers offensif / 90",
+          "loading": 0.505
+        },
+        {
+          "feature": "Blocks_Blocks_p90",
+          "label_fr": "Blocs défensifs / 90",
+          "loading": 0.441
+        },
+        {
+          "feature": "Tkl_Def 3rd_p90",
+          "label_fr": "Tacles tiers défensif / 90",
+          "loading": 0.287
+        },
+        {
+          "feature": "Performance_Recov_p90",
+          "label_fr": "Récupérations de balle / 90",
+          "loading": 0.247
+        },
+        {
+          "feature": "Take-Ons_Att_p90",
+          "label_fr": "Dribbles tentés / 90",
+          "loading": 0.14
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "Long_Att_p90",
+          "label_fr": "Passes longues tentées / 90",
+          "loading": -0.451
+        },
+        {
+          "feature": "Pass Types_Sw_p90",
+          "label_fr": "Renversements de jeu / 90",
+          "loading": -0.342
+        },
+        {
+          "feature": "Pass Types_Crs_p90",
+          "label_fr": "Centres / 90",
+          "loading": -0.276
+        },
+        {
+          "feature": "Clr__p90",
+          "label_fr": "Dégagements / 90",
+          "loading": -0.273
+        },
+        {
+          "feature": "Touches_Def 3rd_p90",
+          "label_fr": "Touches tiers défensif / 90",
+          "loading": -0.263
+        },
+        {
+          "feature": "CrsPA__p90",
+          "label_fr": "Centres dans la surface / 90",
+          "loading": -0.238
+        }
+      ]
+    },
+    "PC5": {
+      "variance_pct": 4.08,
+      "eigenvalue": 1.4695,
+      "interpretation": "Percussion individuelle (Dribbles) vs Jeu aérien / Finition",
+      "top_positive": [
+        {
+          "feature": "Total_Cmp%",
+          "label_fr": "% Précision des passes",
+          "loading": 0.469
+        },
+        {
+          "feature": "Progression_PrgC_p90",
+          "label_fr": "Conduites progressives / 90",
+          "loading": 0.39
+        },
+        {
+          "feature": "Carries_CPA_p90",
+          "label_fr": "Conduites dans la surface / 90",
+          "loading": 0.359
+        },
+        {
+          "feature": "Challenges_Tkl%",
+          "label_fr": "% Tacles réussis vs dribbleurs",
+          "loading": 0.348
+        },
+        {
+          "feature": "Carries_1/3_p90",
+          "label_fr": "Conduites dans le dernier tiers / 90",
+          "loading": 0.284
+        },
+        {
+          "feature": "Take-Ons_Att_p90",
+          "label_fr": "Dribbles tentés / 90",
+          "loading": 0.272
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "Pass Types_Sw_p90",
+          "label_fr": "Renversements de jeu / 90",
+          "loading": -0.333
+        },
+        {
+          "feature": "Long_Att_p90",
+          "label_fr": "Passes longues tentées / 90",
+          "loading": -0.255
+        },
+        {
+          "feature": "Aerial Duels_Won_p90",
+          "label_fr": "Duels aériens gagnés / 90",
+          "loading": -0.243
+        },
+        {
+          "feature": "Tkl_Mid 3rd_p90",
+          "label_fr": "Tacles tiers médian / 90",
+          "loading": -0.205
+        },
+        {
+          "feature": "Pass Types_Crs_p90",
+          "label_fr": "Centres / 90",
+          "loading": -0.204
+        },
+        {
+          "feature": "Pass Types_TB_p90",
+          "label_fr": "Passes en profondeur / 90",
+          "loading": -0.182
+        }
+      ]
+    },
+    "PC6": {
+      "variance_pct": 3.37,
+      "eigenvalue": 1.2148,
+      "interpretation": "",
+      "top_positive": [
+        {
+          "feature": "Aerial Duels_Won_p90",
+          "label_fr": "Duels aériens gagnés / 90",
+          "loading": 0.561
+        },
+        {
+          "feature": "Aerial Duels_Won%",
+          "label_fr": "% Duels aériens gagnés",
+          "loading": 0.503
+        },
+        {
+          "feature": "Blocks_Blocks_p90",
+          "label_fr": "Blocs défensifs / 90",
+          "loading": 0.316
+        },
+        {
+          "feature": "Touches_Att Pen_p90",
+          "label_fr": "Touches surface adverse / 90",
+          "loading": 0.27
+        },
+        {
+          "feature": "Clr__p90",
+          "label_fr": "Dégagements / 90",
+          "loading": 0.24
+        },
+        {
+          "feature": "Expected_npxG_p90",
+          "label_fr": "npxG / 90",
+          "loading": 0.216
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "Total_Cmp%",
+          "label_fr": "% Précision des passes",
+          "loading": -0.124
+        },
+        {
+          "feature": "Pass Types_Crs_p90",
+          "label_fr": "Centres / 90",
+          "loading": -0.067
+        },
+        {
+          "feature": "Long_Cmp%",
+          "label_fr": "% Précision passes longues",
+          "loading": -0.059
+        },
+        {
+          "feature": "CrsPA__p90",
+          "label_fr": "Centres dans la surface / 90",
+          "loading": -0.039
+        },
+        {
+          "feature": "1/3__p90",
+          "label_fr": "Passes dans le dernier tiers / 90",
+          "loading": -0.018
+        },
+        {
+          "feature": "Progression_PrgP_p90",
+          "label_fr": "Passes progressives / 90",
+          "loading": 0.019
+        }
+      ]
+    },
+    "PC7": {
+      "variance_pct": 3.0,
+      "eigenvalue": 1.0783,
+      "interpretation": "",
+      "top_positive": [
+        {
+          "feature": "Take-Ons_Succ%",
+          "label_fr": "% Dribbles réussis",
+          "loading": 0.578
+        },
+        {
+          "feature": "Pass Types_Sw_p90",
+          "label_fr": "Renversements de jeu / 90",
+          "loading": 0.341
+        },
+        {
+          "feature": "Performance_Recov_p90",
+          "label_fr": "Récupérations de balle / 90",
+          "loading": 0.301
+        },
+        {
+          "feature": "Take-Ons_Att_p90",
+          "label_fr": "Dribbles tentés / 90",
+          "loading": 0.264
+        },
+        {
+          "feature": "Int__p90",
+          "label_fr": "Interceptions / 90",
+          "loading": 0.22
+        },
+        {
+          "feature": "Carries_CPA_p90",
+          "label_fr": "Conduites dans la surface / 90",
+          "loading": 0.195
+        }
+      ],
+      "top_negative": [
+        {
+          "feature": "Challenges_Tkl%",
+          "label_fr": "% Tacles réussis vs dribbleurs",
+          "loading": -0.261
+        },
+        {
+          "feature": "Total_Cmp_p90",
+          "label_fr": "Passes réussies / 90",
+          "loading": -0.205
+        },
+        {
+          "feature": "Tkl_Att 3rd_p90",
+          "label_fr": "Tacles tiers offensif / 90",
+          "loading": -0.179
+        },
+        {
+          "feature": "1/3__p90",
+          "label_fr": "Passes dans le dernier tiers / 90",
+          "loading": -0.174
+        },
+        {
+          "feature": "Aerial Duels_Won%",
+          "label_fr": "% Duels aériens gagnés",
+          "loading": -0.158
+        },
+        {
+          "feature": "Touches_Mid 3rd_p90",
+          "label_fr": "Touches tiers médian / 90",
+          "loading": -0.147
+        }
+      ]
+    }
+  }
+}

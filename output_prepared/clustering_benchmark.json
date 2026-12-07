@@ -1,0 +1,1100 @@
+{
+  "selected_model": {
+    "algorithm": "GMM",
+    "covariance_type": "full",
+    "k_opt": 9,
+    "bic": 284945.72,
+    "aic": 282560.89,
+    "silhouette": 0.1757,
+    "davies_bouldin": 1.7164,
+    "calinski_harabasz": 2750.5,
+    "n_hybrids": 2705,
+    "hybrid_pct": 22.75,
+    "mean_entropy_norm": 0.1839
+  },
+  "ari_at_k9": {
+    "GMM_vs_KMeans": 0.6256,
+    "GMM_vs_CAH_Ward": 0.5722,
+    "KMeans_vs_CAH_Ward": 0.5527
+  },
+  "gmm_grid": [
+    {
+      "covariance_type": "full",
+      "k": 4,
+      "bic": 289494.08,
+      "aic": 288438.26,
+      "log_likelihood": -12.1184,
+      "silhouette": 0.2197,
+      "davies_bouldin": 1.3726,
+      "calinski_harabasz": 4304.1,
+      "hybrid_pct": 8.86
+    },
+    {
+      "covariance_type": "full",
+      "k": 5,
+      "bic": 286885.38,
+      "aic": 285563.76,
+      "log_likelihood": -11.9945,
+      "silhouette": 0.2312,
+      "davies_bouldin": 1.5238,
+      "calinski_harabasz": 3916.8,
+      "hybrid_pct": 9.44
+    },
+    {
+      "covariance_type": "full",
+      "k": 6,
+      "bic": 285956.79,
+      "aic": 284369.37,
+      "log_likelihood": -11.9413,
+      "silhouette": 0.2253,
+      "davies_bouldin": 1.4676,
+      "calinski_harabasz": 3544.0,
+      "hybrid_pct": 13.2
+    },
+    {
+      "covariance_type": "full",
+      "k": 7,
+      "bic": 285488.17,
+      "aic": 283634.95,
+      "log_likelihood": -11.9073,
+      "silhouette": 0.1824,
+      "davies_bouldin": 1.6722,
+      "calinski_harabasz": 3100.4,
+      "hybrid_pct": 16.62
+    },
+    {
+      "covariance_type": "full",
+      "k": 8,
+      "bic": 285264.37,
+      "aic": 283145.34,
+      "log_likelihood": -11.8837,
+      "silhouette": 0.1768,
+      "davies_bouldin": 1.6949,
+      "calinski_harabasz": 2986.7,
+      "hybrid_pct": 20.8
+    },
+    {
+      "covariance_type": "full",
+      "k": 9,
+      "bic": 284945.72,
+      "aic": 282560.89,
+      "log_likelihood": -11.8561,
+      "silhouette": 0.1757,
+      "davies_bouldin": 1.7164,
+      "calinski_harabasz": 2750.5,
+      "hybrid_pct": 22.75
+    },
+    {
+      "covariance_type": "full",
+      "k": 10,
+      "bic": 284858.25,
+      "aic": 282207.62,
+      "log_likelihood": -11.8382,
+      "silhouette": 0.1683,
+      "davies_bouldin": 1.7344,
+      "calinski_harabasz": 2589.5,
+      "hybrid_pct": 26.44
+    },
+    {
+      "covariance_type": "full",
+      "k": 11,
+      "bic": 284835.72,
+      "aic": 281919.29,
+      "log_likelihood": -11.8231,
+      "silhouette": 0.1645,
+      "davies_bouldin": 1.7677,
+      "calinski_harabasz": 2424.7,
+      "hybrid_pct": 27.25
+    },
+    {
+      "covariance_type": "full",
+      "k": 12,
+      "bic": 284993.41,
+      "aic": 281811.18,
+      "log_likelihood": -11.8155,
+      "silhouette": 0.1224,
+      "davies_bouldin": 1.8838,
+      "calinski_harabasz": 2258.3,
+      "hybrid_pct": 30.94
+    },
+    {
+      "covariance_type": "tied",
+      "k": 4,
+      "bic": 304285.84,
+      "aic": 303850.22,
+      "log_likelihood": -12.7737,
+      "silhouette": 0.2257,
+      "davies_bouldin": 1.3529,
+      "calinski_harabasz": 4359.3,
+      "hybrid_pct": 8.51
+    },
+    {
+      "covariance_type": "tied",
+      "k": 5,
+      "bic": 300155.25,
+      "aic": 299660.56,
+      "log_likelihood": -12.5968,
+      "silhouette": 0.2333,
+      "davies_bouldin": 1.5301,
+      "calinski_harabasz": 3948.1,
+      "hybrid_pct": 8.72
+    },
+    {
+      "covariance_type": "tied",
+      "k": 6,
+      "bic": 299132.6,
+      "aic": 298578.85,
+      "log_likelihood": -12.5506,
+      "silhouette": 0.2278,
+      "davies_bouldin": 1.5264,
+      "calinski_harabasz": 3475.8,
+      "hybrid_pct": 11.02
+    },
+    {
+      "covariance_type": "tied",
+      "k": 7,
+      "bic": 297187.69,
+      "aic": 296574.87,
+      "log_likelihood": -12.4657,
+      "silhouette": 0.2191,
+      "davies_bouldin": 1.4934,
+      "calinski_harabasz": 3278.7,
+      "hybrid_pct": 12.5
+    },
+    {
+      "covariance_type": "tied",
+      "k": 8,
+      "bic": 296603.39,
+      "aic": 295931.51,
+      "log_likelihood": -12.4379,
+      "silhouette": 0.2134,
+      "davies_bouldin": 1.4796,
+      "calinski_harabasz": 3040.1,
+      "hybrid_pct": 15.07
+    },
+    {
+      "covariance_type": "tied",
+      "k": 9,
+      "bic": 296109.55,
+      "aic": 295378.6,
+      "log_likelihood": -12.414,
+      "silhouette": 0.1771,
+      "davies_bouldin": 1.6328,
+      "calinski_harabasz": 2731.0,
+      "hybrid_pct": 18.18
+    },
+    {
+      "covariance_type": "tied",
+      "k": 10,
+      "bic": 295255.12,
+      "aic": 294465.1,
+      "log_likelihood": -12.3749,
+      "silhouette": 0.1762,
+      "davies_bouldin": 1.6116,
+      "calinski_harabasz": 2593.0,
+      "hybrid_pct": 18.82
+    },
+    {
+      "covariance_type": "tied",
+      "k": 11,
+      "bic": 294530.57,
+      "aic": 293681.48,
+      "log_likelihood": -12.3413,
+      "silhouette": 0.1562,
+      "davies_bouldin": 1.7456,
+      "calinski_harabasz": 2399.6,
+      "hybrid_pct": 21.89
+    },
+    {
+      "covariance_type": "tied",
+      "k": 12,
+      "bic": 294124.61,
+      "aic": 293216.46,
+      "log_likelihood": -12.3211,
+      "silhouette": 0.1703,
+      "davies_bouldin": 1.672,
+      "calinski_harabasz": 2323.2,
+      "hybrid_pct": 21.33
+    },
+    {
+      "covariance_type": "diag",
+      "k": 4,
+      "bic": 301988.22,
+      "aic": 301552.6,
+      "log_likelihood": -12.677,
+      "silhouette": 0.2135,
+      "davies_bouldin": 1.2611,
+      "calinski_harabasz": 4155.7,
+      "hybrid_pct": 11.49
+    },
+    {
+      "covariance_type": "diag",
+      "k": 5,
+      "bic": 299884.88,
+      "aic": 299338.51,
+      "log_likelihood": -12.5827,
+      "silhouette": 0.2323,
+      "davies_bouldin": 1.4113,
+      "calinski_harabasz": 4039.2,
+      "hybrid_pct": 19.17
+    },
+    {
+      "covariance_type": "diag",
+      "k": 6,
+      "bic": 297992.78,
+      "aic": 297335.66,
+      "log_likelihood": -12.4972,
+      "silhouette": 0.2221,
+      "davies_bouldin": 1.4454,
+      "calinski_harabasz": 3494.9,
+      "hybrid_pct": 18.78
+    },
+    {
+      "covariance_type": "diag",
+      "k": 7,
+      "bic": 296650.69,
+      "aic": 295882.82,
+      "log_likelihood": -12.4348,
+      "silhouette": 0.1844,
+      "davies_bouldin": 1.5221,
+      "calinski_harabasz": 3173.5,
+      "hybrid_pct": 19.96
+    },
+    {
+      "covariance_type": "diag",
+      "k": 8,
+      "bic": 295549.62,
+      "aic": 294671.0,
+      "log_likelihood": -12.3826,
+      "silhouette": 0.1833,
+      "davies_bouldin": 1.5393,
+      "calinski_harabasz": 3091.7,
+      "hybrid_pct": 21.03
+    },
+    {
+      "covariance_type": "diag",
+      "k": 9,
+      "bic": 294780.24,
+      "aic": 293790.87,
+      "log_likelihood": -12.3443,
+      "silhouette": 0.1816,
+      "davies_bouldin": 1.5751,
+      "calinski_harabasz": 2908.8,
+      "hybrid_pct": 23.13
+    },
+    {
+      "covariance_type": "diag",
+      "k": 10,
+      "bic": 294309.88,
+      "aic": 293209.76,
+      "log_likelihood": -12.3186,
+      "silhouette": 0.1692,
+      "davies_bouldin": 1.6569,
+      "calinski_harabasz": 2676.5,
+      "hybrid_pct": 27.36
+    },
+    {
+      "covariance_type": "diag",
+      "k": 11,
+      "bic": 294095.36,
+      "aic": 292884.48,
+      "log_likelihood": -12.3037,
+      "silhouette": 0.1676,
+      "davies_bouldin": 1.6181,
+      "calinski_harabasz": 2554.7,
+      "hybrid_pct": 27.87
+    },
+    {
+      "covariance_type": "diag",
+      "k": 12,
+      "bic": 293602.1,
+      "aic": 292280.48,
+      "log_likelihood": -12.277,
+      "silhouette": 0.148,
+      "davies_bouldin": 1.7102,
+      "calinski_harabasz": 2367.3,
+      "hybrid_pct": 30.65
+    }
+  ],
+  "algorithm_benchmark": [
+    {
+      "algorithm": "GMM_full",
+      "k": 4,
+      "silhouette": 0.2197,
+      "davies_bouldin": 1.3726,
+      "calinski_harabasz": 4304.1
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 4,
+      "silhouette": 0.2438,
+      "davies_bouldin": 1.3571,
+      "calinski_harabasz": 4701.4
+    },
+    {
+      "algorithm": "CAH_Ward",
+      "k": 4,
+      "silhouette": 0.206,
+      "davies_bouldin": 1.3823,
+      "calinski_harabasz": 4118.8
+    },
+    {
+      "algorithm": "GMM_full",
+      "k": 5,
+      "silhouette": 0.2312,
+      "davies_bouldin": 1.5238,
+      "calinski_harabasz": 3916.8
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 5,
+      "silhouette": 0.2566,
+      "davies_bouldin": 1.3819,
+      "calinski_harabasz": 4453.8
+    },
+    {
+      "algorithm": "CAH_Ward",
+      "k": 5,
+      "silhouette": 0.1967,
+      "davies_bouldin": 1.5539,
+      "calinski_harabasz": 3653.1
+    },
+    {
+      "algorithm": "GMM_full",
+      "k": 6,
+      "silhouette": 0.2253,
+      "davies_bouldin": 1.4676,
+      "calinski_harabasz": 3544.0
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 6,
+      "silhouette": 0.2376,
+      "davies_bouldin": 1.4142,
+      "calinski_harabasz": 4026.5
+    },
+    {
+      "algorithm": "CAH_Ward",
+      "k": 6,
+      "silhouette": 0.196,
+      "davies_bouldin": 1.5358,
+      "calinski_harabasz": 3364.8
+    },
+    {
+      "algorithm": "GMM_full",
+      "k": 7,
+      "silhouette": 0.1824,
+      "davies_bouldin": 1.6722,
+      "calinski_harabasz": 3100.4
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 7,
+      "silhouette": 0.2297,
+      "davies_bouldin": 1.4635,
+      "calinski_harabasz": 3711.9
+    },
+    {
+      "algorithm": "CAH_Ward",
+      "k": 7,
+      "silhouette": 0.1871,
+      "davies_bouldin": 1.6596,
+      "calinski_harabasz": 3170.9
+    },
+    {
+      "algorithm": "GMM_full",
+      "k": 8,
+      "silhouette": 0.1768,
+      "davies_bouldin": 1.6949,
+      "calinski_harabasz": 2986.7
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 8,
+      "silhouette": 0.2242,
+      "davies_bouldin": 1.4697,
+      "calinski_harabasz": 3435.0
+    },
+    {
+      "algorithm": "CAH_Ward",
+      "k": 8,
+      "silhouette": 0.1863,
+      "davies_bouldin": 1.6594,
+      "calinski_harabasz": 2923.4
+    },
+    {
+      "algorithm": "GMM_full",
+      "k": 9,
+      "silhouette": 0.1757,
+      "davies_bouldin": 1.7164,
+      "calinski_harabasz": 2750.5
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 9,
+      "silhouette": 0.2006,
+      "davies_bouldin": 1.4934,
+      "calinski_harabasz": 3221.8
+    },
+    {
+      "algorithm": "CAH_Ward",
+      "k": 9,
+      "silhouette": 0.1546,
+      "davies_bouldin": 1.6891,
+      "calinski_harabasz": 2719.6
+    },
+    {
+      "algorithm": "GMM_full",
+      "k": 10,
+      "silhouette": 0.1683,
+      "davies_bouldin": 1.7344,
+      "calinski_harabasz": 2589.5
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 10,
+      "silhouette": 0.1983,
+      "davies_bouldin": 1.5233,
+      "calinski_harabasz": 3027.4
+    },
+    {
+      "algorithm": "CAH_Ward",
+      "k": 10,
+      "silhouette": 0.1448,
+      "davies_bouldin": 1.7138,
+      "calinski_harabasz": 2561.6
+    },
+    {
+      "algorithm": "GMM_full",
+      "k": 11,
+      "silhouette": 0.1645,
+      "davies_bouldin": 1.7677,
+      "calinski_harabasz": 2424.7
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 11,
+      "silhouette": 0.1933,
+      "davies_bouldin": 1.518,
+      "calinski_harabasz": 2862.5
+    },
+    {
+      "algorithm": "CAH_Ward",
+      "k": 11,
+      "silhouette": 0.1347,
+      "davies_bouldin": 1.7412,
+      "calinski_harabasz": 2393.3
+    },
+    {
+      "algorithm": "GMM_full",
+      "k": 12,
+      "silhouette": 0.1224,
+      "davies_bouldin": 1.8838,
+      "calinski_harabasz": 2258.3
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 12,
+      "silhouette": 0.181,
+      "davies_bouldin": 1.5278,
+      "calinski_harabasz": 2714.6
+    },
+    {
+      "algorithm": "CAH_Ward",
+      "k": 12,
+      "silhouette": 0.1251,
+      "davies_bouldin": 1.786,
+      "calinski_harabasz": 2258.0
+    }
+  ],
+  "roles": [
+    {
+      "cluster_id": 1,
+      "order": 0,
+      "name": "Défenseur Central Stoppeur",
+      "short": "DC Stoppeur",
+      "line": "Défense",
+      "color": "#1d4ed8",
+      "description": "Défenseur axial de bloc bas/médian, dominant dans les dégagements, duels aériens et tacles en surface.",
+      "count": 1772,
+      "share_pct": 14.9,
+      "hybrid_pct": 15.01,
+      "mean_purity_pct": 88.0,
+      "top_pos_fbref": {
+        "DF": 1696,
+        "DF,MF": 57,
+        "MF,DF": 15
+      },
+      "top_strengths_z": {
+        "Clr__p90": 1.64,
+        "Touches_Def 3rd_p90": 1.48,
+        "Aerial Duels_Won%": 0.92,
+        "Challenges_Tkl%": 0.85,
+        "Aerial Duels_Won_p90": 0.8
+      },
+      "top_weaknesses_z": {
+        "Touches_Att 3rd_p90": -1.43,
+        "SCA_SCA_p90": -1.27,
+        "Carries_1/3_p90": -1.17
+      },
+      "radar_z": {
+        "Expected_npxG_p90": -0.614,
+        "SCA_SCA_p90": -1.267,
+        "Progression_PrgC_p90": -1.034,
+        "Progression_PrgP_p90": -0.62,
+        "Total_Cmp_p90": 0.298,
+        "Pass Types_Crs_p90": -0.872,
+        "Tkl_Mid 3rd_p90": -0.575,
+        "Clr__p90": 1.637
+      }
+    },
+    {
+      "cluster_id": 8,
+      "order": 1,
+      "name": "Défenseur Central Relanceur",
+      "short": "DC Relanceur",
+      "line": "Défense",
+      "color": "#0284c7",
+      "description": "Défenseur central premier relanceur à fort volume de passes, sorties de balle et orientation longue.",
+      "count": 845,
+      "share_pct": 7.11,
+      "hybrid_pct": 28.28,
+      "mean_purity_pct": 83.0,
+      "top_pos_fbref": {
+        "DF": 798,
+        "DF,MF": 36,
+        "MF,DF": 6
+      },
+      "top_strengths_z": {
+        "Touches_Def 3rd_p90": 1.5,
+        "Total_Cmp_p90": 1.23,
+        "Clr__p90": 1.03,
+        "Long_Att_p90": 1.01,
+        "Touches_Mid 3rd_p90": 1.0
+      },
+      "top_weaknesses_z": {
+        "Touches_Att 3rd_p90": -1.07,
+        "Progression_PrgR_p90": -1.01,
+        "SCA_SCA_p90": -0.93
+      },
+      "radar_z": {
+        "Expected_npxG_p90": -0.569,
+        "SCA_SCA_p90": -0.926,
+        "Progression_PrgC_p90": -0.585,
+        "Progression_PrgP_p90": 0.416,
+        "Total_Cmp_p90": 1.234,
+        "Pass Types_Crs_p90": -0.7,
+        "Tkl_Mid 3rd_p90": -0.401,
+        "Clr__p90": 1.031
+      }
+    },
+    {
+      "cluster_id": 0,
+      "order": 2,
+      "name": "Latéral Défensif & Couloir",
+      "short": "Latéral Défensif",
+      "line": "Défense",
+      "color": "#06b6d4",
+      "description": "Défenseur de couloir équilibré combinant tacles dans le tiers défensif, interceptions et centres.",
+      "count": 2063,
+      "share_pct": 17.35,
+      "hybrid_pct": 12.36,
+      "mean_purity_pct": 89.9,
+      "top_pos_fbref": {
+        "DF": 1607,
+        "DF,MF": 243,
+        "DF,FW": 132
+      },
+      "top_strengths_z": {
+        "CrsPA__p90": 0.96,
+        "Tkl_Def 3rd_p90": 0.85,
+        "Challenges_Tkl%": 0.64,
+        "Pass Types_Crs_p90": 0.54,
+        "Int__p90": 0.4
+      },
+      "top_weaknesses_z": {
+        "Long_Cmp%": -0.74,
+        "Standard_Sh/90": -0.72,
+        "Expected_npxG_p90": -0.66
+      },
+      "radar_z": {
+        "Expected_npxG_p90": -0.661,
+        "SCA_SCA_p90": -0.271,
+        "Progression_PrgC_p90": 0.189,
+        "Progression_PrgP_p90": -0.063,
+        "Total_Cmp_p90": 0.156,
+        "Pass Types_Crs_p90": 0.536,
+        "Tkl_Mid 3rd_p90": 0.096,
+        "Clr__p90": 0.38
+      }
+    },
+    {
+      "cluster_id": 7,
+      "order": 3,
+      "name": "Meneur / Créateur Avancé (N°10 & Piston)",
+      "short": "Meneur / Créateur",
+      "line": "Création",
+      "color": "#14b8a6",
+      "description": "Créateur de demi-espace ou piston ultra-offensif à très haut volume de passes surface (PPA), centres, xAG et SCA (De Bruyne, Ødegaard, Hakimi, Alexander-Arnold).",
+      "count": 768,
+      "share_pct": 6.46,
+      "hybrid_pct": 38.02,
+      "mean_purity_pct": 78.7,
+      "top_pos_fbref": {
+        "DF": 248,
+        "MF": 172,
+        "MF,FW": 138
+      },
+      "top_strengths_z": {
+        "PPA__p90": 1.68,
+        "Pass Types_Crs_p90": 1.57,
+        "Expected_xAG_p90": 1.39,
+        "Touches_Att 3rd_p90": 1.38,
+        "SCA_SCA_p90": 1.34
+      },
+      "top_weaknesses_z": {
+        "Aerial Duels_Won_p90": -0.71,
+        "Clr__p90": -0.55,
+        "Aerial Duels_Won%": -0.37
+      },
+      "radar_z": {
+        "Expected_npxG_p90": -0.046,
+        "SCA_SCA_p90": 1.343,
+        "Progression_PrgC_p90": 1.1,
+        "Progression_PrgP_p90": 1.226,
+        "Total_Cmp_p90": 0.792,
+        "Pass Types_Crs_p90": 1.57,
+        "Tkl_Mid 3rd_p90": -0.084,
+        "Clr__p90": -0.553
+      }
+    },
+    {
+      "cluster_id": 4,
+      "order": 4,
+      "name": "Sentinelle / Récupérateur",
+      "short": "Sentinelle",
+      "line": "Milieu",
+      "color": "#10b981",
+      "description": "Milieu d'impact et d'équilibre axé sur les tacles en zone médiane, récupérations et sécurité de passe.",
+      "count": 1574,
+      "share_pct": 13.24,
+      "hybrid_pct": 22.3,
+      "mean_purity_pct": 83.6,
+      "top_pos_fbref": {
+        "MF": 1360,
+        "MF,DF": 108,
+        "MF,FW": 64
+      },
+      "top_strengths_z": {
+        "Tkl_Mid 3rd_p90": 1.19,
+        "Performance_Recov_p90": 0.77,
+        "Long_Cmp%": 0.66,
+        "Touches_Mid 3rd_p90": 0.57,
+        "Int__p90": 0.54
+      },
+      "top_weaknesses_z": {
+        "Progression_PrgR_p90": -0.7,
+        "Pass Types_Crs_p90": -0.64,
+        "Progression_PrgC_p90": -0.59
+      },
+      "radar_z": {
+        "Expected_npxG_p90": -0.428,
+        "SCA_SCA_p90": -0.331,
+        "Progression_PrgC_p90": -0.589,
+        "Progression_PrgP_p90": 0.292,
+        "Total_Cmp_p90": 0.079,
+        "Pass Types_Crs_p90": -0.639,
+        "Tkl_Mid 3rd_p90": 1.189,
+        "Clr__p90": -0.291
+      }
+    },
+    {
+      "cluster_id": 5,
+      "order": 5,
+      "name": "Métronome / Regista",
+      "short": "Métronome",
+      "line": "Milieu",
+      "color": "#84cc16",
+      "description": "Organisateur profond dictant le tempo par ses passes progressives, passes dernier tiers et renversements.",
+      "count": 876,
+      "share_pct": 7.37,
+      "hybrid_pct": 29.57,
+      "mean_purity_pct": 80.6,
+      "top_pos_fbref": {
+        "MF": 752,
+        "MF,DF": 46,
+        "MF,FW": 45
+      },
+      "top_strengths_z": {
+        "1/3__p90": 1.68,
+        "Progression_PrgP_p90": 1.55,
+        "Touches_Mid 3rd_p90": 1.44,
+        "Pass Types_Sw_p90": 1.05,
+        "Performance_Recov_p90": 1.03
+      },
+      "top_weaknesses_z": {
+        "Touches_Att Pen_p90": -0.63,
+        "Aerial Duels_Won_p90": -0.56,
+        "Progression_PrgR_p90": -0.54
+      },
+      "radar_z": {
+        "Expected_npxG_p90": -0.456,
+        "SCA_SCA_p90": 0.59,
+        "Progression_PrgC_p90": -0.164,
+        "Progression_PrgP_p90": 1.552,
+        "Total_Cmp_p90": 1.019,
+        "Pass Types_Crs_p90": 0.245,
+        "Tkl_Mid 3rd_p90": 0.892,
+        "Clr__p90": -0.524
+      }
+    },
+    {
+      "cluster_id": 6,
+      "order": 6,
+      "name": "Milieu Offensif / Ailier de Liaison",
+      "short": "Ailier / MO Liaison",
+      "line": "Attaque",
+      "color": "#f59e0b",
+      "description": "Joueur offensif mobile reliant le milieu et l'attaque par ses conduites, dribbles et réceptions progressives.",
+      "count": 1878,
+      "share_pct": 15.8,
+      "hybrid_pct": 34.61,
+      "mean_purity_pct": 76.9,
+      "top_pos_fbref": {
+        "MF,FW": 638,
+        "FW,MF": 532,
+        "MF": 400
+      },
+      "top_strengths_z": {
+        "Take-Ons_Att_p90": 0.85,
+        "Progression_PrgR_p90": 0.73,
+        "SCA_SCA_p90": 0.71,
+        "Touches_Att 3rd_p90": 0.68,
+        "Progression_PrgC_p90": 0.64
+      },
+      "top_weaknesses_z": {
+        "Aerial Duels_Won%": -0.89,
+        "Touches_Def 3rd_p90": -0.81,
+        "Clr__p90": -0.77
+      },
+      "radar_z": {
+        "Expected_npxG_p90": 0.307,
+        "SCA_SCA_p90": 0.709,
+        "Progression_PrgC_p90": 0.643,
+        "Progression_PrgP_p90": -0.156,
+        "Total_Cmp_p90": -0.651,
+        "Pass Types_Crs_p90": 0.544,
+        "Tkl_Mid 3rd_p90": 0.083,
+        "Clr__p90": -0.775
+      }
+    },
+    {
+      "cluster_id": 3,
+      "order": 7,
+      "name": "Ailier Percutant / Créateur Élite",
+      "short": "Ailier Percutant",
+      "line": "Attaque",
+      "color": "#f97316",
+      "description": "Détonateur offensif d'élite cumulant conduites dans la surface, dribbles, réceptions et création décisive.",
+      "count": 773,
+      "share_pct": 6.5,
+      "hybrid_pct": 35.32,
+      "mean_purity_pct": 80.1,
+      "top_pos_fbref": {
+        "FW": 318,
+        "FW,MF": 308,
+        "MF,FW": 108
+      },
+      "top_strengths_z": {
+        "Carries_CPA_p90": 2.43,
+        "Touches_Att Pen_p90": 1.96,
+        "Progression_PrgR_p90": 1.82,
+        "Progression_PrgC_p90": 1.81,
+        "Take-Ons_Att_p90": 1.78
+      },
+      "top_weaknesses_z": {
+        "Touches_Def 3rd_p90": -1.06,
+        "Int__p90": -1.02,
+        "Tkl_Def 3rd_p90": -0.98
+      },
+      "radar_z": {
+        "Expected_npxG_p90": 1.493,
+        "SCA_SCA_p90": 1.523,
+        "Progression_PrgC_p90": 1.806,
+        "Progression_PrgP_p90": -0.01,
+        "Total_Cmp_p90": -0.515,
+        "Pass Types_Crs_p90": 0.543,
+        "Tkl_Mid 3rd_p90": -0.649,
+        "Clr__p90": -0.969
+      }
+    },
+    {
+      "cluster_id": 2,
+      "order": 8,
+      "name": "Buteur / Pivot de Surface",
+      "short": "Buteur / Pivot",
+      "line": "Attaque",
+      "color": "#ef4444",
+      "description": "Avant-centre finisseur focalisé sur les npxG, touches dans la surface adverse, volume de tirs et jeu aérien.",
+      "count": 1340,
+      "share_pct": 11.27,
+      "hybrid_pct": 8.96,
+      "mean_purity_pct": 92.6,
+      "top_pos_fbref": {
+        "FW": 1059,
+        "FW,MF": 239,
+        "MF,FW": 32
+      },
+      "top_strengths_z": {
+        "Expected_npxG_p90": 1.72,
+        "Touches_Att Pen_p90": 1.43,
+        "Standard_Sh/90": 1.33,
+        "Aerial Duels_Won_p90": 0.98,
+        "Progression_PrgR_p90": 0.69
+      },
+      "top_weaknesses_z": {
+        "Performance_Recov_p90": -1.53,
+        "Total_Cmp_p90": -1.41,
+        "Long_Att_p90": -1.39
+      },
+      "radar_z": {
+        "Expected_npxG_p90": 1.725,
+        "SCA_SCA_p90": 0.038,
+        "Progression_PrgC_p90": -0.329,
+        "Progression_PrgP_p90": -1.181,
+        "Total_Cmp_p90": -1.414,
+        "Pass Types_Crs_p90": -0.616,
+        "Tkl_Mid 3rd_p90": -0.809,
+        "Clr__p90": -0.755
+      }
+    }
+  ],
+  "top_hybrid_pairs": {
+    "Ailier / MO Liaison + Ailier Percutant": 451,
+    "DC Relanceur + DC Stoppeur": 420,
+    "Métronome + Sentinelle": 321,
+    "Ailier / MO Liaison + Meneur / Créateur": 212,
+    "Latéral Défensif + Meneur / Créateur": 209,
+    "Ailier / MO Liaison + Sentinelle": 173,
+    "Ailier / MO Liaison + Métronome": 162,
+    "DC Relanceur + Latéral Défensif": 130
+  },
+  "case_studies": [
+    {
+      "player": "Lionel Messi",
+      "squad": "Barcelona",
+      "season": "2020-21",
+      "pos_fbref": "FW,MF",
+      "role_principal": "Ailier Percutant / Créateur Élite",
+      "prob_principal": 98.8,
+      "role_secondaire": "Meneur / Créateur Avancé (N°10 & Piston)",
+      "prob_secondaire": 1.2,
+      "entropy_norm": 0.03,
+      "is_hybrid": false
+    },
+    {
+      "player": "Kylian Mbappé",
+      "squad": "Real Madrid",
+      "season": "2024-25",
+      "pos_fbref": "FW",
+      "role_principal": "Ailier Percutant / Créateur Élite",
+      "prob_principal": 100.0,
+      "role_secondaire": "Milieu Offensif / Ailier de Liaison",
+      "prob_secondaire": 0.0,
+      "entropy_norm": 0.0,
+      "is_hybrid": false
+    },
+    {
+      "player": "Erling Haaland",
+      "squad": "Manchester City",
+      "season": "2023-24",
+      "pos_fbref": "FW",
+      "role_principal": "Buteur / Pivot de Surface",
+      "prob_principal": 99.2,
+      "role_secondaire": "Ailier Percutant / Créateur Élite",
+      "prob_secondaire": 0.8,
+      "entropy_norm": 0.021,
+      "is_hybrid": false
+    },
+    {
+      "player": "Mohamed Salah",
+      "squad": "Liverpool",
+      "season": "2024-25",
+      "pos_fbref": "FW",
+      "role_principal": "Ailier Percutant / Créateur Élite",
+      "prob_principal": 99.9,
+      "role_secondaire": "Milieu Offensif / Ailier de Liaison",
+      "prob_secondaire": 0.1,
+      "entropy_norm": 0.002,
+      "is_hybrid": false
+    },
+    {
+      "player": "Vitinha",
+      "squad": "Paris S-G",
+      "season": "2024-25",
+      "pos_fbref": "MF",
+      "role_principal": "Métronome / Regista",
+      "prob_principal": 98.3,
+      "role_secondaire": "Meneur / Créateur Avancé (N°10 & Piston)",
+      "prob_secondaire": 1.7,
+      "entropy_norm": 0.039,
+      "is_hybrid": false
+    },
+    {
+      "player": "Martin Ødegaard",
+      "squad": "Arsenal",
+      "season": "2023-24",
+      "pos_fbref": "MF",
+      "role_principal": "Meneur / Créateur Avancé (N°10 & Piston)",
+      "prob_principal": 99.3,
+      "role_secondaire": "Ailier Percutant / Créateur Élite",
+      "prob_secondaire": 0.5,
+      "entropy_norm": 0.022,
+      "is_hybrid": false
+    },
+    {
+      "player": "Achraf Hakimi",
+      "squad": "Paris S-G",
+      "season": "2024-25",
+      "pos_fbref": "DF",
+      "role_principal": "Meneur / Créateur Avancé (N°10 & Piston)",
+      "prob_principal": 100.0,
+      "role_secondaire": "Latéral Défensif & Couloir",
+      "prob_secondaire": 0.0,
+      "entropy_norm": 0.001,
+      "is_hybrid": false
+    },
+    {
+      "player": "Virgil van Dijk",
+      "squad": "Liverpool",
+      "season": "2024-25",
+      "pos_fbref": "DF",
+      "role_principal": "Défenseur Central Relanceur",
+      "prob_principal": 99.5,
+      "role_secondaire": "Défenseur Central Stoppeur",
+      "prob_secondaire": 0.5,
+      "entropy_norm": 0.015,
+      "is_hybrid": false
+    },
+    {
+      "player": "N'Golo Kanté",
+      "squad": "Chelsea",
+      "season": "2020-21",
+      "pos_fbref": "MF",
+      "role_principal": "Sentinelle / Récupérateur",
+      "prob_principal": 88.7,
+      "role_secondaire": "Métronome / Regista",
+      "prob_secondaire": 11.1,
+      "entropy_norm": 0.165,
+      "is_hybrid": false
+    },
+    {
+      "player": "Rodri",
+      "squad": "Manchester City",
+      "season": "2023-24",
+      "pos_fbref": "MF",
+      "role_principal": "Meneur / Créateur Avancé (N°10 & Piston)",
+      "prob_principal": 64.3,
+      "role_secondaire": "Métronome / Regista",
+      "prob_secondaire": 35.7,
+      "entropy_norm": 0.297,
+      "is_hybrid": true
+    },
+    {
+      "player": "Antoine Griezmann",
+      "squad": "Atlético Madrid",
+      "season": "2024-25",
+      "pos_fbref": "FW,MF",
+      "role_principal": "Milieu Offensif / Ailier de Liaison",
+      "prob_principal": 50.1,
+      "role_secondaire": "Meneur / Créateur Avancé (N°10 & Piston)",
+      "prob_secondaire": 42.3,
+      "entropy_norm": 0.421,
+      "is_hybrid": true
+    },
+    {
+      "player": "Bernardo Silva",
+      "squad": "Manchester City",
+      "season": "2022-23",
+      "pos_fbref": "MF,FW",
+      "role_principal": "Meneur / Créateur Avancé (N°10 & Piston)",
+      "prob_principal": 60.7,
+      "role_secondaire": "Milieu Offensif / Ailier de Liaison",
+      "prob_secondaire": 37.1,
+      "entropy_norm": 0.353,
+      "is_hybrid": true
+    },
+    {
+      "player": "Joško Gvardiol",
+      "squad": "Manchester City",
+      "season": "2023-24",
+      "pos_fbref": "DF",
+      "role_principal": "Métronome / Regista",
+      "prob_principal": 45.9,
+      "role_secondaire": "Meneur / Créateur Avancé (N°10 & Piston)",
+      "prob_secondaire": 33.3,
+      "entropy_norm": 0.531,
+      "is_hybrid": true
+    },
+    {
+      "player": "Jurriën Timber",
+      "squad": "Arsenal",
+      "season": "2024-25",
+      "pos_fbref": "DF",
+      "role_principal": "Sentinelle / Récupérateur",
+      "prob_principal": 38.4,
+      "role_secondaire": "Latéral Défensif & Couloir",
+      "prob_secondaire": 33.0,
+      "entropy_norm": 0.565,
+      "is_hybrid": true
+    },
+    {
+      "player": "Jules Koundé",
+      "squad": "Barcelona",
+      "season": "2024-25",
+      "pos_fbref": "DF",
+      "role_principal": "Latéral Défensif & Couloir",
+      "prob_principal": 52.9,
+      "role_secondaire": "Meneur / Créateur Avancé (N°10 & Piston)",
+      "prob_secondaire": 45.1,
+      "entropy_norm": 0.353,
+      "is_hybrid": true
+    },
+    {
+      "player": "Pablo Barrios",
+      "squad": "Atlético Madrid",
+      "season": "2024-25",
+      "pos_fbref": "MF",
+      "role_principal": "Métronome / Regista",
+      "prob_principal": 54.8,
+      "role_secondaire": "Sentinelle / Récupérateur",
+      "prob_secondaire": 36.1,
+      "entropy_norm": 0.447,
+      "is_hybrid": true
+    },
+    {
+      "player": "Granit Xhaka",
+      "squad": "Arsenal",
+      "season": "2022-23",
+      "pos_fbref": "MF",
+      "role_principal": "Sentinelle / Récupérateur",
+      "prob_principal": 53.8,
+      "role_secondaire": "Milieu Offensif / Ailier de Liaison",
+      "prob_secondaire": 27.8,
+      "entropy_norm": 0.51,
+      "is_hybrid": true
+    },
+    {
+      "player": "Julián Álvarez",
+      "squad": "Manchester City",
+      "season": "2023-24",
+      "pos_fbref": "MF,FW",
+      "role_principal": "Milieu Offensif / Ailier de Liaison",
+      "prob_principal": 50.4,
+      "role_secondaire": "Ailier Percutant / Créateur Élite",
+      "prob_secondaire": 46.0,
+      "entropy_norm": 0.375,
+      "is_hybrid": true
+    }
+  ]
+}

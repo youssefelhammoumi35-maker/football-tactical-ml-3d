@@ -1,0 +1,1616 @@
+[
+  {
+    "title": "Métronome / Regista U26 pour Arsenal (Possession & Pressing Haut)",
+    "team": {
+      "squad": "Arsenal",
+      "comp": "ENG-Premier League",
+      "season": 2425,
+      "season_label": "2024-25",
+      "style_id": 1,
+      "style_name": "Domination Totale (Possession & Pressing Haut)",
+      "style_short": "Possession & Pressing",
+      "possession": 0.77,
+      "verticalite": -2.066,
+      "pressing_haut": 2.697,
+      "possession_100": 58.6,
+      "verticalite_100": 8.4,
+      "pressing_haut_100": 97.8
+    },
+    "target_role_id": 5,
+    "target_role": "Métronome / Regista",
+    "prototype_radar_z": {
+      "Expected_npxG_p90": -0.368,
+      "SCA_SCA_p90": 0.565,
+      "Progression_PrgC_p90": -0.109,
+      "Progression_PrgP_p90": 1.969,
+      "Total_Cmp_p90": 1.613,
+      "Pass Types_Crs_p90": -0.259,
+      "Tkl_Mid 3rd_p90": 1.43,
+      "Clr__p90": -0.524
+    },
+    "candidates_evaluated": 73,
+    "recommendations": [
+      {
+        "rank": 1,
+        "player_idx": 4699,
+        "player": "Marc Casado",
+        "squad": "Barcelona",
+        "comp": "ESP-La Liga",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 20,
+        "pos_fbref": "MF",
+        "minutes": 1611,
+        "role_principal": "Métronome / Regista",
+        "role_short": "Métronome",
+        "role_secondaire": "Sentinelle / Récupérateur",
+        "prob_target_role_pct": 95.1,
+        "is_hybrid": false,
+        "tactical_fit_score": 93.9,
+        "style_fit_score": 91.7,
+        "role_fit_score": 97.3,
+        "dna_fit_score": 94.6,
+        "top_strengths": [
+          {
+            "feature": "1/3__p90",
+            "label_fr": "Passes dans le dernier tiers / 90",
+            "player_z": 2.84,
+            "club_target_z": 2.28
+          },
+          {
+            "feature": "Touches_Mid 3rd_p90",
+            "label_fr": "Touches tiers médian / 90",
+            "player_z": 2.92,
+            "club_target_z": 1.87
+          },
+          {
+            "feature": "Total_Cmp_p90",
+            "label_fr": "Passes réussies / 90",
+            "player_z": 2.08,
+            "club_target_z": 1.61
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "PPA__p90",
+            "label_fr": "Passes dans la surface / 90",
+            "player_z": -0.75,
+            "club_target_z": 0.64,
+            "gap_z": -1.39
+          },
+          {
+            "feature": "Touches_Att 3rd_p90",
+            "label_fr": "Touches tiers offensif / 90",
+            "player_z": 0.15,
+            "club_target_z": 0.53,
+            "gap_z": -0.38
+          }
+        ],
+        "pc1": -2.159,
+        "pc2": 3.528,
+        "pc3": 2.54
+      },
+      {
+        "rank": 2,
+        "player_idx": 7209,
+        "player": "João Neves",
+        "squad": "Paris S-G",
+        "comp": "FRA-Ligue 1",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 19,
+        "pos_fbref": "MF,DF",
+        "minutes": 1844,
+        "role_principal": "Métronome / Regista",
+        "role_short": "Métronome",
+        "role_secondaire": "Meneur / Créateur Avancé (N°10 & Piston)",
+        "prob_target_role_pct": 85.0,
+        "is_hybrid": false,
+        "tactical_fit_score": 92.7,
+        "style_fit_score": 94.0,
+        "role_fit_score": 91.5,
+        "dna_fit_score": 91.0,
+        "top_strengths": [
+          {
+            "feature": "Touches_Mid 3rd_p90",
+            "label_fr": "Touches tiers médian / 90",
+            "player_z": 2.26,
+            "club_target_z": 1.87
+          },
+          {
+            "feature": "Total_Cmp_p90",
+            "label_fr": "Passes réussies / 90",
+            "player_z": 2.38,
+            "club_target_z": 1.61
+          },
+          {
+            "feature": "1/3__p90",
+            "label_fr": "Passes dans le dernier tiers / 90",
+            "player_z": 1.97,
+            "club_target_z": 2.28
+          }
+        ],
+        "watchouts": [],
+        "pc1": -0.218,
+        "pc2": 5.25,
+        "pc3": 3.169
+      },
+      {
+        "rank": 3,
+        "player_idx": 9149,
+        "player": "Aleksandar Pavlovic",
+        "squad": "Bayern Munich",
+        "comp": "GER-Bundesliga",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 20,
+        "pos_fbref": "MF",
+        "minutes": 1451,
+        "role_principal": "Métronome / Regista",
+        "role_short": "Métronome",
+        "role_secondaire": "Meneur / Créateur Avancé (N°10 & Piston)",
+        "prob_target_role_pct": 97.1,
+        "is_hybrid": false,
+        "tactical_fit_score": 92.4,
+        "style_fit_score": 90.4,
+        "role_fit_score": 98.4,
+        "dna_fit_score": 88.4,
+        "top_strengths": [
+          {
+            "feature": "Progression_PrgP_p90",
+            "label_fr": "Passes progressives / 90",
+            "player_z": 2.3,
+            "club_target_z": 1.97
+          },
+          {
+            "feature": "1/3__p90",
+            "label_fr": "Passes dans le dernier tiers / 90",
+            "player_z": 3.89,
+            "club_target_z": 2.28
+          },
+          {
+            "feature": "Touches_Mid 3rd_p90",
+            "label_fr": "Touches tiers médian / 90",
+            "player_z": 3.35,
+            "club_target_z": 1.87
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "SCA_SCA_p90",
+            "label_fr": "Actions menant à un tir (SCA / 90)",
+            "player_z": -0.27,
+            "club_target_z": 0.57,
+            "gap_z": -0.83
+          },
+          {
+            "feature": "Performance_Recov_p90",
+            "label_fr": "Récupérations de balle / 90",
+            "player_z": -0.33,
+            "club_target_z": 0.9,
+            "gap_z": -1.23
+          }
+        ],
+        "pc1": -2.27,
+        "pc2": 5.092,
+        "pc3": 3.824
+      },
+      {
+        "rank": 4,
+        "player_idx": 7217,
+        "player": "Warren Zaïre-Emery",
+        "squad": "Paris S-G",
+        "comp": "FRA-Ligue 1",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 18,
+        "pos_fbref": "MF,DF",
+        "minutes": 2050,
+        "role_principal": "Métronome / Regista",
+        "role_short": "Métronome",
+        "role_secondaire": "Sentinelle / Récupérateur",
+        "prob_target_role_pct": 83.1,
+        "is_hybrid": false,
+        "tactical_fit_score": 90.6,
+        "style_fit_score": 89.9,
+        "role_fit_score": 90.3,
+        "dna_fit_score": 92.9,
+        "top_strengths": [
+          {
+            "feature": "Total_Cmp_p90",
+            "label_fr": "Passes réussies / 90",
+            "player_z": 2.09,
+            "club_target_z": 1.61
+          },
+          {
+            "feature": "Touches_Mid 3rd_p90",
+            "label_fr": "Touches tiers médian / 90",
+            "player_z": 1.77,
+            "club_target_z": 1.87
+          },
+          {
+            "feature": "Total_Cmp%",
+            "label_fr": "% Précision des passes",
+            "player_z": 1.89,
+            "club_target_z": 1.17
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "PPA__p90",
+            "label_fr": "Passes dans la surface / 90",
+            "player_z": -0.65,
+            "club_target_z": 0.64,
+            "gap_z": -1.29
+          },
+          {
+            "feature": "1/3__p90",
+            "label_fr": "Passes dans le dernier tiers / 90",
+            "player_z": 1.29,
+            "club_target_z": 2.28,
+            "gap_z": -0.99
+          }
+        ],
+        "pc1": -0.665,
+        "pc2": 3.434,
+        "pc3": 2.074
+      },
+      {
+        "rank": 5,
+        "player_idx": 7216,
+        "player": "Vitinha",
+        "squad": "Paris S-G",
+        "comp": "FRA-Ligue 1",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 24,
+        "pos_fbref": "MF",
+        "minutes": 2042,
+        "role_principal": "Métronome / Regista",
+        "role_short": "Métronome",
+        "role_secondaire": "Meneur / Créateur Avancé (N°10 & Piston)",
+        "prob_target_role_pct": 98.3,
+        "is_hybrid": false,
+        "tactical_fit_score": 90.0,
+        "style_fit_score": 89.2,
+        "role_fit_score": 99.1,
+        "dna_fit_score": 78.5,
+        "top_strengths": [
+          {
+            "feature": "1/3__p90",
+            "label_fr": "Passes dans le dernier tiers / 90",
+            "player_z": 3.89,
+            "club_target_z": 2.28
+          },
+          {
+            "feature": "Progression_PrgP_p90",
+            "label_fr": "Passes progressives / 90",
+            "player_z": 3.39,
+            "club_target_z": 1.97
+          },
+          {
+            "feature": "Touches_Mid 3rd_p90",
+            "label_fr": "Touches tiers médian / 90",
+            "player_z": 3.35,
+            "club_target_z": 1.87
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "Tkl_Att 3rd_p90",
+            "label_fr": "Tacles tiers offensif / 90",
+            "player_z": -0.46,
+            "club_target_z": 1.34,
+            "gap_z": -1.79
+          }
+        ],
+        "pc1": -0.485,
+        "pc2": 7.699,
+        "pc3": 4.466
+      }
+    ]
+  },
+  {
+    "title": "Ailier Percutant Élite U25 pour Manchester City",
+    "team": {
+      "squad": "Manchester City",
+      "comp": "ENG-Premier League",
+      "season": 2425,
+      "season_label": "2024-25",
+      "style_id": 1,
+      "style_name": "Domination Totale (Possession & Pressing Haut)",
+      "style_short": "Possession & Pressing",
+      "possession": 1.761,
+      "verticalite": -2.167,
+      "pressing_haut": 1.759,
+      "possession_100": 76.4,
+      "verticalite_100": 6.8,
+      "pressing_haut_100": 80.8
+    },
+    "target_role_id": 3,
+    "target_role": "Ailier Percutant / Créateur Élite",
+    "prototype_radar_z": {
+      "Expected_npxG_p90": 1.937,
+      "SCA_SCA_p90": 1.85,
+      "Progression_PrgC_p90": 2.09,
+      "Progression_PrgP_p90": 0.275,
+      "Total_Cmp_p90": -0.236,
+      "Pass Types_Crs_p90": 0.54,
+      "Tkl_Mid 3rd_p90": -0.659,
+      "Clr__p90": -1.014
+    },
+    "candidates_evaluated": 85,
+    "recommendations": [
+      {
+        "rank": 1,
+        "player_idx": 2345,
+        "player": "Amad Diallo",
+        "squad": "Manchester Utd",
+        "comp": "ENG-Premier League",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 22,
+        "pos_fbref": "MF,FW",
+        "minutes": 1901,
+        "role_principal": "Ailier Percutant / Créateur Élite",
+        "role_short": "Ailier Percutant",
+        "role_secondaire": "Meneur / Créateur Avancé (N°10 & Piston)",
+        "prob_target_role_pct": 95.0,
+        "is_hybrid": false,
+        "tactical_fit_score": 94.7,
+        "style_fit_score": 93.5,
+        "role_fit_score": 97.2,
+        "dna_fit_score": 94.0,
+        "top_strengths": [
+          {
+            "feature": "Carries_CPA_p90",
+            "label_fr": "Conduites dans la surface / 90",
+            "player_z": 4.62,
+            "club_target_z": 2.94
+          },
+          {
+            "feature": "Progression_PrgC_p90",
+            "label_fr": "Conduites progressives / 90",
+            "player_z": 2.66,
+            "club_target_z": 2.09
+          },
+          {
+            "feature": "Touches_Att Pen_p90",
+            "label_fr": "Touches surface adverse / 90",
+            "player_z": 2.43,
+            "club_target_z": 2.55
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "Expected_npxG_p90",
+            "label_fr": "npxG / 90",
+            "player_z": 0.75,
+            "club_target_z": 1.94,
+            "gap_z": -1.18
+          },
+          {
+            "feature": "Pass Types_Crs_p90",
+            "label_fr": "Centres / 90",
+            "player_z": 0.1,
+            "club_target_z": 0.54,
+            "gap_z": -0.44
+          }
+        ],
+        "pc1": 6.372,
+        "pc2": 1.308,
+        "pc3": -0.08
+      },
+      {
+        "rank": 2,
+        "player_idx": 4698,
+        "player": "Lamine Yamal",
+        "squad": "Barcelona",
+        "comp": "ESP-La Liga",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 17,
+        "pos_fbref": "FW",
+        "minutes": 2856,
+        "role_principal": "Ailier Percutant / Créateur Élite",
+        "role_short": "Ailier Percutant",
+        "role_secondaire": "Meneur / Créateur Avancé (N°10 & Piston)",
+        "prob_target_role_pct": 98.1,
+        "is_hybrid": false,
+        "tactical_fit_score": 94.3,
+        "style_fit_score": 90.8,
+        "role_fit_score": 99.0,
+        "dna_fit_score": 96.3,
+        "top_strengths": [
+          {
+            "feature": "Touches_Att Pen_p90",
+            "label_fr": "Touches surface adverse / 90",
+            "player_z": 2.97,
+            "club_target_z": 2.55
+          },
+          {
+            "feature": "Carries_CPA_p90",
+            "label_fr": "Conduites dans la surface / 90",
+            "player_z": 4.62,
+            "club_target_z": 2.94
+          },
+          {
+            "feature": "Progression_PrgR_p90",
+            "label_fr": "Réceptions progressives / 90",
+            "player_z": 3.04,
+            "club_target_z": 2.19
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "Expected_npxG_p90",
+            "label_fr": "npxG / 90",
+            "player_z": 1.42,
+            "club_target_z": 1.94,
+            "gap_z": -0.52
+          },
+          {
+            "feature": "Standard_SoT%",
+            "label_fr": "% Tirs cadrés",
+            "player_z": 0.13,
+            "club_target_z": 0.7,
+            "gap_z": -0.57
+          }
+        ],
+        "pc1": 11.296,
+        "pc2": 3.858,
+        "pc3": 0.752
+      },
+      {
+        "rank": 3,
+        "player_idx": 7205,
+        "player": "Bradley Barcola",
+        "squad": "Paris S-G",
+        "comp": "FRA-Ligue 1",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 21,
+        "pos_fbref": "FW",
+        "minutes": 2181,
+        "role_principal": "Ailier Percutant / Créateur Élite",
+        "role_short": "Ailier Percutant",
+        "role_secondaire": "Milieu Offensif / Ailier de Liaison",
+        "prob_target_role_pct": 100.0,
+        "is_hybrid": false,
+        "tactical_fit_score": 93.5,
+        "style_fit_score": 93.5,
+        "role_fit_score": 100.0,
+        "dna_fit_score": 83.8,
+        "top_strengths": [
+          {
+            "feature": "Carries_CPA_p90",
+            "label_fr": "Conduites dans la surface / 90",
+            "player_z": 4.62,
+            "club_target_z": 2.94
+          },
+          {
+            "feature": "Touches_Att Pen_p90",
+            "label_fr": "Touches surface adverse / 90",
+            "player_z": 3.49,
+            "club_target_z": 2.55
+          },
+          {
+            "feature": "Progression_PrgR_p90",
+            "label_fr": "Réceptions progressives / 90",
+            "player_z": 3.04,
+            "club_target_z": 2.19
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "Pass Types_Crs_p90",
+            "label_fr": "Centres / 90",
+            "player_z": -0.4,
+            "club_target_z": 0.54,
+            "gap_z": -0.94
+          },
+          {
+            "feature": "Pass Types_TB_p90",
+            "label_fr": "Passes en profondeur / 90",
+            "player_z": 0.88,
+            "club_target_z": 1.58,
+            "gap_z": -0.69
+          }
+        ],
+        "pc1": 9.222,
+        "pc2": 0.313,
+        "pc3": 1.584
+      },
+      {
+        "rank": 4,
+        "player_idx": 2228,
+        "player": "Jadon Sancho",
+        "squad": "Chelsea",
+        "comp": "ENG-Premier League",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 24,
+        "pos_fbref": "FW",
+        "minutes": 1764,
+        "role_principal": "Ailier Percutant / Créateur Élite",
+        "role_short": "Ailier Percutant",
+        "role_secondaire": "Meneur / Créateur Avancé (N°10 & Piston)",
+        "prob_target_role_pct": 95.8,
+        "is_hybrid": false,
+        "tactical_fit_score": 92.8,
+        "style_fit_score": 90.3,
+        "role_fit_score": 97.7,
+        "dna_fit_score": 91.6,
+        "top_strengths": [
+          {
+            "feature": "Carries_CPA_p90",
+            "label_fr": "Conduites dans la surface / 90",
+            "player_z": 4.51,
+            "club_target_z": 2.94
+          },
+          {
+            "feature": "Progression_PrgC_p90",
+            "label_fr": "Conduites progressives / 90",
+            "player_z": 2.69,
+            "club_target_z": 2.09
+          },
+          {
+            "feature": "Touches_Att Pen_p90",
+            "label_fr": "Touches surface adverse / 90",
+            "player_z": 2.41,
+            "club_target_z": 2.55
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "Expected_npxG_p90",
+            "label_fr": "npxG / 90",
+            "player_z": -0.1,
+            "club_target_z": 1.94,
+            "gap_z": -2.04
+          },
+          {
+            "feature": "Standard_Sh/90",
+            "label_fr": "Tirs / 90",
+            "player_z": -0.02,
+            "club_target_z": 1.93,
+            "gap_z": -1.95
+          }
+        ],
+        "pc1": 6.945,
+        "pc2": 0.824,
+        "pc3": 0.722
+      },
+      {
+        "rank": 5,
+        "player_idx": 2344,
+        "player": "Alejandro Garnacho",
+        "squad": "Manchester Utd",
+        "comp": "ENG-Premier League",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 20,
+        "pos_fbref": "MF,FW",
+        "minutes": 2199,
+        "role_principal": "Ailier Percutant / Créateur Élite",
+        "role_short": "Ailier Percutant",
+        "role_secondaire": "Milieu Offensif / Ailier de Liaison",
+        "prob_target_role_pct": 94.2,
+        "is_hybrid": false,
+        "tactical_fit_score": 92.2,
+        "style_fit_score": 92.6,
+        "role_fit_score": 96.8,
+        "dna_fit_score": 84.4,
+        "top_strengths": [
+          {
+            "feature": "Carries_CPA_p90",
+            "label_fr": "Conduites dans la surface / 90",
+            "player_z": 4.21,
+            "club_target_z": 2.94
+          },
+          {
+            "feature": "Touches_Att Pen_p90",
+            "label_fr": "Touches surface adverse / 90",
+            "player_z": 3.01,
+            "club_target_z": 2.55
+          },
+          {
+            "feature": "Progression_PrgR_p90",
+            "label_fr": "Réceptions progressives / 90",
+            "player_z": 2.61,
+            "club_target_z": 2.19
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "PPA__p90",
+            "label_fr": "Passes dans la surface / 90",
+            "player_z": 0.44,
+            "club_target_z": 1.9,
+            "gap_z": -1.46
+          },
+          {
+            "feature": "SCA_SCA_p90",
+            "label_fr": "Actions menant à un tir (SCA / 90)",
+            "player_z": 0.96,
+            "club_target_z": 1.85,
+            "gap_z": -0.89
+          }
+        ],
+        "pc1": 7.843,
+        "pc2": -0.266,
+        "pc3": 0.347
+      }
+    ]
+  },
+  {
+    "title": "Sentinelle / Récupérateur U26 pour Atlético Madrid (Contrôle Patient)",
+    "team": {
+      "squad": "Atlético Madrid",
+      "comp": "ESP-La Liga",
+      "season": 2425,
+      "season_label": "2024-25",
+      "style_id": 4,
+      "style_name": "Contrôle Patient & Bloc Médian",
+      "style_short": "Contrôle Patient",
+      "possession": 0.926,
+      "verticalite": -0.906,
+      "pressing_haut": -0.297,
+      "possession_100": 61.4,
+      "verticalite_100": 27.3,
+      "pressing_haut_100": 43.5
+    },
+    "target_role_id": 4,
+    "target_role": "Sentinelle / Récupérateur",
+    "prototype_radar_z": {
+      "Expected_npxG_p90": -0.411,
+      "SCA_SCA_p90": -0.25,
+      "Progression_PrgC_p90": -0.519,
+      "Progression_PrgP_p90": 0.53,
+      "Total_Cmp_p90": 0.477,
+      "Pass Types_Crs_p90": -0.661,
+      "Tkl_Mid 3rd_p90": 1.218,
+      "Clr__p90": -0.277
+    },
+    "candidates_evaluated": 109,
+    "recommendations": [
+      {
+        "rank": 1,
+        "player_idx": 9306,
+        "player": "Arthur Vermeeren",
+        "squad": "RB Leipzig",
+        "comp": "GER-Bundesliga",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 19,
+        "pos_fbref": "MF",
+        "minutes": 1572,
+        "role_principal": "Sentinelle / Récupérateur",
+        "role_short": "Sentinelle",
+        "role_secondaire": "Métronome / Regista",
+        "prob_target_role_pct": 93.2,
+        "is_hybrid": false,
+        "tactical_fit_score": 93.1,
+        "style_fit_score": 92.7,
+        "role_fit_score": 96.2,
+        "dna_fit_score": 89.4,
+        "top_strengths": [
+          {
+            "feature": "Touches_Mid 3rd_p90",
+            "label_fr": "Touches tiers médian / 90",
+            "player_z": 1.02,
+            "club_target_z": 0.95
+          },
+          {
+            "feature": "Long_Cmp%",
+            "label_fr": "% Précision passes longues",
+            "player_z": 1.02,
+            "club_target_z": 0.89
+          },
+          {
+            "feature": "Total_Cmp%",
+            "label_fr": "% Précision des passes",
+            "player_z": 1.05,
+            "club_target_z": 0.82
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "Performance_Recov_p90",
+            "label_fr": "Récupérations de balle / 90",
+            "player_z": 0.26,
+            "club_target_z": 0.84,
+            "gap_z": -0.58
+          },
+          {
+            "feature": "Tkl_Mid 3rd_p90",
+            "label_fr": "Tacles tiers médian / 90",
+            "player_z": 0.25,
+            "club_target_z": 1.22,
+            "gap_z": -0.97
+          }
+        ],
+        "pc1": -2.041,
+        "pc2": 0.53,
+        "pc3": 0.947
+      },
+      {
+        "rank": 2,
+        "player_idx": 4727,
+        "player": "Fran Beltrán",
+        "squad": "Celta Vigo",
+        "comp": "ESP-La Liga",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 25,
+        "pos_fbref": "MF",
+        "minutes": 2421,
+        "role_principal": "Sentinelle / Récupérateur",
+        "role_short": "Sentinelle",
+        "role_secondaire": "Métronome / Regista",
+        "prob_target_role_pct": 77.8,
+        "is_hybrid": false,
+        "tactical_fit_score": 92.8,
+        "style_fit_score": 94.5,
+        "role_fit_score": 87.1,
+        "dna_fit_score": 97.3,
+        "top_strengths": [
+          {
+            "feature": "Long_Cmp%",
+            "label_fr": "% Précision passes longues",
+            "player_z": 1.4,
+            "club_target_z": 0.89
+          },
+          {
+            "feature": "Total_Cmp%",
+            "label_fr": "% Précision des passes",
+            "player_z": 1.36,
+            "club_target_z": 0.82
+          },
+          {
+            "feature": "Touches_Mid 3rd_p90",
+            "label_fr": "Touches tiers médian / 90",
+            "player_z": 1.22,
+            "club_target_z": 0.95
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "Performance_Recov_p90",
+            "label_fr": "Récupérations de balle / 90",
+            "player_z": -0.36,
+            "club_target_z": 0.84,
+            "gap_z": -1.2
+          },
+          {
+            "feature": "Tkl_Mid 3rd_p90",
+            "label_fr": "Tacles tiers médian / 90",
+            "player_z": 0.35,
+            "club_target_z": 1.22,
+            "gap_z": -0.87
+          }
+        ],
+        "pc1": -2.117,
+        "pc2": 1.354,
+        "pc3": 2.179
+      },
+      {
+        "rank": 3,
+        "player_idx": 9201,
+        "player": "Hugo Larsson",
+        "squad": "Eint Frankfurt",
+        "comp": "GER-Bundesliga",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 20,
+        "pos_fbref": "MF",
+        "minutes": 2393,
+        "role_principal": "Sentinelle / Récupérateur",
+        "role_short": "Sentinelle",
+        "role_secondaire": "Métronome / Regista",
+        "prob_target_role_pct": 93.7,
+        "is_hybrid": false,
+        "tactical_fit_score": 92.8,
+        "style_fit_score": 91.3,
+        "role_fit_score": 96.5,
+        "dna_fit_score": 90.7,
+        "top_strengths": [
+          {
+            "feature": "Total_Cmp%",
+            "label_fr": "% Précision des passes",
+            "player_z": 1.15,
+            "club_target_z": 0.82
+          },
+          {
+            "feature": "Blocks_Blocks_p90",
+            "label_fr": "Blocs défensifs / 90",
+            "player_z": 1.23,
+            "club_target_z": 0.56
+          },
+          {
+            "feature": "Tkl_Mid 3rd_p90",
+            "label_fr": "Tacles tiers médian / 90",
+            "player_z": 0.77,
+            "club_target_z": 1.22
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "Performance_Recov_p90",
+            "label_fr": "Récupérations de balle / 90",
+            "player_z": -0.28,
+            "club_target_z": 0.84,
+            "gap_z": -1.12
+          },
+          {
+            "feature": "Touches_Mid 3rd_p90",
+            "label_fr": "Touches tiers médian / 90",
+            "player_z": 0.22,
+            "club_target_z": 0.95,
+            "gap_z": -0.73
+          }
+        ],
+        "pc1": -1.568,
+        "pc2": -0.025,
+        "pc3": 1.029
+      },
+      {
+        "rank": 4,
+        "player_idx": 2434,
+        "player": "André",
+        "squad": "Wolves",
+        "comp": "ENG-Premier League",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 23,
+        "pos_fbref": "MF",
+        "minutes": 2472,
+        "role_principal": "Sentinelle / Récupérateur",
+        "role_short": "Sentinelle",
+        "role_secondaire": "Métronome / Regista",
+        "prob_target_role_pct": 98.2,
+        "is_hybrid": false,
+        "tactical_fit_score": 92.7,
+        "style_fit_score": 94.3,
+        "role_fit_score": 99.0,
+        "dna_fit_score": 79.1,
+        "top_strengths": [
+          {
+            "feature": "Tkl_Mid 3rd_p90",
+            "label_fr": "Tacles tiers médian / 90",
+            "player_z": 2.25,
+            "club_target_z": 1.22
+          },
+          {
+            "feature": "Performance_Recov_p90",
+            "label_fr": "Récupérations de balle / 90",
+            "player_z": 1.35,
+            "club_target_z": 0.84
+          },
+          {
+            "feature": "Touches_Mid 3rd_p90",
+            "label_fr": "Touches tiers médian / 90",
+            "player_z": 1.0,
+            "club_target_z": 0.95
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "Progression_PrgP_p90",
+            "label_fr": "Passes progressives / 90",
+            "player_z": 0.08,
+            "club_target_z": 0.53,
+            "gap_z": -0.45
+          }
+        ],
+        "pc1": -3.421,
+        "pc2": 1.687,
+        "pc3": 1.2
+      },
+      {
+        "rank": 5,
+        "player_idx": 7236,
+        "player": "Azor Matusiwa",
+        "squad": "Rennes",
+        "comp": "FRA-Ligue 1",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 26,
+        "pos_fbref": "MF",
+        "minutes": 2078,
+        "role_principal": "Sentinelle / Récupérateur",
+        "role_short": "Sentinelle",
+        "role_secondaire": "Métronome / Regista",
+        "prob_target_role_pct": 87.8,
+        "is_hybrid": false,
+        "tactical_fit_score": 91.5,
+        "style_fit_score": 93.6,
+        "role_fit_score": 93.1,
+        "dna_fit_score": 84.1,
+        "top_strengths": [
+          {
+            "feature": "Tkl_Mid 3rd_p90",
+            "label_fr": "Tacles tiers médian / 90",
+            "player_z": 1.73,
+            "club_target_z": 1.22
+          },
+          {
+            "feature": "Total_Cmp%",
+            "label_fr": "% Précision des passes",
+            "player_z": 1.17,
+            "club_target_z": 0.82
+          },
+          {
+            "feature": "1/3__p90",
+            "label_fr": "Passes dans le dernier tiers / 90",
+            "player_z": 1.07,
+            "club_target_z": 0.73
+          }
+        ],
+        "watchouts": [],
+        "pc1": -3.387,
+        "pc2": 1.509,
+        "pc3": 1.583
+      }
+    ]
+  },
+  {
+    "title": "Défenseur Central Relanceur U25 pour le PSG de Luis Enrique",
+    "team": {
+      "squad": "Paris S-G",
+      "comp": "FRA-Ligue 1",
+      "season": 2425,
+      "season_label": "2024-25",
+      "style_id": 1,
+      "style_name": "Domination Totale (Possession & Pressing Haut)",
+      "style_short": "Possession & Pressing",
+      "possession": 3.084,
+      "verticalite": -1.312,
+      "pressing_haut": 2.808,
+      "possession_100": 100.0,
+      "verticalite_100": 20.7,
+      "pressing_haut_100": 99.8
+    },
+    "target_role_id": 8,
+    "target_role": "Défenseur Central Relanceur",
+    "prototype_radar_z": {
+      "Expected_npxG_p90": -0.529,
+      "SCA_SCA_p90": -0.937,
+      "Progression_PrgC_p90": -0.603,
+      "Progression_PrgP_p90": 1.059,
+      "Total_Cmp_p90": 2.662,
+      "Pass Types_Crs_p90": -0.828,
+      "Tkl_Mid 3rd_p90": -0.322,
+      "Clr__p90": 0.699
+    },
+    "candidates_evaluated": 64,
+    "recommendations": [
+      {
+        "rank": 1,
+        "player_idx": 7134,
+        "player": "Leonardo Balerdi",
+        "squad": "Marseille",
+        "comp": "FRA-Ligue 1",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 25,
+        "pos_fbref": "DF",
+        "minutes": 2273,
+        "role_principal": "Défenseur Central Relanceur",
+        "role_short": "DC Relanceur",
+        "role_secondaire": "Défenseur Central Stoppeur",
+        "prob_target_role_pct": 97.7,
+        "is_hybrid": false,
+        "tactical_fit_score": 96.3,
+        "style_fit_score": 96.3,
+        "role_fit_score": 98.7,
+        "dna_fit_score": 92.9,
+        "top_strengths": [
+          {
+            "feature": "Total_Cmp_p90",
+            "label_fr": "Passes réussies / 90",
+            "player_z": 3.14,
+            "club_target_z": 2.66
+          },
+          {
+            "feature": "Touches_Mid 3rd_p90",
+            "label_fr": "Touches tiers médian / 90",
+            "player_z": 3.35,
+            "club_target_z": 2.53
+          },
+          {
+            "feature": "Touches_Def 3rd_p90",
+            "label_fr": "Touches tiers défensif / 90",
+            "player_z": 2.63,
+            "club_target_z": 1.77
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "Progression_PrgP_p90",
+            "label_fr": "Passes progressives / 90",
+            "player_z": 0.19,
+            "club_target_z": 1.06,
+            "gap_z": -0.87
+          },
+          {
+            "feature": "1/3__p90",
+            "label_fr": "Passes dans le dernier tiers / 90",
+            "player_z": 1.79,
+            "club_target_z": 2.2,
+            "gap_z": -0.41
+          }
+        ],
+        "pc1": -5.647,
+        "pc2": 2.246,
+        "pc3": 1.987
+      },
+      {
+        "rank": 2,
+        "player_idx": 9151,
+        "player": "Dayot Upamecano",
+        "squad": "Bayern Munich",
+        "comp": "GER-Bundesliga",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 25,
+        "pos_fbref": "DF",
+        "minutes": 1759,
+        "role_principal": "Défenseur Central Relanceur",
+        "role_short": "DC Relanceur",
+        "role_secondaire": "Métronome / Regista",
+        "prob_target_role_pct": 99.6,
+        "is_hybrid": false,
+        "tactical_fit_score": 95.7,
+        "style_fit_score": 95.9,
+        "role_fit_score": 99.8,
+        "dna_fit_score": 88.8,
+        "top_strengths": [
+          {
+            "feature": "Total_Cmp_p90",
+            "label_fr": "Passes réussies / 90",
+            "player_z": 3.14,
+            "club_target_z": 2.66
+          },
+          {
+            "feature": "Touches_Mid 3rd_p90",
+            "label_fr": "Touches tiers médian / 90",
+            "player_z": 3.35,
+            "club_target_z": 2.53
+          },
+          {
+            "feature": "1/3__p90",
+            "label_fr": "Passes dans le dernier tiers / 90",
+            "player_z": 3.89,
+            "club_target_z": 2.2
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "Clr__p90",
+            "label_fr": "Dégagements / 90",
+            "player_z": 0.2,
+            "club_target_z": 0.7,
+            "gap_z": -0.5
+          },
+          {
+            "feature": "Challenges_Tkl%",
+            "label_fr": "% Tacles réussis vs dribbleurs",
+            "player_z": 0.64,
+            "club_target_z": 1.04,
+            "gap_z": -0.4
+          }
+        ],
+        "pc1": -5.206,
+        "pc2": 2.998,
+        "pc3": 3.439
+      },
+      {
+        "rank": 3,
+        "player_idx": 7096,
+        "player": "Alexsandro Ribeiro",
+        "squad": "Lille",
+        "comp": "FRA-Ligue 1",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 24,
+        "pos_fbref": "DF",
+        "minutes": 2700,
+        "role_principal": "Défenseur Central Relanceur",
+        "role_short": "DC Relanceur",
+        "role_secondaire": "Défenseur Central Stoppeur",
+        "prob_target_role_pct": 99.0,
+        "is_hybrid": false,
+        "tactical_fit_score": 95.1,
+        "style_fit_score": 97.5,
+        "role_fit_score": 99.4,
+        "dna_fit_score": 82.8,
+        "top_strengths": [
+          {
+            "feature": "Total_Cmp_p90",
+            "label_fr": "Passes réussies / 90",
+            "player_z": 2.42,
+            "club_target_z": 2.66
+          },
+          {
+            "feature": "Touches_Mid 3rd_p90",
+            "label_fr": "Touches tiers médian / 90",
+            "player_z": 2.17,
+            "club_target_z": 2.53
+          },
+          {
+            "feature": "1/3__p90",
+            "label_fr": "Passes dans le dernier tiers / 90",
+            "player_z": 2.04,
+            "club_target_z": 2.2
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "Touches_Mid 3rd_p90",
+            "label_fr": "Touches tiers médian / 90",
+            "player_z": 2.17,
+            "club_target_z": 2.53,
+            "gap_z": -0.37
+          },
+          {
+            "feature": "Long_Cmp%",
+            "label_fr": "% Précision passes longues",
+            "player_z": 0.95,
+            "club_target_z": 1.39,
+            "gap_z": -0.44
+          }
+        ],
+        "pc1": -5.181,
+        "pc2": 1.41,
+        "pc3": 2.262
+      },
+      {
+        "rank": 4,
+        "player_idx": 4700,
+        "player": "Pau Cubarsí",
+        "squad": "Barcelona",
+        "comp": "ESP-La Liga",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 17,
+        "pos_fbref": "DF",
+        "minutes": 2618,
+        "role_principal": "Défenseur Central Relanceur",
+        "role_short": "DC Relanceur",
+        "role_secondaire": "Défenseur Central Stoppeur",
+        "prob_target_role_pct": 99.9,
+        "is_hybrid": false,
+        "tactical_fit_score": 95.0,
+        "style_fit_score": 97.2,
+        "role_fit_score": 100.0,
+        "dna_fit_score": 81.9,
+        "top_strengths": [
+          {
+            "feature": "Total_Cmp_p90",
+            "label_fr": "Passes réussies / 90",
+            "player_z": 3.09,
+            "club_target_z": 2.66
+          },
+          {
+            "feature": "Touches_Mid 3rd_p90",
+            "label_fr": "Touches tiers médian / 90",
+            "player_z": 2.86,
+            "club_target_z": 2.53
+          },
+          {
+            "feature": "1/3__p90",
+            "label_fr": "Passes dans le dernier tiers / 90",
+            "player_z": 2.55,
+            "club_target_z": 2.2
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "Performance_Recov_p90",
+            "label_fr": "Récupérations de balle / 90",
+            "player_z": -0.96,
+            "club_target_z": 0.39,
+            "gap_z": -1.35
+          }
+        ],
+        "pc1": -5.06,
+        "pc2": 1.837,
+        "pc3": 3.267
+      },
+      {
+        "rank": 5,
+        "player_idx": 9280,
+        "player": "Edmond Tapsoba",
+        "squad": "Leverkusen",
+        "comp": "GER-Bundesliga",
+        "season": 2425,
+        "season_label": "2024-25",
+        "age": 25,
+        "pos_fbref": "DF",
+        "minutes": 2507,
+        "role_principal": "Défenseur Central Relanceur",
+        "role_short": "DC Relanceur",
+        "role_secondaire": "Latéral Défensif & Couloir",
+        "prob_target_role_pct": 99.6,
+        "is_hybrid": false,
+        "tactical_fit_score": 93.7,
+        "style_fit_score": 94.9,
+        "role_fit_score": 99.8,
+        "dna_fit_score": 81.8,
+        "top_strengths": [
+          {
+            "feature": "1/3__p90",
+            "label_fr": "Passes dans le dernier tiers / 90",
+            "player_z": 2.42,
+            "club_target_z": 2.2
+          },
+          {
+            "feature": "Touches_Mid 3rd_p90",
+            "label_fr": "Touches tiers médian / 90",
+            "player_z": 1.75,
+            "club_target_z": 2.53
+          },
+          {
+            "feature": "Progression_PrgP_p90",
+            "label_fr": "Passes progressives / 90",
+            "player_z": 1.16,
+            "club_target_z": 1.06
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "Touches_Def 3rd_p90",
+            "label_fr": "Touches tiers défensif / 90",
+            "player_z": 0.91,
+            "club_target_z": 1.77,
+            "gap_z": -0.86
+          },
+          {
+            "feature": "Total_Cmp_p90",
+            "label_fr": "Passes réussies / 90",
+            "player_z": 1.61,
+            "club_target_z": 2.66,
+            "gap_z": -1.05
+          }
+        ],
+        "pc1": -3.601,
+        "pc2": 1.367,
+        "pc3": 1.34
+      }
+    ]
+  },
+  {
+    "title": "Meneur / Créateur & Piston U25 pour le Bayer Leverkusen 2023-24",
+    "team": {
+      "squad": "Leverkusen",
+      "comp": "GER-Bundesliga",
+      "season": 2324,
+      "season_label": "2023-24",
+      "style_id": 1,
+      "style_name": "Domination Totale (Possession & Pressing Haut)",
+      "style_short": "Possession & Pressing",
+      "possession": 2.606,
+      "verticalite": -1.921,
+      "pressing_haut": 1.0,
+      "possession_100": 91.4,
+      "verticalite_100": 10.8,
+      "pressing_haut_100": 67.0
+    },
+    "target_role_id": 7,
+    "target_role": "Meneur / Créateur Avancé (N°10 & Piston)",
+    "prototype_radar_z": {
+      "Expected_npxG_p90": 0.118,
+      "SCA_SCA_p90": 1.223,
+      "Progression_PrgC_p90": 1.13,
+      "Progression_PrgP_p90": 1.699,
+      "Total_Cmp_p90": 1.68,
+      "Pass Types_Crs_p90": 0.725,
+      "Tkl_Mid 3rd_p90": -0.099,
+      "Clr__p90": -0.594
+    },
+    "candidates_evaluated": 68,
+    "recommendations": [
+      {
+        "rank": 1,
+        "player_idx": 6943,
+        "player": "Achraf Hakimi",
+        "squad": "Paris S-G",
+        "comp": "FRA-Ligue 1",
+        "season": 2324,
+        "season_label": "2023-24",
+        "age": 24,
+        "pos_fbref": "DF",
+        "minutes": 1932,
+        "role_principal": "Meneur / Créateur Avancé (N°10 & Piston)",
+        "role_short": "Meneur / Créateur",
+        "role_secondaire": "Latéral Défensif & Couloir",
+        "prob_target_role_pct": 100.0,
+        "is_hybrid": false,
+        "tactical_fit_score": 94.3,
+        "style_fit_score": 91.5,
+        "role_fit_score": 100.0,
+        "dna_fit_score": 92.7,
+        "top_strengths": [
+          {
+            "feature": "PPA__p90",
+            "label_fr": "Passes dans la surface / 90",
+            "player_z": 2.31,
+            "club_target_z": 1.69
+          },
+          {
+            "feature": "Touches_Att 3rd_p90",
+            "label_fr": "Touches tiers offensif / 90",
+            "player_z": 2.94,
+            "club_target_z": 1.76
+          },
+          {
+            "feature": "Total_Cmp_p90",
+            "label_fr": "Passes réussies / 90",
+            "player_z": 2.84,
+            "club_target_z": 1.68
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "Pass Types_Sw_p90",
+            "label_fr": "Renversements de jeu / 90",
+            "player_z": -0.26,
+            "club_target_z": 0.42,
+            "gap_z": -0.69
+          },
+          {
+            "feature": "Pass Types_TB_p90",
+            "label_fr": "Passes en profondeur / 90",
+            "player_z": 0.48,
+            "club_target_z": 1.33,
+            "gap_z": -0.86
+          }
+        ],
+        "pc1": 3.52,
+        "pc2": 6.65,
+        "pc3": 0.878
+      },
+      {
+        "rank": 2,
+        "player_idx": 4567,
+        "player": "Jude Bellingham",
+        "squad": "Real Madrid",
+        "comp": "ESP-La Liga",
+        "season": 2324,
+        "season_label": "2023-24",
+        "age": 20,
+        "pos_fbref": "MF",
+        "minutes": 2315,
+        "role_principal": "Meneur / Créateur Avancé (N°10 & Piston)",
+        "role_short": "Meneur / Créateur",
+        "role_secondaire": "Milieu Offensif / Ailier de Liaison",
+        "prob_target_role_pct": 98.1,
+        "is_hybrid": false,
+        "tactical_fit_score": 93.3,
+        "style_fit_score": 87.3,
+        "role_fit_score": 99.0,
+        "dna_fit_score": 99.8,
+        "top_strengths": [
+          {
+            "feature": "Progression_PrgP_p90",
+            "label_fr": "Passes progressives / 90",
+            "player_z": 2.13,
+            "club_target_z": 1.7
+          },
+          {
+            "feature": "Touches_Att 3rd_p90",
+            "label_fr": "Touches tiers offensif / 90",
+            "player_z": 1.77,
+            "club_target_z": 1.76
+          },
+          {
+            "feature": "PPA__p90",
+            "label_fr": "Passes dans la surface / 90",
+            "player_z": 1.7,
+            "club_target_z": 1.69
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "Pass Types_Crs_p90",
+            "label_fr": "Centres / 90",
+            "player_z": -0.51,
+            "club_target_z": 0.73,
+            "gap_z": -1.24
+          },
+          {
+            "feature": "CrsPA__p90",
+            "label_fr": "Centres dans la surface / 90",
+            "player_z": -0.38,
+            "club_target_z": 0.47,
+            "gap_z": -0.85
+          }
+        ],
+        "pc1": 4.105,
+        "pc2": 3.93,
+        "pc3": 4.092
+      },
+      {
+        "rank": 3,
+        "player_idx": 4563,
+        "player": "Federico Valverde",
+        "squad": "Real Madrid",
+        "comp": "ESP-La Liga",
+        "season": 2324,
+        "season_label": "2023-24",
+        "age": 25,
+        "pos_fbref": "MF",
+        "minutes": 2904,
+        "role_principal": "Meneur / Créateur Avancé (N°10 & Piston)",
+        "role_short": "Meneur / Créateur",
+        "role_secondaire": "Métronome / Regista",
+        "prob_target_role_pct": 88.5,
+        "is_hybrid": false,
+        "tactical_fit_score": 92.6,
+        "style_fit_score": 89.5,
+        "role_fit_score": 93.5,
+        "dna_fit_score": 98.7,
+        "top_strengths": [
+          {
+            "feature": "Carries_1/3_p90",
+            "label_fr": "Conduites dans le dernier tiers / 90",
+            "player_z": 2.09,
+            "club_target_z": 1.56
+          },
+          {
+            "feature": "Progression_PrgP_p90",
+            "label_fr": "Passes progressives / 90",
+            "player_z": 1.87,
+            "club_target_z": 1.7
+          },
+          {
+            "feature": "Pass Types_TB_p90",
+            "label_fr": "Passes en profondeur / 90",
+            "player_z": 2.12,
+            "club_target_z": 1.33
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "Progression_PrgR_p90",
+            "label_fr": "Réceptions progressives / 90",
+            "player_z": -0.21,
+            "club_target_z": 0.98,
+            "gap_z": -1.19
+          },
+          {
+            "feature": "Touches_Att 3rd_p90",
+            "label_fr": "Touches tiers offensif / 90",
+            "player_z": 0.93,
+            "club_target_z": 1.76,
+            "gap_z": -0.84
+          }
+        ],
+        "pc1": 0.518,
+        "pc2": 4.541,
+        "pc3": 2.6
+      },
+      {
+        "rank": 4,
+        "player_idx": 1852,
+        "player": "Martin Ødegaard",
+        "squad": "Arsenal",
+        "comp": "ENG-Premier League",
+        "season": 2324,
+        "season_label": "2023-24",
+        "age": 24,
+        "pos_fbref": "MF",
+        "minutes": 3091,
+        "role_principal": "Meneur / Créateur Avancé (N°10 & Piston)",
+        "role_short": "Meneur / Créateur",
+        "role_secondaire": "Ailier Percutant / Créateur Élite",
+        "prob_target_role_pct": 99.3,
+        "is_hybrid": false,
+        "tactical_fit_score": 91.7,
+        "style_fit_score": 85.3,
+        "role_fit_score": 99.6,
+        "dna_fit_score": 95.9,
+        "top_strengths": [
+          {
+            "feature": "Touches_Att 3rd_p90",
+            "label_fr": "Touches tiers offensif / 90",
+            "player_z": 2.38,
+            "club_target_z": 1.76
+          },
+          {
+            "feature": "Expected_xAG_p90",
+            "label_fr": "xAG / 90",
+            "player_z": 2.29,
+            "club_target_z": 1.34
+          },
+          {
+            "feature": "Progression_PrgP_p90",
+            "label_fr": "Passes progressives / 90",
+            "player_z": 3.47,
+            "club_target_z": 1.7
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "Total_Cmp_p90",
+            "label_fr": "Passes réussies / 90",
+            "player_z": 0.84,
+            "club_target_z": 1.68,
+            "gap_z": -0.84
+          },
+          {
+            "feature": "Touches_Mid 3rd_p90",
+            "label_fr": "Touches tiers médian / 90",
+            "player_z": -0.07,
+            "club_target_z": 1.23,
+            "gap_z": -1.3
+          }
+        ],
+        "pc1": 5.942,
+        "pc2": 5.031,
+        "pc3": 2.559
+      },
+      {
+        "rank": 5,
+        "player_idx": 6950,
+        "player": "Lee Kang-in",
+        "squad": "Paris S-G",
+        "comp": "FRA-Ligue 1",
+        "season": 2324,
+        "season_label": "2023-24",
+        "age": 22,
+        "pos_fbref": "FW,MF",
+        "minutes": 1464,
+        "role_principal": "Meneur / Créateur Avancé (N°10 & Piston)",
+        "role_short": "Meneur / Créateur",
+        "role_secondaire": "Milieu Offensif / Ailier de Liaison",
+        "prob_target_role_pct": 94.2,
+        "is_hybrid": false,
+        "tactical_fit_score": 90.3,
+        "style_fit_score": 90.0,
+        "role_fit_score": 96.8,
+        "dna_fit_score": 81.3,
+        "top_strengths": [
+          {
+            "feature": "Touches_Att 3rd_p90",
+            "label_fr": "Touches tiers offensif / 90",
+            "player_z": 2.4,
+            "club_target_z": 1.76
+          },
+          {
+            "feature": "PPA__p90",
+            "label_fr": "Passes dans la surface / 90",
+            "player_z": 1.97,
+            "club_target_z": 1.69
+          },
+          {
+            "feature": "Carries_1/3_p90",
+            "label_fr": "Conduites dans le dernier tiers / 90",
+            "player_z": 1.99,
+            "club_target_z": 1.56
+          }
+        ],
+        "watchouts": [
+          {
+            "feature": "1/3__p90",
+            "label_fr": "Passes dans le dernier tiers / 90",
+            "player_z": 0.39,
+            "club_target_z": 1.42,
+            "gap_z": -1.03
+          },
+          {
+            "feature": "Total_Cmp_p90",
+            "label_fr": "Passes réussies / 90",
+            "player_z": 0.97,
+            "club_target_z": 1.68,
+            "gap_z": -0.71
+          }
+        ],
+        "pc1": 4.916,
+        "pc2": 3.643,
+        "pc3": -0.574
+      }
+    ]
+  }
+]
