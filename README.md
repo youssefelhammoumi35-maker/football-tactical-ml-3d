@@ -3,7 +3,6 @@
 **Projet de Fin de Module — Master Science des Données et Systèmes Intelligents (SDSI — Semestre 1)**  
 **Université Sidi Mohamed Ben Abdellah — Faculté des Sciences et Techniques de Fès (FST Fès)**  
 - **Réalisé par** : Youssef EL HAMMOUMI  
-- **Encadré par** : Pr. Jamal EL KHAROUBI
 
 ---
 
