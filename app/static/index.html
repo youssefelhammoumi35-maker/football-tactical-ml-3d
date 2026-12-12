@@ -1,409 +1,485 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="ucl">
+<html lang="fr" data-theme="executive">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TactiScope 3D — Analyse Tactique Football ML (Master SDSI)</title>
-  <link rel="stylesheet" href="/static/styles.css?v=2" />
+  <title>TactiScope IQ — Football Tactical Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/tokens.css?v=20" />
+  <link rel="stylesheet" href="/static/css/layout.css?v=20" />
+  <link rel="stylesheet" href="/static/css/components.css?v=20" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 </head>
 <body>
-  <div class="app-shell">
+  <div id="app-shell" class="app-shell">
     <!-- SIDEBAR -->
     <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-orb">TS</div>
-        <div>
-          <h1>TactiScope 3D</h1>
-          <span>UEFA Broadcast • Master SDSI</span>
+      <div class="brand-row">
+        <div class="brand-identity">
+          <div class="brand-mark">IQ</div>
+          <div class="brand-text">
+            <h1>TactiScope IQ</h1>
+            <span>Football ML Platform • SDSI</span>
+          </div>
         </div>
+        <button id="sidebar-toggle" class="icon-btn" title="Réduire la barre latérale" aria-label="Toggle sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+        </button>
       </div>
 
-      <div class="theme-switcher">
-        <div class="theme-switcher-label">
-          <span>Style Visuel</span>
-          <span id="active-theme-tag">UCL Night</span>
-        </div>
-        <div class="theme-pills">
-          <button class="theme-btn active" data-theme-id="ucl">
-            <span class="theme-dot" style="background:linear-gradient(135deg,#2563eb,#fbbf24);"></span> UCL Night
-          </button>
-          <button class="theme-btn" data-theme-id="pitch">
-            <span class="theme-dot" style="background:linear-gradient(135deg,#16a34a,#eaff00);"></span> Pitch Pro
-          </button>
-          <button class="theme-btn" data-theme-id="light">
-            <span class="theme-dot" style="background:linear-gradient(135deg,#f8fafc,#0284c7); border:1px solid #94a3b8;"></span> Clair
-          </button>
-          <button class="theme-btn" data-theme-id="gold">
-            <span class="theme-dot" style="background:linear-gradient(135deg,#18181b,#d4af37);"></span> Obsidian
-          </button>
-        </div>
-      </div>
+      <nav class="nav-list" aria-label="Navigation principale">
+        <div class="nav-group-label">Plateforme</div>
+        <button class="nav-btn active" data-view="command">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span class="nav-label">Command Center 3D</span>
+        </button>
 
-      <nav class="nav-list">
-        <button class="nav-btn active" data-view="view-command">
-          <span>🌐</span> Command Center 3D
+        <div class="nav-group-label">Objectif 1 • Stats → Poste</div>
+        <button class="nav-btn" data-view="simulator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          <span class="nav-label">Simulateur Multi-ML</span>
+          <span class="nav-pill">Live</span>
         </button>
-        <button class="nav-btn" data-view="view-galaxy">
-          <span>✨</span> Galaxie PCA 3D
+        <button class="nav-btn" data-view="galaxy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+          <span class="nav-label">Galaxie PCA 3D</span>
         </button>
-        <button class="nav-btn" data-view="view-simulator">
-          <span>🎛️</span> Simulateur GMM
+        <button class="nav-btn" data-view="compare">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="2"/></svg>
+          <span class="nav-label">Comparateur Radar</span>
         </button>
-        <button class="nav-btn" data-view="view-compare">
-          <span>📡</span> Comparateur Radar
+
+        <div class="nav-group-label">Objectif 2 • Style Équipe</div>
+        <button class="nav-btn" data-view="teams">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span class="nav-label">Cube Tactique 3D</span>
+          <span class="nav-pill">K=5</span>
         </button>
-        <button class="nav-btn" data-view="view-teams">
-          <span>🧊</span> Cube Tactique 3D
+
+        <div class="nav-group-label">Objectif 3 • Tactical Fit</div>
+        <button class="nav-btn" data-view="scouting">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          <span class="nav-label">Scouting & Moneyball</span>
+          <span class="nav-pill">ROI</span>
         </button>
-        <button class="nav-btn" data-view="view-scouting">
-          <span>🎯</span> Scouting & Tactical Fit
-          <span class="nav-badge">NEW</span>
-        </button>
-        <button class="nav-btn" data-view="view-benchmarks">
-          <span>📊</span> Benchmarks ML
+
+        <div class="nav-group-label">Validation Scientifique</div>
+        <button class="nav-btn" data-view="benchmarks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="nav-label">Benchmarks (3 Axes)</span>
         </button>
       </nav>
 
-      <div class="sidebar-footer">
-        <strong>Pipeline Production FastAPI</strong><br />
-        • 11 889 joueurs-saisons (8 saisons)<br />
-        • 780 équipes-saisons (Top 5)<br />
-        • PCA (7D) + GMM Full (K=9)<br />
-        • HistGB 5-fold CV : <strong>91,48 %</strong><br />
-        • K-Means Styles (K=5) + Fit Engine
+      <div class="sidebar-meta">
+        <div class="sidebar-meta-title">
+          <span>Runtime FastAPI v2</span>
+          <span class="mono" style="color:var(--accent-emerald);">OK</span>
+        </div>
+        <div class="sidebar-meta-row"><span>Joueurs-saisons</span><strong id="sb-players" class="mono">13 114</strong></div>
+        <div class="sidebar-meta-row"><span>Équipes-saisons</span><strong id="sb-teams" class="mono">876</strong></div>
+        <div class="sidebar-meta-row"><span>Saisons Top 5</span><strong id="sb-seasons" class="mono">2017–2026</strong></div>
+        <div class="sidebar-meta-row"><span>Match Transfermarkt</span><strong id="sb-tm" class="mono">97,5%</strong></div>
       </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
-
-      <!-- =================================================================
-           1. COMMAND CENTER 3D
-           ================================================================= -->
-      <section id="view-command" class="view-section active">
-        <div class="page-header">
-          <div>
-            <h2>Command Center — Analyse Tactique Spatial 3D</h2>
-            <p>Architecture modulaire FastAPI + modèles scikit-learn sérialisés (PCA, GMM, HistGradientBoosting, K-Means & Tactical Fit).</p>
-          </div>
-          <div class="status-pill"><span class="status-dot"></span> Modèles .joblib actifs</div>
-        </div>
-
-        <div id="kpi-grid" class="kpi-grid"></div>
-
-        <div class="grid-main-side">
-          <div class="card">
-            <div class="card-title">
-              <span>🏟️ Terrain Stade 3D — Positionnement des 9 Rôles GMM</span>
-              <span style="font-size:11.5px; color:var(--accent-secondary); font-weight:700;">Three.js Stadium WebGL</span>
-            </div>
-            <div id="three-pitch-container">
-              <div class="pitch-hint">Glisser pour pivoter le terrain 3D • Cliquer une sphère de rôle pour l'inspecter</div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">
-              <span>🧬 Inspecteur de Rôle Tactique</span>
-              <span id="pitch-role-badge" class="badge badge-pure">9 rôles découverts</span>
-            </div>
-            <div id="pitch-role-detail" style="font-size:13px; color:var(--text-muted); line-height:1.6;"></div>
-            <div id="pitch-role-grid" class="role-chip-grid"></div>
+    <!-- MAIN STAGE -->
+    <div class="stage">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="breadcrumb">
+            <span>TactiScope IQ</span>
+            <span>/</span>
+            <strong id="topbar-view-title">Command Center 3D</strong>
           </div>
         </div>
-      </section>
 
-      <!-- =================================================================
-           2. GALAXIE PCA 3D
-           ================================================================= -->
-      <section id="view-galaxy" class="view-section">
-        <div class="page-header">
-          <div>
-            <h2>Galaxie PCA 3D Interactive (PC1 × PC2 × PC3 — 61,7 % de variance)</h2>
-            <p>Explore les 11 889 joueurs-saisons, détecte les profils hybrides et clique un point pour inspecter ses probabilités GMM.</p>
+        <div class="topbar-actions">
+          <button id="cmd-open-btn" class="cmd-trigger" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Rechercher un joueur ou club…</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+
+          <div class="theme-segmented" role="group" aria-label="Sélecteur de thème">
+            <button class="theme-seg-btn active" data-theme-id="executive">Executive</button>
+            <button class="theme-seg-btn" data-theme-id="light">Light</button>
+            <button class="theme-seg-btn" data-theme-id="pitch">Pitch</button>
           </div>
-          <span id="galaxy-count-badge" class="status-pill">Chargement…</span>
+
+          <a href="/docs" target="_blank" class="btn btn-ghost" title="Documentation Swagger OpenAPI">API Docs</a>
+          <div class="live-indicator"><span class="live-dot"></span>Modèles actifs</div>
         </div>
+      </header>
 
-        <div class="controls-bar">
-          <div class="control-group">
-            <label>Championnat</label>
-            <select id="gal-comp"></select>
-          </div>
-          <div class="control-group">
-            <label>Saison</label>
-            <select id="gal-season"></select>
-          </div>
-          <div class="control-group">
-            <label>Rôle Tactique</label>
-            <select id="gal-role"></select>
-          </div>
-          <div class="control-group">
-            <label>Coloration 3D</label>
-            <select id="gal-color-mode">
-              <option value="role">Par Rôle GMM (9 rôles)</option>
-              <option value="entropy">Par Hybridité (Entropie)</option>
-            </select>
-          </div>
-          <div class="control-group" style="min-width:185px;">
-            <label>Recherche joueur / club</label>
-            <input id="gal-search" type="text" placeholder="Ex: Mbappé, Rodri, Arsenal…" />
-          </div>
-          <label class="checkbox-pill">
-            <input id="gal-hybrids" type="checkbox" /> Hybrides uniquement
-          </label>
-          <button id="gal-apply-btn" class="btn-primary" style="margin-top:15px;">Filtrer</button>
-        </div>
+      <!-- WORKSPACE VIEWS -->
+      <main class="workspace">
 
-        <div class="grid-main-side">
-          <div class="card">
-            <div id="galaxy-plot" class="plot-box"></div>
-          </div>
-          <div class="card">
-            <div class="card-title">
-              <span>🔍 Fiche Joueur (clic sur un point)</span>
-              <span id="insp-badge" class="badge badge-pure">En attente</span>
+        <!-- 1. COMMAND CENTER -->
+        <section id="view-command" class="view-section active">
+          <div class="view-header">
+            <div>
+              <h2>Command Center — Architecture Multi-Objectifs ML</h2>
+              <p>Plateforme décisionnelle couvrant 9 saisons du Top 5 Européen (2017–2026) et l'écosystème Transfermarkt.</p>
             </div>
-            <div id="player-inspector">
-              <p style="color:var(--text-muted); font-size:13px;">Clique sur n'importe quel joueur dans la Galaxie 3D pour afficher ses probabilités a posteriori GMM, son entropie et ses 5 sosies statistiques.</p>
+            <span class="badge badge-blue">FST Fès • Master SDSI</span>
+          </div>
+
+          <div class="grid-3">
+            <article class="card card-interactive obj-card" data-jump="simulator" style="--obj-color: var(--accent-primary);">
+              <div class="obj-eyebrow"><span>Objectif 01 • Micro-Analyse</span><span>Stats → Poste</span></div>
+              <div class="obj-winner">GMM Full (K=9) + HistGradientBoosting</div>
+              <div class="obj-desc">91,48 % en validation croisée 5-fold (97,71 % sur joueurs purs) et détection probabiliste des profils hybrides.</div>
+            </article>
+            <article class="card card-interactive obj-card" data-jump="teams" style="--obj-color: var(--accent-emerald);">
+              <div class="obj-eyebrow"><span>Objectif 02 • Macro-Analyse</span><span>Style Collectif</span></div>
+              <div class="obj-winner">K-Means (K=5) — Score 99,3 / 100</div>
+              <div class="obj-desc">5 algorithmes comparés sur l'espace 3D Possession × Pressing × Verticalité. Stabilité bootstrap ARI 0,912.</div>
+            </article>
+            <article class="card card-interactive obj-card" data-jump="scouting" style="--obj-color: var(--accent-amber);">
+              <div class="obj-eyebrow"><span>Objectif 03 • Recrutement</span><span>Tactical Fit & ROI</span></div>
+              <div class="obj-winner">LogisticRegression Style-Affinity</div>
+              <div class="obj-desc">7 algorithmes évalués en 5-fold GroupKFold par club : ROC-AUC 0,820 et Precision@10 70,0 % (+ Moneyball €M).</div>
+            </article>
+          </div>
+
+          <div id="kpi-strip" class="kpi-strip"></div>
+
+          <div class="grid-main-side">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span>Modèle Spatial 3D — Positionnement des 9 Rôles GMM</span>
+                </div>
+                <span class="badge badge-neutral mono">Three.js WebGL</span>
+              </div>
+              <div id="three-pitch-container" class="pitch-viewport">
+                <div class="pitch-overlay-hint">Glisser pour pivoter • Molette pour zoomer • Cliquer un nœud de rôle</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                  <span>Inspecteur de Rôle Tactique</span>
+                </div>
+                <span id="pitch-role-badge" class="badge badge-blue">9 rôles</span>
+              </div>
+              <div id="pitch-role-detail"></div>
+              <div id="pitch-role-grid" class="role-grid"></div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- =================================================================
-           3. SIMULATEUR TEMPS RÉEL GMM
-           ================================================================= -->
-      <section id="view-simulator" class="view-section">
-        <div class="page-header">
-          <div>
-            <h2>Simulateur Temps Réel GMM — Inférence Live FastAPI</h2>
-            <p>Ajuste les statistiques <em>Per 90</em> pour tester en direct le pipeline (Winsorisation → Z-score → PCA 7D → GMM Full K=9).</p>
-          </div>
-          <div id="sim-preset-bar" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-title">
-              <span>🎛️ Paramètres Tactiques (Per 90)</span>
-              <button id="sim-reset-btn" class="btn-chip">Réinitialiser (Médianes)</button>
+        <!-- 2. SIMULATEUR MULTI-ML -->
+        <section id="view-simulator" class="view-section">
+          <div class="view-header">
+            <div>
+              <h2>Simulateur Multi-Algorithmes — Inférence Live</h2>
+              <p>Pipeline complet temps réel : Winsorisation → Z-score → PCA 7D → Vote GMM (K=9), HistGradientBoosting & LogisticRegression.</p>
             </div>
-            <div id="sim-sliders" class="sliders-grid"></div>
+            <div id="sim-preset-bar" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
           </div>
 
-          <div class="card">
-            <div class="card-title">
-              <span>⚡ Prédiction Probabiliste GMM en Temps Réel</span>
-              <span id="sim-hybrid-badge" class="badge badge-pure">Profil Pur</span>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span>Paramètres Statistiques (Per 90)</span></div>
+                <button id="sim-reset-btn" class="btn btn-ghost">Médianes Top 5</button>
+              </div>
+              <div id="sim-sliders" class="sliders-grid"></div>
             </div>
-            <div id="sim-result-header" style="margin-bottom:14px;"></div>
-            <div id="sim-prob-bars" class="prob-list" style="margin-bottom:16px;"></div>
-            <div id="sim-radar-plot" style="height:260px;"></div>
-            <div id="sim-similar-box" style="margin-top:12px;"></div>
-          </div>
-        </div>
-      </section>
 
-      <!-- =================================================================
-           4. COMPARATEUR RADAR
-           ================================================================= -->
-      <section id="view-compare" class="view-section">
-        <div class="page-header">
-          <div>
-            <h2>Comparateur Radar — Face-à-Face de 2 Joueurs Réels</h2>
-            <p>Compare n'importe quels joueurs-saisons du Top 5 Européen sur les 8 axes tactiques normalisés (Z-scores) et leurs probabilités GMM.</p>
-          </div>
-        </div>
-
-        <div class="controls-bar">
-          <div class="control-group search-dropdown" style="flex:1; min-width:250px;">
-            <label>Joueur A (Bleu Cyan)</label>
-            <input id="cmp-search-a" type="text" placeholder="Rechercher Joueur A…" autocomplete="off" />
-            <div id="cmp-results-a" class="search-results"></div>
-          </div>
-          <div class="control-group search-dropdown" style="flex:1; min-width:250px;">
-            <label>Joueur B (Orange Ambre)</label>
-            <input id="cmp-search-b" type="text" placeholder="Rechercher Joueur B…" autocomplete="off" />
-            <div id="cmp-results-b" class="search-results"></div>
-          </div>
-          <div style="display:flex; gap:6px; margin-top:15px; flex-wrap:wrap;">
-            <button class="btn-chip cmp-preset" data-a="Kylian Mbappé" data-b="Lionel Messi">Mbappé vs Messi</button>
-            <button class="btn-chip cmp-preset" data-a="Rodri" data-b="Vitinha">Rodri vs Vitinha</button>
-            <button class="btn-chip cmp-preset" data-a="Achraf Hakimi" data-b="Trent Alexander-Arnold">Hakimi vs TAA</button>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-title"><span>📡 Empreinte Tactique Comparée (8 Axes Z-Score)</span></div>
-            <div id="compare-radar-plot" class="plot-box-md"></div>
-          </div>
-          <div class="card">
-            <div class="card-title"><span>📋 Détail Comparatif & Écarts (Per 90)</span></div>
-            <div id="compare-summary-badges" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;"></div>
-            <div id="compare-table-wrap"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           5. CUBE TACTIQUE 3D DES ÉQUIPES & TRAJECTOIRES
-           ================================================================= -->
-      <section id="view-teams" class="view-section">
-        <div class="page-header">
-          <div>
-            <h2>Cube Tactique 3D des Équipes & Trajectoires (2017–2025)</h2>
-            <p>Segmentation K-Means (K=5 philosophies) des 780 équipes-saisons dans l'espace Possession × Pressing Haut × Verticalité.</p>
-          </div>
-        </div>
-
-        <div class="controls-bar">
-          <div class="control-group">
-            <label>Championnat</label>
-            <select id="team-comp"></select>
-          </div>
-          <div class="control-group">
-            <label>Saison</label>
-            <select id="team-season"></select>
-          </div>
-          <div class="control-group">
-            <label>Philosophie K-Means</label>
-            <select id="team-style"></select>
-          </div>
-          <button id="team-apply-btn" class="btn-primary" style="margin-top:15px;">Actualiser le Cube 3D</button>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-title"><span>🧊 Cube Tactique 3D (Possession × Pressing Haut × Verticalité)</span></div>
-            <div id="teams-cube-plot" class="plot-box"></div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">
-              <span>📈 Trajectoires Temporelles 2017–2025 (Multi-Clubs)</span>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span>Prédiction & Distribution Probabiliste</span></div>
+                <span id="sim-hybrid-badge" class="badge badge-emerald">Profil Pur</span>
+              </div>
+              <div id="sim-result-header" style="margin-bottom:12px;"></div>
+              <div id="sim-model-votes" class="votes-grid"></div>
+              <div id="sim-prob-bars" class="prob-stack" style="margin-bottom:14px;"></div>
+              <div id="sim-radar-plot" class="plot-sm"></div>
+              <div id="sim-similar-box" style="margin-top:12px;"></div>
             </div>
-            <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-              <select id="traj-club-1" style="flex:1;"></select>
-              <select id="traj-club-2" style="flex:1;"></select>
-              <select id="traj-club-3" style="flex:1;"></select>
+          </div>
+        </section>
+
+        <!-- 3. GALAXIE PCA 3D -->
+        <section id="view-galaxy" class="view-section">
+          <div class="view-header">
+            <div>
+              <h2>Galaxie PCA 3D Interactive (PC1 × PC2 × PC3)</h2>
+              <p>Projection des 13 114 joueurs-saisons (61,73 % de variance en 3D). Clique un point pour inspecter son profil GMM et Transfermarkt.</p>
             </div>
-            <div id="teams-traj-plot" style="height:485px;"></div>
+            <span id="galaxy-count-badge" class="badge badge-blue mono">Chargement…</span>
           </div>
-        </div>
-      </section>
 
-      <!-- =================================================================
-           6. SCOUTING & TACTICAL FIT (MOTEUR DE RECRUTEMENT)
-           ================================================================= -->
-      <section id="view-scouting" class="view-section">
-        <div class="page-header">
-          <div>
-            <h2>Scouting & Tactical Fit — Recommandation de Joueurs par Style d'Équipe</h2>
-            <p>Sélectionne un club et un rôle cible : le moteur construit le prototype tactique 36D du club et classe les recrues les plus compatibles.</p>
-          </div>
-        </div>
-
-        <div class="controls-bar">
-          <div class="control-group" style="min-width:175px;">
-            <label>Équipe Cible</label>
-            <select id="fit-squad"></select>
-          </div>
-          <div class="control-group">
-            <label>Saison du Club</label>
-            <select id="fit-season"></select>
-          </div>
-          <div class="control-group" style="min-width:210px;">
-            <label>Rôle Recherché (GMM)</label>
-            <select id="fit-role"></select>
-          </div>
-          <div class="control-group" style="min-width:105px;">
-            <label>Âge Max</label>
-            <input id="fit-max-age" type="number" min="17" max="40" value="26" />
-          </div>
-          <div class="control-group">
-            <label>Vivier Ligue</label>
-            <select id="fit-comp"></select>
-          </div>
-          <div class="control-group" style="min-width:105px;">
-            <label>Min. Minutes</label>
-            <input id="fit-min-min" type="number" min="900" max="3000" step="100" value="1300" />
-          </div>
-          <button id="fit-run-btn" class="btn-primary" style="margin-top:15px;">Lancer le Scouting</button>
-        </div>
-
-        <div id="fit-team-banner" class="card" style="margin-bottom:18px;"></div>
-
-        <div class="grid-side-main">
-          <div class="card">
-            <div class="card-title">
-              <span>🏆 Top Recrues Compatibles (Score 0–100 %)</span>
-              <span id="fit-cand-count" style="font-size:11.5px; color:var(--text-muted);"></span>
+          <div class="toolbar">
+            <div class="field"><label>Championnat</label><select id="gal-comp"></select></div>
+            <div class="field"><label>Saison</label><select id="gal-season"></select></div>
+            <div class="field"><label>Rôle GMM</label><select id="gal-role"></select></div>
+            <div class="field">
+              <label>Coloration</label>
+              <select id="gal-color-mode">
+                <option value="role">Par Rôle GMM (9 classes)</option>
+                <option value="entropy">Par Hybridité (Entropie)</option>
+              </select>
             </div>
-            <div id="fit-rec-list" class="rec-list"></div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">
-              <span>📡 Adéquation : Recrue sélectionnée vs Prototype Idéal du Club</span>
+            <div class="field" style="flex:1; min-width:180px;">
+              <label>Recherche</label>
+              <input id="gal-search" type="text" placeholder="Mbappé, Yamal, Rodri, Arsenal…" />
             </div>
-            <div id="fit-radar-plot" class="plot-box-md"></div>
-            <div id="fit-selected-explain" style="margin-top:10px; font-size:13px;"></div>
+            <label class="toggle-check"><input id="gal-hybrids" type="checkbox" /> Hybrides uniquement</label>
+            <button id="gal-apply-btn" class="btn btn-primary">Appliquer</button>
           </div>
-        </div>
-      </section>
 
-      <!-- =================================================================
-           7. BENCHMARKS & MÉTRIQUES ML
-           ================================================================= -->
-      <section id="view-benchmarks" class="view-section">
-        <div class="page-header">
-          <div>
-            <h2>Benchmarks & Validation Scientifique du Pipeline ML</h2>
-            <p>Métriques réelles vérifiées : Analyse Parallèle PCA, grille BIC GMM (27 modèles), Validation Croisée 5-fold, Feature Importance & Lift Micro↔Macro.</p>
+          <div class="grid-main-side">
+            <div class="card"><div id="galaxy-plot" class="plot-lg"></div></div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span>Dossier Joueur</span></div>
+                <span id="insp-badge" class="badge badge-neutral">Sélectionner un point</span>
+              </div>
+              <div id="player-inspector">
+                <p style="color:var(--text-secondary); font-size:13px;">Clique sur n'importe quel joueur dans le nuage PCA 3D ou utilise <kbd>Ctrl+K</kbd> pour afficher sa fiche détaillée.</p>
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div class="grid-2" style="margin-bottom:18px;">
-          <div class="card">
-            <div class="card-title"><span>📉 PCA — Valeurs Propres, Horn Parallel Analysis & Variance Cumulée</span></div>
-            <div id="bench-pca-plot" class="plot-box-md"></div>
+        <!-- 4. COMPARATEUR RADAR -->
+        <section id="view-compare" class="view-section">
+          <div class="view-header">
+            <div>
+              <h2>Comparateur Tactique Face-à-Face</h2>
+              <p>Superposition des empreintes normalisées (8 axes Z-score) et écarts Per 90 entre deux joueurs réels.</p>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-ghost cmp-preset" data-a="Kylian Mbappé" data-b="Lamine Yamal">Mbappé vs Yamal</button>
+              <button class="btn btn-ghost cmp-preset" data-a="Rodri" data-b="Vitinha">Rodri vs Vitinha</button>
+              <button class="btn btn-ghost cmp-preset" data-a="Achraf Hakimi" data-b="Trent Alexander-Arnold">Hakimi vs TAA</button>
+            </div>
           </div>
-          <div class="card">
-            <div class="card-title"><span>🎯 Sélection GMM — Critère BIC (full / diag / tied, K=4..12)</span></div>
-            <div id="bench-bic-plot" class="plot-box-md"></div>
-          </div>
-        </div>
 
-        <div class="grid-2" style="margin-bottom:18px;">
-          <div class="card">
-            <div class="card-title"><span>✅ Validation Croisée 5-fold — Accuracy Globale, Purs vs Hybrides</span></div>
-            <div id="bench-cv-plot" class="plot-box-md"></div>
+          <div class="toolbar">
+            <div class="field search-dropdown" style="flex:1; min-width:240px;">
+              <label>Joueur A (Bleu)</label>
+              <input id="cmp-search-a" type="text" placeholder="Rechercher Joueur A…" autocomplete="off" />
+              <div id="cmp-results-a" class="search-results"></div>
+            </div>
+            <div class="field search-dropdown" style="flex:1; min-width:240px;">
+              <label>Joueur B (Ambre)</label>
+              <input id="cmp-search-b" type="text" placeholder="Rechercher Joueur B…" autocomplete="off" />
+              <div id="cmp-results-b" class="search-results"></div>
+            </div>
           </div>
-          <div class="card">
-            <div class="card-title"><span>🧩 Matrice de Confusion Normalisée (HistGradientBoosting — 91,48 %)</span></div>
-            <div id="bench-cm-plot" class="plot-box-md"></div>
-          </div>
-        </div>
 
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-title"><span>⭐ Top 15 Variables Discriminantes (Permutation Importance)</span></div>
-            <div id="bench-imp-plot" class="plot-box-md"></div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><div class="card-title"><span>Empreinte Radar (Z-Scores)</span></div></div>
+              <div id="compare-radar-plot" class="plot-md"></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title"><span>Écarts Statistiques (Per 90)</span></div></div>
+              <div id="compare-summary-badges" class="grid-2" style="margin-bottom:12px;"></div>
+              <div id="compare-table-wrap" class="data-table-wrap"></div>
+            </div>
           </div>
-          <div class="card">
-            <div class="card-title"><span>🔗 Pont Micro ↔ Macro — Sur-représentation (Lift) Rôles × Styles d'Équipes</span></div>
-            <div id="bench-lift-plot" class="plot-box-md"></div>
-          </div>
-        </div>
-      </section>
+        </section>
 
-    </main>
+        <!-- 5. CUBE TACTIQUE 3D ÉQUIPES -->
+        <section id="view-teams" class="view-section">
+          <div class="view-header">
+            <div>
+              <h2>Cube Tactique 3D des Équipes & Trajectoires (2017–2026)</h2>
+              <p>Classification K-Means (K=5 philosophies) sur 876 équipes-saisons dans l'espace Possession × Pressing Haut × Verticalité.</p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="field"><label>Championnat</label><select id="team-comp"></select></div>
+            <div class="field"><label>Saison</label><select id="team-season"></select></div>
+            <div class="field"><label>Philosophie K-Means</label><select id="team-style"></select></div>
+            <button id="team-apply-btn" class="btn btn-primary">Actualiser</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><div class="card-title"><span>Cube Tactique 3D</span></div></div>
+              <div id="teams-cube-plot" class="plot-lg"></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title"><span>Trajectoires Multi-Clubs (2017–2026)</span></div></div>
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px;">
+                <select id="traj-club-1" class="field" style="height:34px; padding:0 8px; border-radius:6px; border:1px solid var(--border-default); background:var(--bg-input); color:var(--text-primary);"></select>
+                <select id="traj-club-2" class="field" style="height:34px; padding:0 8px; border-radius:6px; border:1px solid var(--border-default); background:var(--bg-input); color:var(--text-primary);"></select>
+                <select id="traj-club-3" class="field" style="height:34px; padding:0 8px; border-radius:6px; border:1px solid var(--border-default); background:var(--bg-input); color:var(--text-primary);"></select>
+              </div>
+              <div id="teams-traj-plot" style="height:475px;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>Objectif 2 — Comparaison des 5 Algorithmes de Clustering (K = 5)</span></div>
+              <span class="badge badge-emerald">Gagnant : K-Means (99,3 / 100 • ARI 0,912)</span>
+            </div>
+            <div id="teams-algo-inline-table" class="data-table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- 6. SCOUTING & TACTICAL FIT -->
+        <section id="view-scouting" class="view-section">
+          <div class="view-header">
+            <div>
+              <h2>Scouting & Tactical Fit — Recrutement Data-Driven</h2>
+              <p>Évalue la compatibilité tactique entre un vivier de joueurs et le style de jeu d'un club, enrichi par Transfermarkt.</p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="field" style="min-width:160px;"><label>Équipe Cible</label><select id="fit-squad"></select></div>
+            <div class="field"><label>Saison</label><select id="fit-season"></select></div>
+            <div class="field" style="min-width:190px;"><label>Rôle Recherché</label><select id="fit-role"></select></div>
+            <div class="field" style="min-width:88px;"><label>Âge Max</label><input id="fit-max-age" type="number" min="17" max="40" value="26" /></div>
+            <div class="field" style="min-width:110px;"><label>Budget Max (M€)</label><input id="fit-max-budget" type="number" min="1" max="250" step="5" placeholder="Illimité" /></div>
+            <div class="field" style="min-width:115px;">
+              <label>Pied Fort</label>
+              <select id="fit-foot">
+                <option value="ALL">Tous</option>
+                <option value="right">Droitier</option>
+                <option value="left">Gaucher</option>
+                <option value="both">Ambidextre</option>
+              </select>
+            </div>
+            <div class="field"><label>Vivier Ligue</label><select id="fit-comp"></select></div>
+            <div class="field" style="min-width:95px;"><label>Min. Minutes</label><input id="fit-min-min" type="number" min="600" max="3000" step="100" value="900" /></div>
+            <div class="field" style="min-width:195px;">
+              <label>Algorithme ML</label>
+              <select id="fit-algo">
+                <option value="logreg_hybrid">Hybride (LogReg + Noyau 36D)</option>
+                <option value="logreg">LogisticRegression (AUC 0,820)</option>
+                <option value="kernel">Kernel 36D Pondéré (FI)</option>
+                <option value="knn">k-NN Cosinus (Baseline)</option>
+              </select>
+            </div>
+            <div class="field" style="min-width:155px;">
+              <label>Classement</label>
+              <select id="fit-sort-mode">
+                <option value="fit">Meilleur Fit Tactique</option>
+                <option value="moneyball">Mode Moneyball (ROI)</option>
+              </select>
+            </div>
+            <button id="fit-run-btn" class="btn btn-primary">Lancer le Scouting</button>
+          </div>
+
+          <div id="fit-team-banner" class="card" style="margin-bottom:16px;"></div>
+
+          <div class="grid-side-main">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span>Top Recrues Compatibles</span></div>
+                <span id="fit-cand-count" class="badge badge-neutral mono"></span>
+              </div>
+              <div id="fit-rec-list" class="rec-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title"><span>Adéquation vs Prototype Idéal du Club</span></div></div>
+              <div id="fit-radar-plot" class="plot-md"></div>
+              <div id="fit-selected-explain" style="margin-top:12px;"></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div class="card-title"><span>Matrice Moneyball — Fit Tactique (%) vs Valeur Transfermarkt (M€)</span></div>
+              <span class="badge badge-emerald">97,5 % matchés</span>
+            </div>
+            <div id="fit-moneyball-plot" class="plot-md"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>Objectif 3 — Benchmark des 7 Algorithmes ML (5-fold GroupKFold)</span></div>
+              <span class="badge badge-amber">Gagnant : LogisticRegression (AUC 0,820 • P@10 70,0 %)</span>
+            </div>
+            <div id="fit-algo-inline-table" class="data-table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- 7. BENCHMARKS -->
+        <section id="view-benchmarks" class="view-section">
+          <div class="view-header">
+            <div>
+              <h2>Benchmarks Scientifiques — Comparaison Multi-Algorithmes</h2>
+              <p>Évaluation quantitative complète sur les 3 axes du projet (zéro data leakage, random_state=42).</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div class="card-title"><span>Objectif 1 — PCA, GMM vs K-Means/CAH & Validation 5-fold CV</span></div>
+              <span class="badge badge-blue">GMM Full (K=9) • HistGB 91,48 %</span>
+            </div>
+            <div class="grid-2">
+              <div id="bench-pca-plot" class="plot-md"></div>
+              <div id="bench-bic-plot" class="plot-md"></div>
+            </div>
+            <div class="grid-2">
+              <div id="bench-cv-plot" class="plot-md"></div>
+              <div id="bench-cm-plot" class="plot-md"></div>
+            </div>
+            <div id="bench-imp-plot" class="plot-md"></div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div class="card-title"><span>Objectif 2 — Benchmark 5 Algorithmes d'Équipes & Matrice Micro-Macro (Lift)</span></div>
+              <span class="badge badge-emerald">K-Means (99,3 / 100 • ARI 0,912)</span>
+            </div>
+            <div class="grid-2">
+              <div id="bench-team-algo-plot" class="plot-md"></div>
+              <div id="bench-lift-plot" class="plot-md"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>Objectif 3 — Benchmark 7 Algorithmes Tactical Fit (5-fold GroupKFold)</span></div>
+              <span class="badge badge-amber">LogisticRegression (AUC 0,820 • P@10 70,0 %)</span>
+            </div>
+            <div class="grid-2">
+              <div id="bench-fit-auc-plot" class="plot-md"></div>
+              <div id="bench-fit-p10-plot" class="plot-md"></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
   </div>
 
-  <script src="/static/app.js?v=2"></script>
+  <!-- COMMAND PALETTE MODAL (CTRL+K) -->
+  <div id="cmd-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Recherche globale">
+    <div class="cmd-modal">
+      <div class="cmd-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="cmd-input" type="text" placeholder="Rechercher un joueur (ex: Yamal, Mbappé, Rodri) ou un club (Arsenal, PSG)…" autocomplete="off" />
+        <kbd style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">ESC</kbd>
+      </div>
+      <div id="cmd-results" class="cmd-results">
+        <div style="padding:18px; text-align:center; color:var(--text-muted); font-size:12.5px;">Tape au moins 2 caractères pour explorer 13 114 joueurs et 876 équipes.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="/static/js/main.js?v=20"></script>
 </body>
 </html>

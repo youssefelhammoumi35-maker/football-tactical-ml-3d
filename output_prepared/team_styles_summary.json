@@ -1,6 +1,54 @@
 {
   "n_teams_seasons": 780,
   "k_opt": 5,
+  "best_algorithm": "K-Means",
+  "algorithm_benchmark": [
+    {
+      "algorithm": "K-Means",
+      "k": 5,
+      "silhouette": 0.2599,
+      "davies_bouldin": 1.1013,
+      "calinski_harabasz": 384.0,
+      "stability_ari": 0.9115,
+      "composite_score": 99.3
+    },
+    {
+      "algorithm": "Spectral",
+      "k": 5,
+      "silhouette": 0.2613,
+      "davies_bouldin": 1.1101,
+      "calinski_harabasz": 375.6,
+      "stability_ari": 0.8507,
+      "composite_score": 95.3
+    },
+    {
+      "algorithm": "GMM (full)",
+      "k": 5,
+      "silhouette": 0.228,
+      "davies_bouldin": 1.2088,
+      "calinski_harabasz": 319.1,
+      "stability_ari": 0.6406,
+      "composite_score": 49.5
+    },
+    {
+      "algorithm": "CAH (Ward)",
+      "k": 5,
+      "silhouette": 0.2107,
+      "davies_bouldin": 1.3167,
+      "calinski_harabasz": 309.6,
+      "stability_ari": 0.4429,
+      "composite_score": 19.1
+    },
+    {
+      "algorithm": "BIRCH",
+      "k": 5,
+      "silhouette": 0.202,
+      "davies_bouldin": 1.2571,
+      "calinski_harabasz": 262.9,
+      "stability_ari": 0.2618,
+      "composite_score": 6.9
+    }
+  ],
   "indices_correlation": {
     "Indice_Possession": {
       "Indice_Possession": 1.0,

@@ -460,6 +460,10 @@ def build_final_report() -> None:
         p5 = json.load(f)
     with open(OUTPUT_DIR / "tactical_fit_examples.json", encoding="utf-8") as f:
         fit_ex = json.load(f)
+    with open(OUTPUT_DIR / "tactical_fit_benchmark.json", encoding="utf-8") as f:
+        fit_bench = json.load(f)
+    with open(OUTPUT_DIR / "transfermarkt_enrichment_audit.json", encoding="utf-8") as f:
+        tm_audit = json.load(f)
 
     b = AcademicDocBuilder()
 
@@ -563,6 +567,34 @@ def build_final_report() -> None:
     b.add_bullet("Axe 2 (Macro-analyse — Philosophies collectives) : ", "Comment agréger ces performances individuelles pour caractériser objectivement l'identité tactique de 780 équipes-saisons et suivre l'évolution stratégique des grands clubs entre 2017 et 2025 ?")
     b.add_bullet("Axe 3 (Décisionnel — Recrutement Tactical Fit & Web 3D) : ", "Comment relier les rôles individuels aux styles collectifs pour recommander à chaque club les joueurs les plus compatibles avec sa philosophie de jeu, dans une interface interactive 3D moderne ?")
     b.end_bullets()
+
+    b.add_h2("1.3 Synthèse de la démarche comparative (3 Objectifs × Benchmarking Multi-Algorithmes)")
+    b.add_p(
+        "Pour garantir une sélection rigoureuse et exempte d'a priori, chacun des trois objectifs du projet fait l'objet "
+        "d'une compétition quantitative entre plusieurs familles d'algorithmes de Machine Learning :"
+    )
+    obj_rows = [
+        [
+            "Objectif 1 : Statistiques → Poste / Rôle Tactique",
+            "Clustering : GMM (full/diag/tied), K-Means, CAH Ward\nSupervisé : HistGB, LogReg, ExtraTrees, RandomForest",
+            "GMM Full (K=9, BIC optimal, 2 705 hybrides) &\nHistGradientBoosting (91,48 % CV ; 97,71 % purs)",
+        ],
+        [
+            "Objectif 2 : Détection du Style de Jeu d'Équipe",
+            "K-Means, Spectral Clustering, GMM (full), CAH (Ward), BIRCH (sur 780 équipes-saisons, K*=5)",
+            "K-Means (Score 99,3/100 ; DB = 1,1013 ;\nStabilité Bootstrap ARI = 0,9115)",
+        ],
+        [
+            "Objectif 3 : Adéquation Joueur ↔ Équipe (Tactical Fit)",
+            "LogisticRegression, HistGradientBoosting, Hybride, RandomForest, Kernel 36D, k-NN Cosinus, Mahalanobis",
+            "LogisticRegression Style-Affinity (ROC-AUC 0,8200 ;\nPrecision@10 = 70,0 % ; NDCG@10 = 0,7079)",
+        ],
+    ]
+    b.add_table(
+        ["Objectif du Projet", "Algorithmes ML comparés", "Meilleur Algorithme retenu & Preuve"],
+        obj_rows,
+        col_widths_cm=[4.3, 6.2, 6.1],
+    )
 
     # =========================================================================
     # CHAPITRE 2 : AUDIT CRITIQUE & PRÉPARATION DES DONNÉES
@@ -892,11 +924,35 @@ def build_final_report() -> None:
         "pleinement leur sens footballistique : r(Possession, Verticalité) = -0,571, r(Possession, Pressing Haut) = +0,453 "
         "et r(Verticalité, Pressing Haut) = -0,231."
     )
-    b.add_h2("6.2 Segmentation K-Means (K* = 5) et trajectoires 2017–2025")
+    b.add_h2("6.2 Benchmark de 5 algorithmes de clustering (K* = 5) et trajectoires 2017–2025")
     b.add_p(
-        "L'évaluation de K-Means sur K ∈ [2, 8] (n_init = 50, random_state = 42) met en évidence un coude d'inertie net "
-        "à K* = 5 (WCSS = 783,7) coïncidant avec le minimum local de l'indice de Davies-Bouldin (1,1013 ; Silhouette = 0,2599), "
-        "dégageant cinq philosophies tactiques équilibrées (chacune représentant entre 16 % et 24 % des 780 équipes-saisons) :"
+        "Avant de retenir K-Means, cinq algorithmes de clustering (K-Means, Spectral Clustering, GMM full, CAH Ward et BIRCH) "
+        "ont été comparés sur les 780 équipes-saisons à K* = 5 (sélectionné par le coude d'inertie et le minimum local "
+        "Davies-Bouldin = 1,1013) selon quatre critères : Silhouette, Davies-Bouldin, Calinski-Harabasz et Stabilité "
+        "Bootstrap (ARI moyen sur 15 sous-échantillons aléatoires de 80 % des clubs) :"
+    )
+    t_bench_rows = [
+        [
+            r["algorithm"],
+            f"{r['silhouette']:.4f}",
+            f"{r['davies_bouldin']:.4f}",
+            f"{r['calinski_harabasz']:.1f}",
+            f"{r['stability_ari']:.4f}",
+            f"{r['composite_score']:.1f} / 100",
+        ]
+        for r in p5["algorithm_benchmark"]
+    ]
+    b.add_table(
+        ["Algorithme (K* = 5)", "Silhouette (↑)", "Davies-Bouldin (↓)", "Calinski-Harabasz (↑)", "Stabilité ARI (↑)", "Score Global"],
+        t_bench_rows,
+        col_widths_cm=[3.2, 2.5, 2.8, 3.0, 2.7, 2.4],
+    )
+    b.add_p(
+        "K-Means s'impose nettement (Score 99,3/100) grâce au meilleur indice de Davies-Bouldin (1,1013), au meilleur "
+        "Calinski-Harabasz (384,0) et surtout à une stabilité Bootstrap exceptionnelle (ARI = 0,9115 contre 0,6406 pour GMM "
+        "et 0,4429 pour CAH Ward). Ce contraste illustre un principe clé de la Data Science : les rôles joueurs en 7D PCA "
+        "sont anisotropes (d'où la victoire de GMM full en Objectif 1), tandis que les philosophies d'équipes en 3D sont "
+        "compactes et convexes (d'où la victoire de K-Means en Objectif 2)."
     )
     st_rows = [
         [
@@ -917,7 +973,7 @@ def build_final_report() -> None:
     )
     b.add_figure(
         "fig09_team_kmeans_selection.png",
-        "Figure 10 — Sélection K-Means (Inertie, Silhouette, Davies-Bouldin pour K = 2..8) et ADN tactique moyen des 5 championnats.",
+        "Figure 10 — Sélection de K* = 5 (Coude, Silhouette, Davies-Bouldin) et benchmark de 5 algorithmes sur 780 équipes-saisons.",
     )
     b.add_p(
         "L'analyse longitudinale sur huit saisons (2017-18 → 2024-25) capture avec précision les révolutions tactiques "
@@ -990,6 +1046,69 @@ def build_final_report() -> None:
     b.add_figure(
         "fig12_tactical_fit_showcase.png",
         "Figure 13 — Vitrine du moteur Tactical Fit : décomposition des scores (Style/Rôle/ADN) et superposition Radar #1 Marc Casadó vs Prototype Arsenal.",
+    )
+
+    b.add_h2("7.3 Benchmark comparatif de 7 algorithmes ML pour l'Objectif 3 (5-fold GroupKFold)")
+    b.add_p(
+        "Afin d'évaluer objectivement la capacité à prédire la compatibilité d'un joueur avec le style d'une équipe jamais "
+        "vue, nous avons conçu un protocole rigoureux en 5-fold GroupKFold groupé par club (Squad — zéro fuite de données "
+        "entre entraînement et test). Sept approches ML — géométriques (k-NN Cosinus, Mahalanobis), non-paramétrique "
+        "(Kernel 36D pondéré par Feature Importance), supervisées (LogisticRegression, RandomForest, HistGradientBoosting) "
+        "et hybride — ont été comparées au sein du MÊME rôle tactique sur ROC-AUC, Precision@10, NDCG@10 et Separation Gap :"
+    )
+    fb_rows = [
+        [
+            r["algorithm"],
+            r["family"],
+            f"{r['roc_auc']:.4f}",
+            f"{r['precision_at_10']:.2f} %",
+            f"{r['ndcg_at_10']:.4f}",
+            f"+{r['separation_gap_sigma']:.3f} σ",
+        ]
+        for r in fit_bench["benchmark"]
+    ]
+    b.add_table(
+        ["Algorithme (Objectif 3)", "Famille", "ROC-AUC (↑)", "Precision@10 (↑)", "NDCG@10 (↑)", "Style Gap (↑)"],
+        fb_rows,
+        col_widths_cm=[4.8, 3.2, 2.1, 2.4, 2.1, 2.0],
+    )
+    b.add_p(
+        "Enseignement scientifique majeur : les métriques purement géométriques non supervisées (Mahalanobis 0,5678 ; k-NN "
+        "Cosinus 0,6308 ; Kernel 36D 0,6528) plafonnent à ~41 % de Precision@10 car elles traitent à égalité des traits "
+        "individuels et collectifs. L'apprentissage supervisé d'une affinité de style fait bondir la performance de +29 "
+        "points de Precision@10, avec une victoire nette de LogisticRegression régularisée L2 (ROC-AUC = 0,8200, "
+        "Precision@10 = 70,00 %, NDCG@10 = 0,7079, temps 4,0 s), qui généralise mieux aux clubs inédits que "
+        "HistGradientBoosting (0,7977) et RandomForest (0,7849) tout en évitant le sur-apprentissage."
+    )
+    b.add_figure(
+        "fig14_tactical_fit_ml_benchmark.png",
+        "Figure 14 — Benchmark de 7 algorithmes ML pour l'Objectif 3 (Tactical Fit) en 5-fold GroupKFold par club (ROC-AUC, NDCG@10, Precision@10).",
+    )
+
+    b.add_h2("7.4 Enrichissement Multi-Sources FBref × Transfermarkt (730 175 lignes) & Mode Moneyball")
+    b.add_p(
+        f"Afin de dépasser le seul périmètre statistique FBref et de rendre le moteur de recrutement directement exploitable "
+        f"sous contrainte financière, notre base a été fusionnée avec le jeu de données officiel Transfermarkt "
+        f"(dcaribou/transfermarkt-datasets : {_fmt_int(tm_audit['transfermarkt_sources']['players_total'])} joueurs, "
+        f"{_fmt_int(tm_audit['transfermarkt_sources']['valuations_total'])} valorisations historiques 2000–2026 et "
+        f"{tm_audit['transfermarkt_sources']['clubs_total']} clubs, portant l'écosystème total à "
+        f"{_fmt_int(tm_audit['transfermarkt_sources']['combined_rows_ecosystem'])} lignes). Grâce à une résolution d'entités "
+        f"par nom normalisé, année de naissance (±2 ans) et historique de clubs, {tm_audit['matching_quality']['match_rate_pct']} % "
+        f"des joueurs-saisons ({_fmt_int(tm_audit['matching_quality']['matched_players_seasons'])} / {_fmt_int(tm_audit['matching_quality']['n_fbref_players_seasons'])}) "
+        f"ont été appariés avec leur valorisation marchande exacte de la saison (couverture {tm_audit['matching_quality']['valuation_coverage_pct']} %, "
+        f"médiane {tm_audit['market_value_stats_eur_m']['median_all']} M€, max {tm_audit['market_value_stats_eur_m']['max_all']} M€), "
+        f"leur pied fort (couverture {tm_audit['matching_quality']['foot_coverage_pct']} %), leur taille (cm) et leur sous-poste officiel Transfermarkt."
+    )
+    b.add_p(
+        "Cette fusion apporte deux gains majeurs : (1) une validation externe totalement indépendante de nos 9 rôles GMM "
+        "(DC Stoppeur = 97 % Centre-Back, DC Relanceur = 89 % Centre-Back, Buteur/Pivot = 91 % Centre-Forward, Sentinelle = "
+        "93 % MDC/MC, Métronome = 90 % MC/MDC), et (2) le filtrage par Budget Max (M€), Pied Fort et un mode « Moneyball » "
+        "identifiant les pépites sous-cotées à fort Fit Tactique (ex. pour Arsenal 2024-25 au poste de Métronome : Dani "
+        "Ceballos à 10 M€, Nikola Moro à 4 M€, Lamine Camara à 22 M€ et Marc Casadó à 30 M€ face à João Neves à 80 M€)."
+    )
+    b.add_figure(
+        "fig15_transfermarkt_moneyball_validation.png",
+        "Figure 15 — Validation externe indépendante (9 rôles GMM vs sous-postes Transfermarkt) et carte de scouting Moneyball (Fit % vs Valeur M€).",
     )
 
     # =========================================================================

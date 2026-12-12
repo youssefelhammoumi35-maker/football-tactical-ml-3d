@@ -19,12 +19,15 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import seaborn as sns
-from sklearn.cluster import KMeans
+from scipy.cluster.hierarchy import fcluster, linkage
+from sklearn.cluster import Birch, KMeans, SpectralClustering
 from sklearn.metrics import (
+    adjusted_rand_score,
     calinski_harabasz_score,
     davies_bouldin_score,
     silhouette_score,
 )
+from sklearn.mixture import GaussianMixture
 
 from src.config import FIGURES_DIR, MODELS_DIR, OUTPUT_DIR, RANDOM_STATE
 
@@ -95,10 +98,98 @@ def verify_team_style_mapping(centroids_df: pd.DataFrame) -> None:
     assert centroids_df["Indice_Pressing_Haut"].idxmin() == 0, "C0 doit être Bloc Bas (min Pressing Haut)"
 
 
-def plot_kmeans_selection(k_grid_df: pd.DataFrame, df_teams: pd.DataFrame, k_opt: int, out_path) -> None:
-    """Figure 9 : Coude (Inertie), Silhouette & Davies-Bouldin (K=2..8) + profils moyens par ligue."""
-    sns.set_theme(style="whitegrid", context="paper", font_scale=1.1)
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.5, 5.6), dpi=300)
+def benchmark_team_algorithms(X: np.ndarray, k_opt: int = 5) -> list[dict]:
+    """
+    Objectif 2 : Compare 4 algorithmes de clustering sur les 780 équipes-saisons à K* = 5 :
+      1. K-Means (n_init=50)
+      2. Gaussian Mixture Model (covariance='full', n_init=10)
+      3. CAH Ward (linkage='ward')
+      4. Spectral Clustering (nearest_neighbors)
+    Évalue Silhouette (↑), Davies-Bouldin (↓), Calinski-Harabasz (↑) et Stabilité Bootstrap (ARI sur 15 sous-échantillons 80 %).
+    """
+    rng = np.random.default_rng(RANDOM_STATE)
+    n = X.shape[0]
+    boot_indices = [rng.choice(n, size=int(0.8 * n), replace=False) for _ in range(15)]
+
+    def fit_algo(name: str, data: np.ndarray) -> np.ndarray:
+        if name == "K-Means":
+            return KMeans(n_clusters=k_opt, n_init=30, random_state=RANDOM_STATE).fit_predict(data)
+        if name == "GMM (full)":
+            return GaussianMixture(
+                n_components=k_opt, covariance_type="full", n_init=8, random_state=RANDOM_STATE
+            ).fit_predict(data)
+        if name == "CAH (Ward)":
+            Z = linkage(data, method="ward")
+            return fcluster(Z, t=k_opt, criterion="maxclust") - 1
+        if name == "BIRCH":
+            return Birch(n_clusters=k_opt, threshold=0.35).fit_predict(data)
+        if name == "Spectral":
+            return SpectralClustering(
+                n_clusters=k_opt, affinity="nearest_neighbors", n_neighbors=15, random_state=RANDOM_STATE
+            ).fit_predict(data)
+        raise ValueError(name)
+
+    algo_names = ["K-Means", "GMM (full)", "CAH (Ward)", "BIRCH", "Spectral"]
+    rows = []
+    for name in algo_names:
+        full_lbls = fit_algo(name, X)
+        sil = float(silhouette_score(X, full_lbls))
+        db = float(davies_bouldin_score(X, full_lbls))
+        ch = float(calinski_harabasz_score(X, full_lbls))
+
+        # Stabilité par ré-échantillonnage (ARI moyen entre clustering complet et 15 sous-échantillons 80%)
+        aris = []
+        for idx in boot_indices:
+            sub_lbls = fit_algo(name, X[idx])
+            aris.append(adjusted_rand_score(full_lbls[idx], sub_lbls))
+        stab_ari = float(np.mean(aris))
+
+        rows.append(
+            {
+                "algorithm": name,
+                "k": k_opt,
+                "silhouette": round(sil, 4),
+                "davies_bouldin": round(db, 4),
+                "calinski_harabasz": round(ch, 1),
+                "stability_ari": round(stab_ari, 4),
+            }
+        )
+
+    # Classement composite normalisé (Silhouette↑ + CH↑ + Stabilité↑ - DB↓)
+    sils = np.array([r["silhouette"] for r in rows])
+    dbs = np.array([r["davies_bouldin"] for r in rows])
+    chs = np.array([r["calinski_harabasz"] for r in rows])
+    stabs = np.array([r["stability_ari"] for r in rows])
+
+    def norm01(v: np.ndarray, higher_better: bool = True) -> np.ndarray:
+        span = float(v.max() - v.min())
+        if span < 1e-9:
+            return np.ones_like(v)
+        out = (v - v.min()) / span
+        return out if higher_better else (1.0 - out)
+
+    comp_scores = (
+        0.30 * norm01(sils, True)
+        + 0.25 * norm01(dbs, False)
+        + 0.20 * norm01(chs, True)
+        + 0.25 * norm01(stabs, True)
+    )
+    for r, sc in zip(rows, comp_scores):
+        r["composite_score"] = round(float(sc * 100.0), 1)
+    rows.sort(key=lambda x: x["composite_score"], reverse=True)
+    return rows
+
+
+def plot_kmeans_selection(
+    k_grid_df: pd.DataFrame,
+    df_teams: pd.DataFrame,
+    team_algo_bench: list[dict],
+    k_opt: int,
+    out_path,
+) -> None:
+    """Figure 9 : Sélection K-Means (K=2..8) + Benchmark 5 algorithmes sur 780 équipes-saisons."""
+    sns.set_theme(style="whitegrid", context="paper", font_scale=1.08)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16.0, 5.8), dpi=300)
 
     # Panneau 1 : Coude Inertie + Silhouette + Davies-Bouldin
     ax1_r = ax1.twinx()
@@ -111,7 +202,7 @@ def plot_kmeans_selection(k_grid_df: pd.DataFrame, df_teams: pd.DataFrame, k_opt
         xy=(k_opt, k_grid_df.loc[k_grid_df["k"] == k_opt, "inertia"].iloc[0]),
         xytext=(k_opt + 0.65, 1180),
         arrowprops=dict(arrowstyle="->", color="#0f172a", lw=1.3),
-        fontsize=9.0,
+        fontsize=8.8,
         fontweight="bold",
         bbox=dict(boxstyle="round,pad=0.3", fc="#f8fafc", ec="#0f172a", lw=0.8),
     )
@@ -121,29 +212,24 @@ def plot_kmeans_selection(k_grid_df: pd.DataFrame, df_teams: pd.DataFrame, k_opt
     ax1_r.set_ylabel("Silhouette / Davies-Bouldin", color="#334155")
     ax1.set_xticks(range(2, 9))
     lines = l1 + l2 + l3
-    ax1.legend(lines, [l.get_label() for l in lines], loc="center right", bbox_to_anchor=(0.98, 0.48), fontsize=8.6, frameon=True)
+    ax1.legend(lines, [l.get_label() for l in lines], loc="center right", bbox_to_anchor=(0.98, 0.48), fontsize=8.4, frameon=True)
 
-    # Panneau 2 : Signatures tactiques moyennes des 5 grands championnats (2017-2025)
-    league_means = df_teams.groupby("Comp")[STYLE_FEATURES].mean()
-    league_short = {
-        "ENG-Premier League": "Premier League",
-        "ESP-La Liga": "La Liga",
-        "FRA-Ligue 1": "Ligue 1",
-        "GER-Bundesliga": "Bundesliga",
-        "ITA-Serie A": "Serie A",
-    }
-    league_means.index = [league_short.get(c, c) for c in league_means.index]
-    x = np.arange(len(league_means))
-    w = 0.25
-    ax2.bar(x - w, league_means["Indice_Possession"], w, color="#0ea5e9", edgecolor="#0f172a", lw=0.5, label="Possession")
-    ax2.bar(x, league_means["Indice_Pressing_Haut"], w, color="#10b981", edgecolor="#0f172a", lw=0.5, label="Pressing Haut")
-    ax2.bar(x + w, league_means["Indice_Verticalite"], w, color="#f97316", edgecolor="#0f172a", lw=0.5, label="Verticalité (Jeu Direct)")
-    ax2.axhline(0, color="#0f172a", linewidth=0.9)
+    # Panneau 2 : Benchmark comparatif des 5 algorithmes de clustering à K* = 5
+    bdf = pd.DataFrame(team_algo_bench)
+    x = np.arange(len(bdf))
+    w = 0.28
+    b1 = ax2.bar(x - w, bdf["silhouette"], w, color="#0ea5e9", edgecolor="#0f172a", lw=0.5, label="Silhouette (↑)")
+    b2 = ax2.bar(x, bdf["stability_ari"], w, color="#10b981", edgecolor="#0f172a", lw=0.5, label="Stabilité Bootstrap ARI (↑)")
+    b3 = ax2.bar(x + w, 1.0 / bdf["davies_bouldin"], w, color="#f59e0b", edgecolor="#0f172a", lw=0.5, label="Compacité 1/DB (↑)")
+    for i, sc in enumerate(bdf["composite_score"]):
+        top_y = max(bdf.loc[i, "silhouette"], bdf.loc[i, "stability_ari"], 1.0 / bdf.loc[i, "davies_bouldin"])
+        ax2.text(i, top_y + 0.03, f"Score {sc:.0f}", ha="center", va="bottom", fontsize=8.3, fontweight="bold", color="#0f172a")
     ax2.set_xticks(x)
-    ax2.set_xticklabels(league_means.index, fontweight="bold")
-    ax2.set_ylabel("Indice tactique moyen (Z-score)")
-    ax2.set_title("ADN Tactique moyen par championnat (Top 5 Européen, 2017–2025)", fontweight="bold", pad=10)
-    ax2.legend(loc="upper right", frameon=True, fontsize=8.8)
+    ax2.set_xticklabels(bdf["algorithm"], fontweight="bold")
+    ax2.set_ylim(0, 1.18)
+    ax2.set_ylabel("Score normalisé (↑ meilleur)")
+    ax2.set_title(f"Objectif 2 — Benchmark de 5 algorithmes sur 780 équipes (K* = {k_opt})", fontweight="bold", pad=10)
+    ax2.legend(loc="upper right", frameon=True, fontsize=8.4)
 
     plt.tight_layout()
     fig.savefig(out_path, dpi=300, bbox_inches="tight")
@@ -300,8 +386,11 @@ def run_phase5a() -> None:
         )
     k_grid_df = pd.DataFrame(k_grid_rows)
 
-    # 2. Modèle K-Means optimal retenu : K* = 5
+    # 2. Modèle K-Means optimal retenu : K* = 5 + Benchmark de 5 algorithmes sur les 780 équipes
     k_opt = 5
+    team_algo_bench = benchmark_team_algorithms(X, k_opt=k_opt)
+    best_team_algo = team_algo_bench[0]["algorithm"]
+
     km_final = KMeans(n_clusters=k_opt, n_init=50, random_state=RANDOM_STATE)
     style_ids = km_final.fit_predict(X)
 
@@ -415,6 +504,8 @@ def run_phase5a() -> None:
     summary_payload = {
         "n_teams_seasons": int(len(df_teams)),
         "k_opt": k_opt,
+        "best_algorithm": best_team_algo,
+        "algorithm_benchmark": team_algo_bench,
         "indices_correlation": df_teams[STYLE_FEATURES].corr().round(4).to_dict(),
         "kmeans_grid": k_grid_rows,
         "styles": style_summaries,
@@ -427,12 +518,14 @@ def run_phase5a() -> None:
         json.dump(summary_payload, f, indent=2, ensure_ascii=False)
 
     # Figures 300 DPI
-    plot_kmeans_selection(k_grid_df, df_teams, k_opt, FIGURES_DIR / "fig09_team_kmeans_selection.png")
+    plot_kmeans_selection(k_grid_df, df_teams, team_algo_bench, k_opt, FIGURES_DIR / "fig09_team_kmeans_selection.png")
     plot_styles_and_trajectories(df_teams, FIGURES_DIR / "fig10_team_styles_trajectories.png")
     plot_style_role_bridge(lift_df, share_df, FIGURES_DIR / "fig11_team_style_role_matrix.png")
 
     print("=== PHASE 5A (MACRO-ANALYSE DES STYLES D'ÉQUIPES) TERMINÉE ===")
-    print(f"Équipes-saisons segmentées : {len(df_teams)} | Optimum K-Means : K* = {k_opt}")
+    print(f"Équipes-saisons segmentées : {len(df_teams)} | Optimum : K* = {k_opt} | Meilleur algorithme : {best_team_algo}")
+    print("\n--- Benchmark Objectif 2 (5 algorithmes de clustering à K*=5) ---")
+    print(pd.DataFrame(team_algo_bench).to_string(index=False))
     sel_k = k_grid_df[k_grid_df["k"] == k_opt].iloc[0]
     print(f"Inertie = {sel_k['inertia']:.1f} | Silhouette = {sel_k['silhouette']:.4f} | Davies-Bouldin = {sel_k['davies_bouldin']:.4f} | CH = {sel_k['calinski_harabasz']:.1f}")
 

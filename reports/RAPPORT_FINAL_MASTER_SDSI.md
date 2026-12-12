@@ -50,6 +50,20 @@ Ce projet répond donc à une triple problématique opérationnelle et scientifi
 - **Axe 2 (Macro-analyse — Philosophies collectives) : **Comment agréger ces performances individuelles pour caractériser objectivement l'identité tactique de 780 équipes-saisons et suivre l'évolution stratégique des grands clubs entre 2017 et 2025 ?
 - **Axe 3 (Décisionnel — Recrutement Tactical Fit & Web 3D) : **Comment relier les rôles individuels aux styles collectifs pour recommander à chaque club les joueurs les plus compatibles avec sa philosophie de jeu, dans une interface interactive 3D moderne ?
 
+### 1.3 Synthèse de la démarche comparative (3 Objectifs × Benchmarking Multi-Algorithmes)
+
+Pour garantir une sélection rigoureuse et exempte d'a priori, chacun des trois objectifs du projet fait l'objet d'une compétition quantitative entre plusieurs familles d'algorithmes de Machine Learning :
+
+| Objectif du Projet | Algorithmes ML comparés | Meilleur Algorithme retenu & Preuve |
+| --- | --- | --- |
+| Objectif 1 : Statistiques → Poste / Rôle Tactique | Clustering : GMM (full/diag/tied), K-Means, CAH Ward
+Supervisé : HistGB, LogReg, ExtraTrees, RandomForest | GMM Full (K=9, BIC optimal, 2 705 hybrides) &
+HistGradientBoosting (91,48 % CV ; 97,71 % purs) |
+| Objectif 2 : Détection du Style de Jeu d'Équipe | K-Means, Spectral Clustering, GMM (full), CAH (Ward), BIRCH (sur 780 équipes-saisons, K*=5) | K-Means (Score 99,3/100 ; DB = 1,1013 ;
+Stabilité Bootstrap ARI = 0,9115) |
+| Objectif 3 : Adéquation Joueur ↔ Équipe (Tactical Fit) | LogisticRegression, HistGradientBoosting, Hybride, RandomForest, Kernel 36D, k-NN Cosinus, Mahalanobis | LogisticRegression Style-Affinity (ROC-AUC 0,8200 ;
+Precision@10 = 70,0 % ; NDCG@10 = 0,7079) |
+
 ## Chapitre 2 — Données, Audit Critique & Ingénierie des Variables
 
 ### 2.1 Présentation du dataset brut et règles de filtrage
@@ -221,9 +235,19 @@ L'extraction croisée de la Permutation Importance (évaluée sur le fold de val
 
 Pour chaque paire (Équipe × Saison), les statistiques individuelles Per 90 sont agrégées par moyenne pondérée par les minutes jouées, puis combinées en trois indices composites standardisés Z-score (corrigés sur les vrais Tkl_* 3rd_p90) : Indice de Possession (0,45 Passes réussies + 0,30 % Précision + 0,25 Touches), Indice de Verticalité / Jeu Direct (0,55 Part de jeu long + 0,25 Passes longues + 0,20 Centres) et Indice de Pressing Haut (0,55 Tacles tiers offensif + 0,30 Ratio de pressing haut + 0,15 Tacles tiers médian). Leurs corrélations valident pleinement leur sens footballistique : r(Possession, Verticalité) = -0,571, r(Possession, Pressing Haut) = +0,453 et r(Verticalité, Pressing Haut) = -0,231.
 
-### 6.2 Segmentation K-Means (K* = 5) et trajectoires 2017–2025
+### 6.2 Benchmark de 5 algorithmes de clustering (K* = 5) et trajectoires 2017–2025
 
-L'évaluation de K-Means sur K ∈ [2, 8] (n_init = 50, random_state = 42) met en évidence un coude d'inertie net à K* = 5 (WCSS = 783,7) coïncidant avec le minimum local de l'indice de Davies-Bouldin (1,1013 ; Silhouette = 0,2599), dégageant cinq philosophies tactiques équilibrées (chacune représentant entre 16 % et 24 % des 780 équipes-saisons) :
+Avant de retenir K-Means, cinq algorithmes de clustering (K-Means, Spectral Clustering, GMM full, CAH Ward et BIRCH) ont été comparés sur les 780 équipes-saisons à K* = 5 (sélectionné par le coude d'inertie et le minimum local Davies-Bouldin = 1,1013) selon quatre critères : Silhouette, Davies-Bouldin, Calinski-Harabasz et Stabilité Bootstrap (ARI moyen sur 15 sous-échantillons aléatoires de 80 % des clubs) :
+
+| Algorithme (K* = 5) | Silhouette (↑) | Davies-Bouldin (↓) | Calinski-Harabasz (↑) | Stabilité ARI (↑) | Score Global |
+| --- | --- | --- | --- | --- | --- |
+| K-Means | 0.2599 | 1.1013 | 384.0 | 0.9115 | 99.3 / 100 |
+| Spectral | 0.2613 | 1.1101 | 375.6 | 0.8507 | 95.3 / 100 |
+| GMM (full) | 0.2280 | 1.2088 | 319.1 | 0.6406 | 49.5 / 100 |
+| CAH (Ward) | 0.2107 | 1.3167 | 309.6 | 0.4429 | 19.1 / 100 |
+| BIRCH | 0.2020 | 1.2571 | 262.9 | 0.2618 | 6.9 / 100 |
+
+K-Means s'impose nettement (Score 99,3/100) grâce au meilleur indice de Davies-Bouldin (1,1013), au meilleur Calinski-Harabasz (384,0) et surtout à une stabilité Bootstrap exceptionnelle (ARI = 0,9115 contre 0,6406 pour GMM et 0,4429 pour CAH Ward). Ce contraste illustre un principe clé de la Data Science : les rôles joueurs en 7D PCA sont anisotropes (d'où la victoire de GMM full en Objectif 1), tandis que les philosophies d'équipes en 3D sont compactes et convexes (d'où la victoire de K-Means en Objectif 2).
 
 | ID | Philosophie d'Équipe | Nb | Part | Possession | Verticalité | Pressing |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -233,8 +257,8 @@ L'évaluation de K-Means sur K ∈ [2, 8] (n_init = 50, random_state = 42) met e
 | S0 | Bloc Bas Compact & Attentiste | 181 | 23.2 % | -0.53 | +0.11 | -1.02 |
 | S3 | Jeu Direct & Transitions Longues | 126 | 16.1 % | -1.08 | +1.45 | -0.43 |
 
-![Figure 10 — Sélection K-Means (Inertie, Silhouette, Davies-Bouldin pour K = 2..8) et ADN tactique moyen des 5 championnats.](figures/fig09_team_kmeans_selection.png)
-*Figure 10 — Sélection K-Means (Inertie, Silhouette, Davies-Bouldin pour K = 2..8) et ADN tactique moyen des 5 championnats.*
+![Figure 10 — Sélection de K* = 5 (Coude, Silhouette, Davies-Bouldin) et benchmark de 5 algorithmes sur 780 équipes-saisons.](figures/fig09_team_kmeans_selection.png)
+*Figure 10 — Sélection de K* = 5 (Coude, Silhouette, Davies-Bouldin) et benchmark de 5 algorithmes sur 780 équipes-saisons.*
 
 L'analyse longitudinale sur huit saisons (2017-18 → 2024-25) capture avec précision les révolutions tactiques majeures du football européen : l'explosion du pressing haut d'Arsenal sous Mikel Arteta (de +0,30 en 2017-18 à +2,70 en 2024-25), la bascule du Bayer Leverkusen de Xabi Alonso vers la Domination Totale (Possession +2,61, Pressing +1,00 lors de la saison invaincue 2023-24), l'apogée du Paris S-G de Luis Enrique en 2024-25 (record du dataset combinant Possession +3,08 et Pressing Haut +2,81), et la mutation progressive de l'Atlético Madrid vers un Contrôle Patient plus posé (Possession de +0,06 à +0,93).
 
@@ -278,6 +302,34 @@ La pertinence footballistique de ces recommandations est saisissante : pour le P
 
 ![Figure 13 — Vitrine du moteur Tactical Fit : décomposition des scores (Style/Rôle/ADN) et superposition Radar #1 Marc Casadó vs Prototype Arsenal.](figures/fig12_tactical_fit_showcase.png)
 *Figure 13 — Vitrine du moteur Tactical Fit : décomposition des scores (Style/Rôle/ADN) et superposition Radar #1 Marc Casadó vs Prototype Arsenal.*
+
+### 7.3 Benchmark comparatif de 7 algorithmes ML pour l'Objectif 3 (5-fold GroupKFold)
+
+Afin d'évaluer objectivement la capacité à prédire la compatibilité d'un joueur avec le style d'une équipe jamais vue, nous avons conçu un protocole rigoureux en 5-fold GroupKFold groupé par club (Squad — zéro fuite de données entre entraînement et test). Sept approches ML — géométriques (k-NN Cosinus, Mahalanobis), non-paramétrique (Kernel 36D pondéré par Feature Importance), supervisées (LogisticRegression, RandomForest, HistGradientBoosting) et hybride — ont été comparées au sein du MÊME rôle tactique sur ROC-AUC, Precision@10, NDCG@10 et Separation Gap :
+
+| Algorithme (Objectif 3) | Famille | ROC-AUC (↑) | Precision@10 (↑) | NDCG@10 (↑) | Style Gap (↑) |
+| --- | --- | --- | --- | --- | --- |
+| LogisticRegression (Style-Affinity) | Supervisé Linéaire | 0.8200 | 70.00 % | 0.7079 | +1.266 σ |
+| HistGradientBoosting (Style-Affinity) | Supervisé Boosting | 0.7977 | 63.33 % | 0.6371 | +1.128 σ |
+| Hybride TacticalFit (Kernel + HGB) | Ensemble Hybride | 0.7932 | 61.78 % | 0.6300 | +1.123 σ |
+| RandomForest (Style-Affinity) | Supervisé Forêts | 0.7849 | 57.78 % | 0.5921 | +1.088 σ |
+| TacticalFit Kernel 36D (Noyau FI) | Non-paramétrique pondéré | 0.6528 | 40.67 % | 0.4341 | +0.491 σ |
+| k-NN Cosinus (36D) | Géométrique (Baseline) | 0.6308 | 40.89 % | 0.4052 | +0.422 σ |
+| Mahalanobis (Covariance 36D) | Métrique Ellipsoïdale | 0.5678 | 34.44 % | 0.3552 | +0.231 σ |
+
+Enseignement scientifique majeur : les métriques purement géométriques non supervisées (Mahalanobis 0,5678 ; k-NN Cosinus 0,6308 ; Kernel 36D 0,6528) plafonnent à ~41 % de Precision@10 car elles traitent à égalité des traits individuels et collectifs. L'apprentissage supervisé d'une affinité de style fait bondir la performance de +29 points de Precision@10, avec une victoire nette de LogisticRegression régularisée L2 (ROC-AUC = 0,8200, Precision@10 = 70,00 %, NDCG@10 = 0,7079, temps 4,0 s), qui généralise mieux aux clubs inédits que HistGradientBoosting (0,7977) et RandomForest (0,7849) tout en évitant le sur-apprentissage.
+
+![Figure 14 — Benchmark de 7 algorithmes ML pour l'Objectif 3 (Tactical Fit) en 5-fold GroupKFold par club (ROC-AUC, NDCG@10, Precision@10).](figures/fig14_tactical_fit_ml_benchmark.png)
+*Figure 14 — Benchmark de 7 algorithmes ML pour l'Objectif 3 (Tactical Fit) en 5-fold GroupKFold par club (ROC-AUC, NDCG@10, Precision@10).*
+
+### 7.4 Enrichissement Multi-Sources FBref × Transfermarkt (730 175 lignes) & Mode Moneyball
+
+Afin de dépasser le seul périmètre statistique FBref et de rendre le moteur de recrutement directement exploitable sous contrainte financière, notre base a été fusionnée avec le jeu de données officiel Transfermarkt (dcaribou/transfermarkt-datasets : 50 149 joueurs, 656 301 valorisations historiques 2000–2026 et 796 clubs, portant l'écosystème total à 730 175 lignes). Grâce à une résolution d'entités par nom normalisé, année de naissance (±2 ans) et historique de clubs, 97.6 % des joueurs-saisons (11 604 / 11 889) ont été appariés avec leur valorisation marchande exacte de la saison (couverture 97.56 %, médiane 8.0 M€, max 200.0 M€), leur pied fort (couverture 97.57 %), leur taille (cm) et leur sous-poste officiel Transfermarkt.
+
+Cette fusion apporte deux gains majeurs : (1) une validation externe totalement indépendante de nos 9 rôles GMM (DC Stoppeur = 97 % Centre-Back, DC Relanceur = 89 % Centre-Back, Buteur/Pivot = 91 % Centre-Forward, Sentinelle = 93 % MDC/MC, Métronome = 90 % MC/MDC), et (2) le filtrage par Budget Max (M€), Pied Fort et un mode « Moneyball » identifiant les pépites sous-cotées à fort Fit Tactique (ex. pour Arsenal 2024-25 au poste de Métronome : Dani Ceballos à 10 M€, Nikola Moro à 4 M€, Lamine Camara à 22 M€ et Marc Casadó à 30 M€ face à João Neves à 80 M€).
+
+![Figure 15 — Validation externe indépendante (9 rôles GMM vs sous-postes Transfermarkt) et carte de scouting Moneyball (Fit % vs Valeur M€).](figures/fig15_transfermarkt_moneyball_validation.png)
+*Figure 15 — Validation externe indépendante (9 rôles GMM vs sous-postes Transfermarkt) et carte de scouting Moneyball (Fit % vs Valeur M€).*
 
 ## Chapitre 8 — Architecture Modulaire & Application Web Spatial 3D
 
