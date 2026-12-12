@@ -1,12 +1,12 @@
 """
 app/routers/scouting.py
-Objectif 3 — Moteur de recommandation Tactical Fit & Moneyball Transfermarkt.
+Objectif 3 — Moteur de recommandation Tactical Fit (poids optimisés GroupKFold,
+explicabilité analytique SHAP par recrue & Mode Moneyball Transfermarkt).
 """
 from __future__ import annotations
 
 from typing import Optional
 import numpy as np
-import pandas as pd
 from fastapi import APIRouter, HTTPException, Query
 
 from app.core.registry import registry
@@ -30,7 +30,7 @@ def recommend_players_for_team(
     sort_mode: str = Query(default="fit"),
     top_n: int = Query(default=12, ge=3, le=30),
 ):
-    """Moteur de Recrutement & Adéquation Tactique Joueur <-> Équipe (multi-algorithmes + Moneyball Transfermarkt)."""
+    """Moteur Tactical Fit optimisé (poids CV GroupKFold + SHAP analytique + Moneyball Transfermarkt)."""
     try:
         target_rid = None if (role_id is None or role_id < 0) else role_id
         cand_sn = None if (candidate_season is None or candidate_season <= 0) else candidate_season
@@ -49,15 +49,17 @@ def recommend_players_for_team(
         team_style_id = int(res["team"]["style_id"])
         style_col_idx = registry.style_affinity_classes.index(team_style_id)
 
+        w_opt = registry.optimal_fit_weights
+        w_lr = float(w_opt.get("w_logreg_style", 0.60))
+        w_kr = float(w_opt.get("w_kernel_style", 0.15))
+        w_rl = float(w_opt.get("w_role_gmm", 0.25))
+
         filtered_recs = []
         for rec in res["recommendations"]:
             pidx = rec["player_idx"]
-            prow = registry.df_players.iloc[pidx]
-            mv = float(prow["Market_Value_M"]) if ("Market_Value_M" in prow and pd.notna(prow["Market_Value_M"])) else None
-            foot = str(prow["Foot"]) if ("Foot" in prow and pd.notna(prow["Foot"])) else "unknown"
-            height_cm = int(round(float(prow["Height_cm"]))) if ("Height_cm" in prow and pd.notna(prow["Height_cm"])) else None
-            tm_sub = str(prow["TM_Sub_Position"]) if ("TM_Sub_Position" in prow and pd.notna(prow["TM_Sub_Position"])) else "Unknown"
-            contract = str(prow["Contract_Expiration"]) if ("Contract_Expiration" in prow and pd.notna(prow["Contract_Expiration"])) else ""
+            prec = registry.player_records[pidx]
+            mv = prec["market_value_m"]
+            foot = prec["foot"]
 
             if max_budget_m is not None and max_budget_m > 0:
                 if mv is None or mv > max_budget_m:
@@ -69,19 +71,18 @@ def recommend_players_for_team(
             lr_style_score = round(float(registry.player_style_probs[pidx, style_col_idx] * 100.0), 1)
             rec["logreg_style_score"] = lr_style_score
             if algorithm == "logreg":
-                rec["tactical_fit_score"] = round(0.70 * lr_style_score + 0.30 * rec["role_fit_score"], 1)
+                rec["tactical_fit_score"] = round(0.75 * lr_style_score + 0.25 * rec["role_fit_score"], 1)
             elif algorithm == "logreg_hybrid":
                 rec["tactical_fit_score"] = round(
-                    0.45 * lr_style_score + 0.30 * rec["style_fit_score"] + 0.25 * rec["role_fit_score"], 1
+                    w_lr * lr_style_score + w_kr * rec["style_fit_score"] + w_rl * rec["role_fit_score"], 1
                 )
             elif algorithm == "knn":
                 rec["tactical_fit_score"] = rec["style_fit_score"]
 
-            rec["market_value_m"] = round(mv, 2) if mv is not None else None
+            rec["market_value_m"] = mv
             rec["foot"] = foot
-            rec["height_cm"] = height_cm
-            rec["tm_sub_pos"] = tm_sub
-            rec["contract_expiration"] = contract
+            rec["height_cm"] = prec["height_cm"]
+            rec["tm_sub_pos"] = prec["tm_sub_pos"]
 
             if mv is not None and mv > 0:
                 price_factor = 1.0 / (1.0 + np.log1p(mv / 12.0) * 0.45)
@@ -115,10 +116,12 @@ def recommend_players_for_team(
         for rank_i, rec in enumerate(res["recommendations"], start=1):
             rec["rank"] = rank_i
             rec["radar"] = registry.player_radar_payload(rec["player_idx"])
+            rec["shap_explanation"] = registry.explain_player_style_shap(rec["player_idx"], team_style_id)
 
         res["moneyball_scatter"] = moneyball_scatter
         res["algorithm_used"] = algorithm
         res["sort_mode"] = sort_mode
+        res["optimal_weights"] = w_opt
         return res
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc

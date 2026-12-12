@@ -213,4 +213,39 @@ export function renderAllBenchmarks() {
       plotlyConfig()
     );
   }
+
+  // 10. Audit Optimisations ML v2.1
+  const opt = m.optimizations;
+  const optBox = document.getElementById("bench-optimizations-body");
+  if (opt && optBox) {
+    const cal = opt.calibration_and_parity;
+    const eb = opt.empirical_bayes_shrinkage;
+    const padj = opt.padj_defensive_stats;
+    const bt = opt.tactical_fit_optimization?.temporal_transfer_backtest;
+
+    optBox.innerHTML = `
+      <div class="grid-2" style="margin-bottom:0;">
+        <div class="kpi-tile">
+          <div class="kpi-label">1. Temperature Scaling (HistGB 5-fold, T=${cal.optimal_temperature})</div>
+          <div class="kpi-value" style="color:var(--accent-emerald);">Log-Loss ${cal.hgb_raw.log_loss} → ${cal.hgb_calibrated.log_loss}</div>
+          <div class="kpi-sub">Réduction de <strong>${cal.log_loss_reduction_pct}%</strong> du Log-Loss • Accuracy préservée (${cal.hgb_calibrated.accuracy_pct}%) • Brier ${cal.hgb_raw.brier_score} → ${cal.hgb_calibrated.brier_score}.</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">2. Empirical Bayes Shrinkage (Drift 2025-26)</div>
+          <div class="kpi-value" style="color:var(--accent-primary);">${eb.raw_2526_hybrid_rate_pct}% → ${eb.stabilized_2526_hybrid_rate_pct}%</div>
+          <div class="kpi-sub">Lissage bayésien (m₀ = ${eb.recommended_m0_minutes} min) rapprochant 2025-26 du taux historique (${eb.historical_hybrid_rate_pct}%).</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">3. Possession-Adjusted Defense (PAdj StatsBomb)</div>
+          <div class="kpi-value" style="color:var(--accent-amber);">|r| ${padj.mean_abs_corr_raw} → ${padj.mean_abs_corr_padj}</div>
+          <div class="kpi-sub">Réduction du biais de possession sur 7 métriques défensives (tacles, interceptions, blocs, dégagements).</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">4. Backtest Temporel (${bt.n_real_transfers_evaluated} Vrais Transferts 2024-25)</div>
+          <div class="kpi-value" style="color:var(--accent-emerald);">${bt.mean_fit_actual_new_club_pct}% (Lift ${bt.lift_vs_random_x}×)</div>
+          <div class="kpi-sub">Entraîné strictement ≤ 2023-24 • Titulaires ≥1800m : <strong>${bt.mean_fit_high_minutes_1800plus_pct}%</strong> vs &lt;1800m : ${bt.mean_fit_lower_minutes_pct}% (hasard : 20%).</div>
+        </div>
+      </div>
+    `;
+  }
 }

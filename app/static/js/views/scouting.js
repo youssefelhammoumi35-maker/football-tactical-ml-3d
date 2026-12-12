@@ -199,13 +199,42 @@ function renderSelectedRecRadar(res, rec) {
     plotlyConfig()
   );
 
+  const shap = rec.shap_explanation || { top_positive: [], top_negative: [] };
+  const renderShapRow = (item, isPos) => `
+    <div style="display:grid; grid-template-columns:1fr 70px; gap:8px; align-items:center; padding:4px 8px; border-radius:6px; background:var(--bg-surface-2); font-size:11.5px;">
+      <span style="color:var(--text-primary);">${item.label}</span>
+      <span class="mono" style="text-align:right; font-weight:700; color:${isPos ? "var(--accent-emerald)" : "var(--accent-rose)"};">
+        ${isPos ? "+" : ""}${item.shap_value} (${isPos ? "+" : ""}${item.impact_pct}%)
+      </span>
+    </div>`;
+
   document.getElementById("fit-selected-explain").innerHTML = `
-    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px;">
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px;">
       <div class="kpi-tile" style="padding:8px 10px;"><span class="kpi-label">Fit Global</span><span class="mono" style="font-size:15px; font-weight:700; color:var(--accent-emerald);">${rec.tactical_fit_score}%</span></div>
       <div class="kpi-tile" style="padding:8px 10px;"><span class="kpi-label">Style LogReg</span><span class="mono" style="font-size:15px; font-weight:700;">${rec.logreg_style_score}%</span></div>
       <div class="kpi-tile" style="padding:8px 10px;"><span class="kpi-label">Rôle GMM</span><span class="mono" style="font-size:15px; font-weight:700;">${rec.role_fit_score}%</span></div>
       <div class="kpi-tile" style="padding:8px 10px;"><span class="kpi-label">Indice ROI</span><span class="mono" style="font-size:15px; font-weight:700; color:var(--accent-amber);">${rec.moneyball_score}</span></div>
     </div>
+    ${
+      shap.top_positive.length || shap.top_negative.length
+        ? `
+      <div style="border-top:1px solid var(--border-subtle); padding-top:10px;">
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); margin-bottom:6px;">
+          Explicabilité Individuelle SHAP (Contributions Log-Odds au Style du Club)
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <div style="font-size:10.5px; font-weight:600; color:var(--accent-emerald);">Facteurs d'Adéquation (+)</div>
+            ${shap.top_positive.map((it) => renderShapRow(it, true)).join("") || '<span style="font-size:11px; color:var(--text-muted);">—</span>'}
+          </div>
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <div style="font-size:10.5px; font-weight:600; color:var(--accent-rose);">Points de Vigilance (−)</div>
+            ${shap.top_negative.map((it) => renderShapRow(it, false)).join("") || '<span style="font-size:11px; color:var(--text-muted);">Aucun écart négatif majeur</span>'}
+          </div>
+        </div>
+      </div>`
+        : ""
+    }
   `;
 }
 

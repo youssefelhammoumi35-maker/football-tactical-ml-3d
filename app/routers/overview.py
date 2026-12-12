@@ -1,6 +1,6 @@
 """
 app/routers/overview.py
-Endpoints globaux : santé API, overview KPI, métriques benchmarks et recherche globale Ctrl+K.
+Endpoints globaux : santé API, overview KPI, métriques benchmarks, optimisations ML & recherche Ctrl+K.
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ router = APIRouter(prefix="/api", tags=["Plateforme & Benchmarks"])
 def health_check():
     return HealthResponse(
         status="ok",
-        version="2.0.0",
+        version="2.1.0",
         uptime_seconds=round(time.time() - registry.started_at, 1),
         players_loaded=int(len(registry.df_players)),
         teams_loaded=int(len(registry.df_teams)),
@@ -34,7 +34,7 @@ def health_check():
             "GMM(full, K=9)",
             registry.best_supervised_name,
             "KMeans(K=5)",
-            "LogisticRegression(Style-Affinity)",
+            "LogisticRegression(Style-Affinity + SHAP)",
         ],
     )
 
@@ -101,35 +101,31 @@ def get_overview():
 @router.get("/search/global")
 def global_search(q: str = Query(..., min_length=2), limit: int = Query(default=8, ge=1, le=20)):
     """Recherche rapide multi-entités (joueurs & clubs) pour la palette Ctrl+K."""
-    query = q.strip()
-    df_p = registry.df_players
+    query = q.strip().lower()
+    mask = registry.p_search_series.str.contains(query, regex=False, na=False).to_numpy()
+    idxs = mask.nonzero()[0]
+    if len(idxs) > 0:
+        order = sorted(idxs, key=lambda i: (registry.p_season_arr[i], registry.p_min_arr[i]), reverse=True)[:limit]
+        players = [
+            {
+                "idx": int(i),
+                "player": registry.player_records[i]["player"],
+                "squad": registry.player_records[i]["squad"],
+                "season": registry.player_records[i]["season"],
+                "season_label": registry.player_records[i]["season_label"],
+                "role_short": registry.player_records[i]["role_short"],
+                "role_color": registry.player_records[i]["role_color"],
+                "is_hybrid": registry.player_records[i]["is_hybrid"],
+                "market_value_m": registry.player_records[i]["market_value_m"],
+            }
+            for i in order
+        ]
+    else:
+        players = []
+
     df_t = registry.df_teams
-
-    p_mask = df_p["Player"].str.contains(query, case=False, na=False)
-    p_sub = df_p[p_mask].sort_values(["Season", "Min"], ascending=[False, False]).head(limit)
-
-    players = [
-        {
-            "idx": int(idx),
-            "player": r["Player"],
-            "squad": r["Squad"],
-            "season": int(r["Season"]),
-            "season_label": r["Season_Label"],
-            "role_short": r["Role_Short"],
-            "role_color": registry.role_meta[int(r["Cluster_ID"])]["color"],
-            "is_hybrid": bool(r["Is_Hybrid"]),
-            "market_value_m": round(float(r["Market_Value_M"]), 1) if ("Market_Value_M" in r and pd.notna(r["Market_Value_M"])) else None,
-        }
-        for idx, r in p_sub.iterrows()
-    ]
-
-    t_mask = df_t["Squad"].str.contains(query, case=False, na=False)
-    t_sub = (
-        df_t[t_mask]
-        .sort_values("Season", ascending=False)
-        .drop_duplicates(subset=["Squad"])
-        .head(6)
-    )
+    t_mask = df_t["Squad"].str.contains(q.strip(), case=False, na=False)
+    t_sub = df_t[t_mask].sort_values("Season", ascending=False).drop_duplicates(subset=["Squad"]).head(6)
     teams = [
         {
             "squad": r["Squad"],
@@ -142,7 +138,18 @@ def global_search(q: str = Query(..., min_length=2), limit: int = Query(default=
         for _, r in t_sub.iterrows()
     ]
 
-    return {"query": query, "players": players, "teams": teams}
+    return {"query": q.strip(), "players": players, "teams": teams}
+
+
+@router.get("/optimizations")
+def get_optimizations_audit():
+    """Retourne l'audit quantitatif des optimisations ML v2.1 (Calibration, EB, PAdj, LTR, Backtest)."""
+    audit_path = OUTPUT_DIR / "ml_optimizations_audit.json"
+    if registry.optimizations_audit is not None:
+        return registry.optimizations_audit
+    if audit_path.exists():
+        return json.loads(audit_path.read_text(encoding="utf-8"))
+    return {"status": "not_computed"}
 
 
 @router.get("/metrics")
@@ -151,6 +158,10 @@ def get_all_metrics():
     fit_path = OUTPUT_DIR / "tactical_fit_benchmark.json"
     if fit_bench is None and fit_path.exists():
         fit_bench = json.loads(fit_path.read_text(encoding="utf-8"))
+    opt_audit = registry.optimizations_audit
+    opt_path = OUTPUT_DIR / "ml_optimizations_audit.json"
+    if opt_audit is None and opt_path.exists():
+        opt_audit = json.loads(opt_path.read_text(encoding="utf-8"))
     return {
         "pca": registry.pca_summary,
         "clustering": registry.clustering_benchmark,
@@ -158,5 +169,6 @@ def get_all_metrics():
         "team_styles": registry.team_styles_summary,
         "tactical_fit": fit_bench,
         "transfermarkt": registry.tm_audit,
+        "optimizations": opt_audit,
         "feature_labels_fr": registry.feature_labels_fr,
     }

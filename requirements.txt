@@ -1,10 +1,13 @@
-numpy>=2.0.0
-pandas>=2.2.0
-scipy>=1.14.0
-scikit-learn>=1.6.0
-joblib>=1.4.0
-matplotlib>=3.9.0
-seaborn>=0.13.0
-fastapi>=0.115.0
-uvicorn>=0.32.0
-python-docx>=1.1.0
+# TactiScope IQ v2.1 — Dépendances reproductibles (ML, API FastAPI, Rapports & Tests)
+numpy>=2.0.0,<3.0.0
+pandas>=2.2.0,<4.0.0
+scipy>=1.14.0,<2.0.0
+scikit-learn>=1.6.0,<2.0.0
+joblib>=1.4.0,<2.0.0
+matplotlib>=3.9.0,<4.0.0
+seaborn>=0.13.0,<1.0.0
+fastapi>=0.115.0,<1.0.0
+uvicorn>=0.32.0,<1.0.0
+python-docx>=1.1.0,<2.0.0
+pytest>=8.0.0,<10.0.0
+httpx>=0.27.0,<1.0.0

@@ -1,0 +1,280 @@
+{
+  "version": "2.1.0",
+  "calibration_and_parity": {
+    "method": "Temperature Scaling (Guo et al., ICML 2017)",
+    "optimal_temperature": 2.0147,
+    "hgb_raw": {
+      "accuracy_pct": 91.24,
+      "log_loss": 0.307,
+      "brier_score": 0.1394
+    },
+    "hgb_calibrated": {
+      "accuracy_pct": 91.24,
+      "log_loss": 0.2296,
+      "brier_score": 0.127
+    },
+    "logreg_winsorized_parity": {
+      "accuracy_pct": 90.02,
+      "log_loss": 0.2619,
+      "brier_score": 0.1439
+    },
+    "log_loss_reduction_pct": 25.21
+  },
+  "empirical_bayes_shrinkage": {
+    "historical_hybrid_rate_pct": 22.75,
+    "raw_2526_hybrid_rate_pct": 28.16,
+    "recommended_m0_minutes": 150,
+    "stabilized_2526_hybrid_rate_pct": 15.84,
+    "drift_reduced_from_to_pts": [
+      5.41,
+      -6.91
+    ],
+    "shrinkage_grid": [
+      {
+        "m0_minutes": 0,
+        "hybrid_rate_2526_pct": 28.16,
+        "drift_vs_historical_pts": 5.41,
+        "mean_entropy_2526": 0.2094
+      },
+      {
+        "m0_minutes": 150,
+        "hybrid_rate_2526_pct": 15.84,
+        "drift_vs_historical_pts": -6.91,
+        "mean_entropy_2526": 0.1767
+      },
+      {
+        "m0_minutes": 300,
+        "hybrid_rate_2526_pct": 10.53,
+        "drift_vs_historical_pts": -12.22,
+        "mean_entropy_2526": 0.1534
+      },
+      {
+        "m0_minutes": 450,
+        "hybrid_rate_2526_pct": 8.0,
+        "drift_vs_historical_pts": -14.75,
+        "mean_entropy_2526": 0.1376
+      }
+    ]
+  },
+  "padj_defensive_stats": {
+    "mean_abs_corr_raw": 0.184,
+    "mean_abs_corr_padj": 0.076,
+    "bias_reduction_pct": 58.7,
+    "features": [
+      {
+        "feature": "Clr__p90",
+        "label": "Dégagements / 90",
+        "corr_with_possession_raw": -0.269,
+        "corr_with_possession_padj": -0.083,
+        "bias_reduction_abs": 0.186
+      },
+      {
+        "feature": "Blocks_Blocks_p90",
+        "label": "Blocs défensifs / 90",
+        "corr_with_possession_raw": -0.166,
+        "corr_with_possession_padj": 0.102,
+        "bias_reduction_abs": 0.064
+      },
+      {
+        "feature": "Tkl_Def 3rd_p90",
+        "label": "Tacles tiers défensif / 90",
+        "corr_with_possession_raw": -0.161,
+        "corr_with_possession_padj": 0.046,
+        "bias_reduction_abs": 0.115
+      },
+      {
+        "feature": "Int__p90",
+        "label": "Interceptions / 90",
+        "corr_with_possession_raw": -0.141,
+        "corr_with_possession_padj": 0.073,
+        "bias_reduction_abs": 0.068
+      }
+    ],
+    "elite_defender_examples": [
+      {
+        "player": "Willian Pacho",
+        "squad": "Paris S-G",
+        "est_possession_pct": 66.0,
+        "def_actions_raw_p90": 8.44,
+        "def_actions_padj_p90": 10.56,
+        "padj_gain_pct": 25.1
+      },
+      {
+        "player": "Jakub Kiwior",
+        "squad": "Arsenal",
+        "est_possession_pct": 54.2,
+        "def_actions_raw_p90": 7.22,
+        "def_actions_padj_p90": 7.71,
+        "padj_gain_pct": 6.8
+      },
+      {
+        "player": "Joško Gvardiol",
+        "squad": "Manchester City",
+        "est_possession_pct": 59.7,
+        "def_actions_raw_p90": 6.4,
+        "def_actions_padj_p90": 7.38,
+        "padj_gain_pct": 15.4
+      },
+      {
+        "player": "Lucas Beraldo",
+        "squad": "Paris S-G",
+        "est_possession_pct": 66.0,
+        "def_actions_raw_p90": 5.82,
+        "def_actions_padj_p90": 7.28,
+        "padj_gain_pct": 25.1
+      },
+      {
+        "player": "Marquinhos",
+        "squad": "Paris S-G",
+        "est_possession_pct": 66.0,
+        "def_actions_raw_p90": 5.74,
+        "def_actions_padj_p90": 7.18,
+        "padj_gain_pct": 25.1
+      }
+    ]
+  },
+  "tactical_fit_optimization": {
+    "optimal_weights": {
+      "w_logreg_style": 0.75,
+      "w_kernel_style": 0.0,
+      "w_role_gmm": 0.25,
+      "cv_best_alpha_logreg_vs_kernel": 1.0,
+      "cv_best_roc_auc": 0.8192,
+      "cv_best_ndcg_at_10": 0.8092
+    },
+    "alpha_grid": [
+      {
+        "w_logreg": 0.0,
+        "w_kernel": 1.0,
+        "roc_auc": 0.6883,
+        "ndcg_at_10": 0.4158
+      },
+      {
+        "w_logreg": 0.1,
+        "w_kernel": 0.9,
+        "roc_auc": 0.7138,
+        "ndcg_at_10": 0.5961
+      },
+      {
+        "w_logreg": 0.2,
+        "w_kernel": 0.8,
+        "roc_auc": 0.7375,
+        "ndcg_at_10": 0.6407
+      },
+      {
+        "w_logreg": 0.3,
+        "w_kernel": 0.7,
+        "roc_auc": 0.7587,
+        "ndcg_at_10": 0.6967
+      },
+      {
+        "w_logreg": 0.4,
+        "w_kernel": 0.6,
+        "roc_auc": 0.7766,
+        "ndcg_at_10": 0.7582
+      },
+      {
+        "w_logreg": 0.5,
+        "w_kernel": 0.5,
+        "roc_auc": 0.7911,
+        "ndcg_at_10": 0.7589
+      },
+      {
+        "w_logreg": 0.6,
+        "w_kernel": 0.4,
+        "roc_auc": 0.8021,
+        "ndcg_at_10": 0.7398
+      },
+      {
+        "w_logreg": 0.7,
+        "w_kernel": 0.3,
+        "roc_auc": 0.8099,
+        "ndcg_at_10": 0.7736
+      },
+      {
+        "w_logreg": 0.8,
+        "w_kernel": 0.2,
+        "roc_auc": 0.8151,
+        "ndcg_at_10": 0.8167
+      },
+      {
+        "w_logreg": 0.9,
+        "w_kernel": 0.1,
+        "roc_auc": 0.818,
+        "ndcg_at_10": 0.8187
+      },
+      {
+        "w_logreg": 1.0,
+        "w_kernel": 0.0,
+        "roc_auc": 0.8192,
+        "ndcg_at_10": 0.8092
+      }
+    ],
+    "temporal_transfer_backtest": {
+      "train_cutoff": "2017-18 to 2023-24 (zero future leakage)",
+      "test_window": "Real Top-5 Transfers 2023-24 -> 2024-25",
+      "n_real_transfers_evaluated": 227,
+      "mean_fit_actual_new_club_pct": 30.34,
+      "random_style_baseline_pct": 20.0,
+      "lift_vs_random_x": 1.52,
+      "mean_fit_high_minutes_1800plus_pct": 34.37,
+      "mean_fit_lower_minutes_pct": 27.17,
+      "top_predicted_transfers": [
+        {
+          "player": "Noussair Mazraoui",
+          "from_squad": "Bayern Munich",
+          "to_squad": "Manchester Utd",
+          "new_style": "Possession & Pressing",
+          "pre_transfer_fit_pct": 97.1,
+          "minutes_in_new_club": 2838,
+          "succeeded": true
+        },
+        {
+          "player": "Matthijs de Ligt",
+          "from_squad": "Bayern Munich",
+          "to_squad": "Manchester Utd",
+          "new_style": "Possession & Pressing",
+          "pre_transfer_fit_pct": 96.8,
+          "minutes_in_new_club": 2123,
+          "succeeded": true
+        },
+        {
+          "player": "Kylian Mbappé",
+          "from_squad": "Paris S-G",
+          "to_squad": "Real Madrid",
+          "new_style": "Possession & Pressing",
+          "pre_transfer_fit_pct": 96.7,
+          "minutes_in_new_club": 2907,
+          "succeeded": true
+        },
+        {
+          "player": "Pascal Groß",
+          "from_squad": "Brighton",
+          "to_squad": "Dortmund",
+          "new_style": "Possession & Pressing",
+          "pre_transfer_fit_pct": 96.4,
+          "minutes_in_new_club": 2327,
+          "succeeded": true
+        },
+        {
+          "player": "Mathys Tel",
+          "from_squad": "Bayern Munich",
+          "to_squad": "Tottenham",
+          "new_style": "Possession & Pressing",
+          "pre_transfer_fit_pct": 94.3,
+          "minutes_in_new_club": 911,
+          "succeeded": false
+        },
+        {
+          "player": "Manuel Ugarte",
+          "from_squad": "Paris S-G",
+          "to_squad": "Manchester Utd",
+          "new_style": "Possession & Pressing",
+          "pre_transfer_fit_pct": 92.4,
+          "minutes_in_new_club": 1785,
+          "succeeded": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+.venv/
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+reports/
+notebooks/
+data/
+Top5_League_Players_2017to2024_dataset.csv
+output_prepared/players_prepared.csv
+output_prepared/X_players_scaled.npy
+output_prepared/preprocessing_artifacts.joblib
+output_prepared/audit_preparation.json
