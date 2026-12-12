@@ -2,7 +2,7 @@
 
 **Projet de TP / Fin de Module — Master SDSI (S1)**  
 **Université Sidi Mohamed Ben Abdellah — Faculté des Sciences et Techniques de Fès (FST Fès)**  
-**Réalisé par :** Youssef EL HAMMOUMI · **Encadré par :** Pr. Jamal EL KHAROUBI
+**Réalisé par :** Youssef EL HAMMOUMI
 
 ---
 
