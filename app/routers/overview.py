@@ -15,7 +15,7 @@ from app.core.registry import (
     registry,
 )
 from app.schemas.models import HealthResponse
-from src.config import OUTPUT_DIR, TACTICAL_FEATURES
+from src.config import FEATURE_LABELS_FR, OUTPUT_DIR, TACTICAL_FEATURES, TACTICAL_PILLARS
 
 router = APIRouter(prefix="/api", tags=["Plateforme & Benchmarks"])
 
@@ -139,6 +139,49 @@ def global_search(q: str = Query(..., min_length=2), limit: int = Query(default=
     ]
 
     return {"query": q.strip(), "players": players, "teams": teams}
+
+
+@router.get("/methodology")
+def get_methodology():
+    """Données, préparation et volumétrie (page « Données & Préparation » du tableau de bord académique)."""
+    audit_path = OUTPUT_DIR / "audit_phase1_tactical.json"
+    audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.exists() else {}
+
+    df_p = registry.df_players
+    df_t = registry.df_teams
+    season_counts = (
+        df_p.groupby(["Season", "Season_Label"]).size().reset_index(name="n_players").sort_values("Season")
+    )
+    team_counts = df_t.groupby("Season").size().to_dict()
+    seasons = [
+        {
+            "season": int(r["Season"]),
+            "season_label": r["Season_Label"],
+            "n_players": int(r["n_players"]),
+            "n_teams": int(team_counts.get(int(r["Season"]), 0)),
+            "is_out_of_time": bool(int(r["Season"]) == 2526),
+        }
+        for _, r in season_counts.iterrows()
+    ]
+    leagues = df_p["Comp"].value_counts().sort_index()
+
+    pillars = [
+        {
+            "name": name,
+            "features": [{"key": f, "label": FEATURE_LABELS_FR.get(f, f)} for f in feats],
+        }
+        for name, feats in TACTICAL_PILLARS.items()
+    ]
+
+    return {
+        "audit": audit,
+        "seasons": seasons,
+        "leagues": [{"comp": c, "n_players": int(n)} for c, n in leagues.items()],
+        "pillars": pillars,
+        "n_players_total": int(len(df_p)),
+        "n_teams_total": int(len(df_t)),
+        "transfermarkt": registry.tm_audit,
+    }
 
 
 @router.get("/optimizations")

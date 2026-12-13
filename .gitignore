@@ -25,3 +25,7 @@ output_prepared/audit_preparation.json
 # OS
 .DS_Store
 Thumbs.db
+
+# Frontend Node.js
+frontend/node_modules/
+frontend/.vite/

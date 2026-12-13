@@ -97,3 +97,16 @@ def test_optimizations_and_metrics_endpoints():
     r2 = client.get("/api/metrics")
     assert r2.status_code == 200
     assert "optimizations" in r2.json()
+
+    r3 = client.get("/api/methodology")
+    assert r3.status_code == 200
+    m = r3.json()
+    assert len(m["pillars"]) == 5
+    assert len(m["seasons"]) == 9
+
+
+def test_spa_routes_return_html():
+    for path in ["/", "/donnees", "/axe-1-joueurs", "/axe-2-equipes", "/axe-3-recrutement", "/validation"]:
+        r = client.get(path)
+        assert r.status_code == 200
+        assert "text/html" in r.headers["content-type"]

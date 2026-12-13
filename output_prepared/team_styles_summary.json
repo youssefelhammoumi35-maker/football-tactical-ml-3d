@@ -121,10 +121,10 @@
     {
       "style_id": 1,
       "order": 0,
-      "name": "Domination Totale (Possession & Pressing Haut)",
+      "name": "Jeu de Possession & Pressing Haut",
       "short": "Possession & Pressing",
       "color": "#0ea5e9",
-      "description": "Contrôle territorial maximal : très haut volume de passes précises, jeu court et récupération agressive dans le tiers offensif.",
+      "description": "Domination par le ballon : très haut volume de passes courtes précises et pressing haut à la perte (ex. Man City, Arsenal, PSG, Barcelone).",
       "count": 127,
       "share_pct": 16.28,
       "mean_possession": 1.535,
@@ -139,18 +139,18 @@
         "Napoli (2022-23)"
       ],
       "top_overrepresented_roles": {
-        "Ailier Percutant": 2.67,
-        "Meneur / Créateur": 2.45,
+        "Ailier": 2.67,
+        "Meneur / Piston": 2.45,
         "DC Relanceur": 2.15
       }
     },
     {
       "style_id": 4,
       "order": 1,
-      "name": "Contrôle Patient & Bloc Médian",
-      "short": "Contrôle Patient",
+      "name": "Jeu Placé (Bloc Médian)",
+      "short": "Jeu Placé",
       "color": "#10b981",
-      "description": "Jeu placé et sécurisé avec faible verticalité, privilégiant la patience en possession et un bloc médian organisé.",
+      "description": "Attaque placée et équilibrée avec bloc médian organisé, privilégiant la maîtrise sans prise de risque excessive.",
       "count": 186,
       "share_pct": 23.85,
       "mean_possession": 0.432,
@@ -165,18 +165,18 @@
         "Atlético Madrid (2020-21)"
       ],
       "top_overrepresented_roles": {
-        "Ailier Percutant": 1.16,
+        "Ailier": 1.16,
         "DC Relanceur": 1.03,
-        "Latéral Défensif": 1.03
+        "Arrière Latéral": 1.03
       }
     },
     {
       "style_id": 2,
       "order": 2,
-      "name": "Gegenpressing & Transitions Directes",
-      "short": "Pressing & Transitions",
+      "name": "Gegenpressing & Contre-Attaque",
+      "short": "Gegenpressing",
       "color": "#f59e0b",
-      "description": "Intensité défensive élevée dans le camp adverse suivie de projections rapides et verticales vers la surface.",
+      "description": "Pressing intense à la récupération suivi de projections verticales rapides vers la surface adverse.",
       "count": 160,
       "share_pct": 20.51,
       "mean_possession": -0.268,
@@ -191,18 +191,18 @@
         "Everton (2018-19)"
       ],
       "top_overrepresented_roles": {
-        "Ailier / MO Liaison": 1.22,
-        "Buteur / Pivot": 1.09,
-        "Latéral Défensif": 1.04
+        "Milieu Offensif": 1.22,
+        "Avant-Centre": 1.09,
+        "Arrière Latéral": 1.04
       }
     },
     {
       "style_id": 0,
       "order": 3,
-      "name": "Bloc Bas Compact & Attentiste",
-      "short": "Bloc Bas Compact",
+      "name": "Défense en Bloc Bas",
+      "short": "Bloc Bas",
       "color": "#8b5cf6",
-      "description": "Défense regroupée bas avec très faible pressing haut, cherchant à fermer les espaces avant de ressortir proprement.",
+      "description": "Équipe compacte regroupée dans son camp, faible pressing haut et sorties rapides en contre.",
       "count": 181,
       "share_pct": 23.21,
       "mean_possession": -0.533,
@@ -218,17 +218,17 @@
       ],
       "top_overrepresented_roles": {
         "DC Stoppeur": 1.26,
-        "Sentinelle": 1.16,
-        "Ailier / MO Liaison": 1.16
+        "Milieu Défensif": 1.16,
+        "Milieu Offensif": 1.16
       }
     },
     {
       "style_id": 3,
       "order": 4,
-      "name": "Jeu Direct & Transitions Longues",
-      "short": "Jeu Direct / Long",
+      "name": "Jeu Direct (Ballons Longs)",
+      "short": "Jeu Direct",
       "color": "#ef4444",
-      "description": "Verticalité maximale : forte proportion de passes longues, centres et duels aériens avec faible temps de possession.",
+      "description": "Verticalité maximale : forte proportion de passes longues, centres et duels aériens avec peu de possession.",
       "count": 126,
       "share_pct": 16.15,
       "mean_possession": -1.079,
@@ -243,8 +243,8 @@
         "Cagliari (2023-24)"
       ],
       "top_overrepresented_roles": {
-        "Buteur / Pivot": 1.28,
-        "Sentinelle": 1.2,
+        "Avant-Centre": 1.28,
+        "Milieu Défensif": 1.2,
         "DC Stoppeur": 1.19
       }
     }
@@ -280,114 +280,114 @@
     "Possession & Pressing": {
       "DC Stoppeur": 6.11,
       "DC Relanceur": 16.39,
-      "Latéral Défensif": 9.9,
-      "Meneur / Créateur": 16.71,
-      "Sentinelle": 7.07,
-      "Métronome": 12.46,
-      "Ailier / MO Liaison": 7.02,
-      "Ailier Percutant": 17.56,
-      "Buteur / Pivot": 6.78
+      "Arrière Latéral": 9.9,
+      "Meneur / Piston": 16.71,
+      "Milieu Défensif": 7.07,
+      "Milieu Relayeur": 12.46,
+      "Milieu Offensif": 7.02,
+      "Ailier": 17.56,
+      "Avant-Centre": 6.78
     },
-    "Contrôle Patient": {
+    "Jeu Placé": {
       "DC Stoppeur": 16.23,
       "DC Relanceur": 7.88,
-      "Latéral Défensif": 17.58,
-      "Meneur / Créateur": 6.71,
-      "Sentinelle": 13.31,
-      "Métronome": 7.44,
-      "Ailier / MO Liaison": 13.76,
-      "Ailier Percutant": 7.62,
-      "Buteur / Pivot": 9.47
+      "Arrière Latéral": 17.58,
+      "Meneur / Piston": 6.71,
+      "Milieu Défensif": 13.31,
+      "Milieu Relayeur": 7.44,
+      "Milieu Offensif": 13.76,
+      "Ailier": 7.62,
+      "Avant-Centre": 9.47
     },
-    "Pressing & Transitions": {
+    "Gegenpressing": {
       "DC Stoppeur": 16.29,
       "DC Relanceur": 6.4,
-      "Latéral Défensif": 17.74,
-      "Meneur / Créateur": 5.39,
-      "Sentinelle": 13.25,
-      "Métronome": 7.22,
-      "Ailier / MO Liaison": 18.04,
-      "Ailier Percutant": 4.24,
-      "Buteur / Pivot": 11.42
+      "Arrière Latéral": 17.74,
+      "Meneur / Piston": 5.39,
+      "Milieu Défensif": 13.25,
+      "Milieu Relayeur": 7.22,
+      "Milieu Offensif": 18.04,
+      "Ailier": 4.24,
+      "Avant-Centre": 11.42
     },
-    "Bloc Bas Compact": {
+    "Bloc Bas": {
       "DC Stoppeur": 20.1,
       "DC Relanceur": 4.36,
-      "Latéral Défensif": 19.5,
-      "Meneur / Créateur": 3.46,
-      "Sentinelle": 15.26,
-      "Métronome": 5.88,
-      "Ailier / MO Liaison": 17.1,
-      "Ailier Percutant": 3.02,
-      "Buteur / Pivot": 11.32
+      "Arrière Latéral": 19.5,
+      "Meneur / Piston": 3.46,
+      "Milieu Défensif": 15.26,
+      "Milieu Relayeur": 5.88,
+      "Milieu Offensif": 17.1,
+      "Ailier": 3.02,
+      "Avant-Centre": 11.32
     },
-    "Jeu Direct / Long": {
+    "Jeu Direct": {
       "DC Stoppeur": 18.99,
       "DC Relanceur": 4.54,
-      "Latéral Défensif": 19.22,
-      "Meneur / Créateur": 3.37,
-      "Sentinelle": 15.69,
-      "Métronome": 6.5,
-      "Ailier / MO Liaison": 16.47,
-      "Ailier Percutant": 1.84,
-      "Buteur / Pivot": 13.39
+      "Arrière Latéral": 19.22,
+      "Meneur / Piston": 3.37,
+      "Milieu Défensif": 15.69,
+      "Milieu Relayeur": 6.5,
+      "Milieu Offensif": 16.47,
+      "Ailier": 1.84,
+      "Avant-Centre": 13.39
     }
   },
   "role_lift_by_style": {
     "Possession & Pressing": {
       "DC Stoppeur": 0.384,
       "DC Relanceur": 2.146,
-      "Latéral Défensif": 0.581,
-      "Meneur / Créateur": 2.455,
-      "Sentinelle": 0.54,
-      "Métronome": 1.615,
-      "Ailier / MO Liaison": 0.477,
-      "Ailier Percutant": 2.669,
-      "Buteur / Pivot": 0.647
+      "Arrière Latéral": 0.581,
+      "Meneur / Piston": 2.455,
+      "Milieu Défensif": 0.54,
+      "Milieu Relayeur": 1.615,
+      "Milieu Offensif": 0.477,
+      "Ailier": 2.669,
+      "Avant-Centre": 0.647
     },
-    "Contrôle Patient": {
+    "Jeu Placé": {
       "DC Stoppeur": 1.02,
       "DC Relanceur": 1.033,
-      "Latéral Défensif": 1.031,
-      "Meneur / Créateur": 0.986,
-      "Sentinelle": 1.016,
-      "Métronome": 0.964,
-      "Ailier / MO Liaison": 0.934,
-      "Ailier Percutant": 1.157,
-      "Buteur / Pivot": 0.904
+      "Arrière Latéral": 1.031,
+      "Meneur / Piston": 0.986,
+      "Milieu Défensif": 1.016,
+      "Milieu Relayeur": 0.964,
+      "Milieu Offensif": 0.934,
+      "Ailier": 1.157,
+      "Avant-Centre": 0.904
     },
-    "Pressing & Transitions": {
+    "Gegenpressing": {
       "DC Stoppeur": 1.024,
       "DC Relanceur": 0.838,
-      "Latéral Défensif": 1.041,
-      "Meneur / Créateur": 0.792,
-      "Sentinelle": 1.012,
-      "Métronome": 0.936,
-      "Ailier / MO Liaison": 1.225,
-      "Ailier Percutant": 0.644,
-      "Buteur / Pivot": 1.09
+      "Arrière Latéral": 1.041,
+      "Meneur / Piston": 0.792,
+      "Milieu Défensif": 1.012,
+      "Milieu Relayeur": 0.936,
+      "Milieu Offensif": 1.225,
+      "Ailier": 0.644,
+      "Avant-Centre": 1.09
     },
-    "Bloc Bas Compact": {
+    "Bloc Bas": {
       "DC Stoppeur": 1.264,
       "DC Relanceur": 0.571,
-      "Latéral Défensif": 1.143,
-      "Meneur / Créateur": 0.509,
-      "Sentinelle": 1.165,
-      "Métronome": 0.763,
-      "Ailier / MO Liaison": 1.161,
-      "Ailier Percutant": 0.458,
-      "Buteur / Pivot": 1.081
+      "Arrière Latéral": 1.143,
+      "Meneur / Piston": 0.509,
+      "Milieu Défensif": 1.165,
+      "Milieu Relayeur": 0.763,
+      "Milieu Offensif": 1.161,
+      "Ailier": 0.458,
+      "Avant-Centre": 1.081
     },
-    "Jeu Direct / Long": {
+    "Jeu Direct": {
       "DC Stoppeur": 1.194,
       "DC Relanceur": 0.595,
-      "Latéral Défensif": 1.127,
-      "Meneur / Créateur": 0.495,
-      "Sentinelle": 1.198,
-      "Métronome": 0.842,
-      "Ailier / MO Liaison": 1.118,
-      "Ailier Percutant": 0.28,
-      "Buteur / Pivot": 1.278
+      "Arrière Latéral": 1.127,
+      "Meneur / Piston": 0.495,
+      "Milieu Défensif": 1.198,
+      "Milieu Relayeur": 0.842,
+      "Milieu Offensif": 1.118,
+      "Ailier": 0.28,
+      "Avant-Centre": 1.278
     }
   },
   "trajectories": {
@@ -522,7 +522,7 @@
         "verticalite_100": 28.0,
         "pressing_haut_100": 52.2,
         "style_id": 4,
-        "style_short": "Contrôle Patient"
+        "style_short": "Jeu Placé"
       },
       {
         "season": 1920,
@@ -535,7 +535,7 @@
         "verticalite_100": 40.5,
         "pressing_haut_100": 39.8,
         "style_id": 4,
-        "style_short": "Contrôle Patient"
+        "style_short": "Jeu Placé"
       },
       {
         "season": 2021,
@@ -548,7 +548,7 @@
         "verticalite_100": 33.0,
         "pressing_haut_100": 39.8,
         "style_id": 4,
-        "style_short": "Contrôle Patient"
+        "style_short": "Jeu Placé"
       },
       {
         "season": 2122,
@@ -561,7 +561,7 @@
         "verticalite_100": 25.9,
         "pressing_haut_100": 54.9,
         "style_id": 4,
-        "style_short": "Contrôle Patient"
+        "style_short": "Jeu Placé"
       },
       {
         "season": 2223,
@@ -760,7 +760,7 @@
         "verticalite_100": 48.1,
         "pressing_haut_100": 47.3,
         "style_id": 4,
-        "style_short": "Contrôle Patient"
+        "style_short": "Jeu Placé"
       },
       {
         "season": 2122,
@@ -933,7 +933,7 @@
         "verticalite_100": 41.3,
         "pressing_haut_100": 50.4,
         "style_id": 4,
-        "style_short": "Contrôle Patient"
+        "style_short": "Jeu Placé"
       },
       {
         "season": 1819,
@@ -946,7 +946,7 @@
         "verticalite_100": 35.8,
         "pressing_haut_100": 47.1,
         "style_id": 4,
-        "style_short": "Contrôle Patient"
+        "style_short": "Jeu Placé"
       },
       {
         "season": 1920,
@@ -972,7 +972,7 @@
         "verticalite_100": 47.5,
         "pressing_haut_100": 36.9,
         "style_id": 4,
-        "style_short": "Contrôle Patient"
+        "style_short": "Jeu Placé"
       },
       {
         "season": 2122,
@@ -985,7 +985,7 @@
         "verticalite_100": 31.8,
         "pressing_haut_100": 24.5,
         "style_id": 4,
-        "style_short": "Contrôle Patient"
+        "style_short": "Jeu Placé"
       },
       {
         "season": 2223,
@@ -998,7 +998,7 @@
         "verticalite_100": 19.6,
         "pressing_haut_100": 29.7,
         "style_id": 4,
-        "style_short": "Contrôle Patient"
+        "style_short": "Jeu Placé"
       },
       {
         "season": 2324,
@@ -1039,7 +1039,7 @@
         "verticalite_100": 39.0,
         "pressing_haut_100": 77.7,
         "style_id": 2,
-        "style_short": "Pressing & Transitions"
+        "style_short": "Gegenpressing"
       },
       {
         "season": 1819,
@@ -1052,7 +1052,7 @@
         "verticalite_100": 33.7,
         "pressing_haut_100": 56.3,
         "style_id": 4,
-        "style_short": "Contrôle Patient"
+        "style_short": "Jeu Placé"
       },
       {
         "season": 1920,
@@ -1065,7 +1065,7 @@
         "verticalite_100": 27.6,
         "pressing_haut_100": 65.9,
         "style_id": 2,
-        "style_short": "Pressing & Transitions"
+        "style_short": "Gegenpressing"
       },
       {
         "season": 2021,
@@ -1078,7 +1078,7 @@
         "verticalite_100": 28.3,
         "pressing_haut_100": 51.6,
         "style_id": 4,
-        "style_short": "Contrôle Patient"
+        "style_short": "Jeu Placé"
       },
       {
         "season": 2122,
@@ -1091,7 +1091,7 @@
         "verticalite_100": 41.4,
         "pressing_haut_100": 47.5,
         "style_id": 4,
-        "style_short": "Contrôle Patient"
+        "style_short": "Jeu Placé"
       },
       {
         "season": 2223,
@@ -1104,7 +1104,7 @@
         "verticalite_100": 28.1,
         "pressing_haut_100": 52.8,
         "style_id": 4,
-        "style_short": "Contrôle Patient"
+        "style_short": "Jeu Placé"
       },
       {
         "season": 2324,
@@ -1117,7 +1117,7 @@
         "verticalite_100": 26.3,
         "pressing_haut_100": 58.5,
         "style_id": 4,
-        "style_short": "Contrôle Patient"
+        "style_short": "Jeu Placé"
       },
       {
         "season": 2425,
@@ -1130,7 +1130,7 @@
         "verticalite_100": 27.3,
         "pressing_haut_100": 43.5,
         "style_id": 4,
-        "style_short": "Contrôle Patient"
+        "style_short": "Jeu Placé"
       }
     ],
     "Paris S-G": [
@@ -1357,7 +1357,7 @@
         "verticalite_100": 48.7,
         "pressing_haut_100": 37.9,
         "style_id": 4,
-        "style_short": "Contrôle Patient"
+        "style_short": "Jeu Placé"
       },
       {
         "season": 1819,
@@ -1383,7 +1383,7 @@
         "verticalite_100": 41.4,
         "pressing_haut_100": 61.6,
         "style_id": 2,
-        "style_short": "Pressing & Transitions"
+        "style_short": "Gegenpressing"
       },
       {
         "season": 2021,
@@ -1409,7 +1409,7 @@
         "verticalite_100": 47.5,
         "pressing_haut_100": 57.4,
         "style_id": 2,
-        "style_short": "Pressing & Transitions"
+        "style_short": "Gegenpressing"
       },
       {
         "season": 2223,
@@ -1422,7 +1422,7 @@
         "verticalite_100": 48.2,
         "pressing_haut_100": 64.9,
         "style_id": 2,
-        "style_short": "Pressing & Transitions"
+        "style_short": "Gegenpressing"
       },
       {
         "season": 2324,
@@ -1435,7 +1435,7 @@
         "verticalite_100": 35.1,
         "pressing_haut_100": 44.1,
         "style_id": 4,
-        "style_short": "Contrôle Patient"
+        "style_short": "Jeu Placé"
       },
       {
         "season": 2425,

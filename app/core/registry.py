@@ -146,14 +146,16 @@ class ModelRegistry:
         self.radar_feat_labels = [lbl.replace("\n", " ") for _, lbl in RADAR_FEATURES]
 
         self.simulator_presets: dict[str, dict[str, float]] = {
-            "Buteur / Pivot (C2)": self._centroid_preset(2),
-            "Ailier Percutant (C3)": self._centroid_preset(3),
-            "Meneur / Piston (C7)": self._centroid_preset(7),
-            "Métronome / Regista (C5)": self._centroid_preset(5),
-            "Sentinelle (C4)": self._centroid_preset(4),
-            "DC Relanceur (C8)": self._centroid_preset(8),
-            "DC Stoppeur (C1)": self._centroid_preset(1),
-            "Hybride Box-to-Box (50/50)": {
+            "Avant-Centre (N°9)": self._centroid_preset(2),
+            "Ailier Offensif": self._centroid_preset(3),
+            "Meneur / Piston": self._centroid_preset(7),
+            "Milieu Offensif (N°10)": self._centroid_preset(6),
+            "Milieu Relayeur (N°8)": self._centroid_preset(5),
+            "Milieu Défensif (N°6)": self._centroid_preset(4),
+            "Arrière Latéral": self._centroid_preset(0),
+            "DC Relanceur": self._centroid_preset(8),
+            "DC Stoppeur": self._centroid_preset(1),
+            "Hybride Box-to-Box (6/8)": {
                 s["key"]: round(0.5 * (float(self.raw_centroids[4][s["key"]]) + float(self.raw_centroids[5][s["key"]])), 2)
                 for s in SIMULATOR_SLIDER_FEATURES
             },

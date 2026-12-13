@@ -62,7 +62,7 @@
     {
       "cluster_id": 1,
       "role_short": "DC Stoppeur",
-      "role_name": "Défenseur Central Stoppeur",
+      "role_name": "Défenseur Central (Stoppeur)",
       "precision": 0.9467,
       "recall": 0.9616,
       "f1": 0.9541,
@@ -71,7 +71,7 @@
     {
       "cluster_id": 8,
       "role_short": "DC Relanceur",
-      "role_name": "Défenseur Central Relanceur",
+      "role_name": "Défenseur Central (Relanceur)",
       "precision": 0.8696,
       "recall": 0.8604,
       "f1": 0.865,
@@ -79,8 +79,8 @@
     },
     {
       "cluster_id": 0,
-      "role_short": "Latéral Défensif",
-      "role_name": "Latéral Défensif & Couloir",
+      "role_short": "Arrière Latéral",
+      "role_name": "Arrière Latéral",
       "precision": 0.9353,
       "recall": 0.9452,
       "f1": 0.9402,
@@ -88,8 +88,8 @@
     },
     {
       "cluster_id": 7,
-      "role_short": "Meneur / Créateur",
-      "role_name": "Meneur / Créateur Avancé (N°10 & Piston)",
+      "role_short": "Meneur / Piston",
+      "role_name": "Meneur de Jeu / Piston",
       "precision": 0.8862,
       "recall": 0.8008,
       "f1": 0.8413,
@@ -97,8 +97,8 @@
     },
     {
       "cluster_id": 4,
-      "role_short": "Sentinelle",
-      "role_name": "Sentinelle / Récupérateur",
+      "role_short": "Milieu Défensif",
+      "role_name": "Milieu Défensif (N°6)",
       "precision": 0.9157,
       "recall": 0.9314,
       "f1": 0.9235,
@@ -106,8 +106,8 @@
     },
     {
       "cluster_id": 5,
-      "role_short": "Métronome",
-      "role_name": "Métronome / Regista",
+      "role_short": "Milieu Relayeur",
+      "role_name": "Milieu Relayeur (N°8)",
       "precision": 0.889,
       "recall": 0.8505,
       "f1": 0.8693,
@@ -115,8 +115,8 @@
     },
     {
       "cluster_id": 6,
-      "role_short": "Ailier / MO Liaison",
-      "role_name": "Milieu Offensif / Ailier de Liaison",
+      "role_short": "Milieu Offensif",
+      "role_name": "Milieu Offensif (N°10)",
       "precision": 0.8793,
       "recall": 0.9116,
       "f1": 0.8952,
@@ -124,8 +124,8 @@
     },
     {
       "cluster_id": 3,
-      "role_short": "Ailier Percutant",
-      "role_name": "Ailier Percutant / Créateur Élite",
+      "role_short": "Ailier",
+      "role_name": "Ailier Offensif",
       "precision": 0.8977,
       "recall": 0.8629,
       "f1": 0.8799,
@@ -133,8 +133,8 @@
     },
     {
       "cluster_id": 2,
-      "role_short": "Buteur / Pivot",
-      "role_name": "Buteur / Pivot de Surface",
+      "role_short": "Avant-Centre",
+      "role_name": "Avant-Centre (N°9)",
       "precision": 0.9591,
       "recall": 0.9627,
       "f1": 0.9609,
@@ -144,13 +144,13 @@
   "confusion_matrix_ordered_labels": [
     "DC Stoppeur",
     "DC Relanceur",
-    "Latéral Défensif",
-    "Meneur / Créateur",
-    "Sentinelle",
-    "Métronome",
-    "Ailier / MO Liaison",
-    "Ailier Percutant",
-    "Buteur / Pivot"
+    "Arrière Latéral",
+    "Meneur / Piston",
+    "Milieu Défensif",
+    "Milieu Relayeur",
+    "Milieu Offensif",
+    "Ailier",
+    "Avant-Centre"
   ],
   "confusion_matrix_raw": [
     [
@@ -362,8 +362,8 @@
       "rate_pct": 8.17
     },
     {
-      "true_role": "Ailier Percutant",
-      "pred_role": "Ailier / MO Liaison",
+      "true_role": "Ailier",
+      "pred_role": "Milieu Offensif",
       "count": 67,
       "rate_pct": 8.67
     },
@@ -374,32 +374,32 @@
       "rate_pct": 3.44
     },
     {
-      "true_role": "Métronome",
-      "pred_role": "Sentinelle",
+      "true_role": "Milieu Relayeur",
+      "pred_role": "Milieu Défensif",
       "count": 59,
       "rate_pct": 6.74
     },
     {
-      "true_role": "Meneur / Créateur",
-      "pred_role": "Ailier / MO Liaison",
+      "true_role": "Meneur / Piston",
+      "pred_role": "Milieu Offensif",
       "count": 50,
       "rate_pct": 6.51
     },
     {
-      "true_role": "Meneur / Créateur",
-      "pred_role": "Latéral Défensif",
+      "true_role": "Meneur / Piston",
+      "pred_role": "Arrière Latéral",
       "count": 45,
       "rate_pct": 5.86
     },
     {
-      "true_role": "Sentinelle",
-      "pred_role": "Ailier / MO Liaison",
+      "true_role": "Milieu Défensif",
+      "pred_role": "Milieu Offensif",
       "count": 39,
       "rate_pct": 2.48
     },
     {
-      "true_role": "Ailier / MO Liaison",
-      "pred_role": "Ailier Percutant",
+      "true_role": "Milieu Offensif",
+      "pred_role": "Ailier",
       "count": 39,
       "rate_pct": 2.08
     }
