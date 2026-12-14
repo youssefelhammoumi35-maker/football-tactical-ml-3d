@@ -38,24 +38,20 @@ export function PlayersPage() {
     <>
       <div className="page-head">
         <div>
-          <div className="page-eyebrow">Axe 1 • Micro-Analyse Individuelle (PCA 7D + GMM K=9 + HistGB)</div>
-          <h1>Profilage Tactique des Joueurs & Détection d'Hybridité</h1>
-          <p>
-            Teste l'inférence multi-algorithmes en temps réel, explore les 13 114 joueurs dans la Galaxie PCA 3D
-            ou compare deux joueurs réels sur 8 dimensions normalisées.
-          </p>
+          <h1>Axe 1 — Profilage des Joueurs</h1>
+          <p>Prédiction de poste en temps réel, exploration PCA 3D des 9 rôles GMM et comparaison Radar.</p>
         </div>
       </div>
 
       <div className="tab-bar" role="tablist">
         <button type="button" className={`tab-btn ${tab === "simulator" ? "active" : ""}`} onClick={() => changeTab("simulator")}>
-          1. Simulateur Multi-ML (Live)
+          Simulateur de Poste
         </button>
         <button type="button" className={`tab-btn ${tab === "galaxy" ? "active" : ""}`} onClick={() => changeTab("galaxy")}>
-          2. Galaxie PCA 3D & Dossier Joueur
+          Galaxie PCA 3D
         </button>
         <button type="button" className={`tab-btn ${tab === "compare" ? "active" : ""}`} onClick={() => changeTab("compare")}>
-          3. Comparateur Radar Face-à-Face
+          Comparateur Radar
         </button>
       </div>
 
@@ -66,9 +62,10 @@ export function PlayersPage() {
   );
 }
 
-/* ── 1. SIMULATEUR MULTI-ML ──────────────────────────────────────────────── */
+/* ── 1. SIMULATEUR DE POSTE ──────────────────────────────────────────────── */
 function SimulatorSubView({ overview }: { overview: OverviewResponse }) {
   const { palette } = useTheme();
+  const [selectedPreset, setSelectedPreset] = useState("");
   const [features, setFeatures] = useState<Record<string, number>>(() => {
     const init: Record<string, number> = {};
     overview.simulator_sliders.forEach((s) => {
@@ -85,178 +82,185 @@ function SimulatorSubView({ overview }: { overview: OverviewResponse }) {
     return () => clearTimeout(timer);
   }, [features]);
 
-  return (
-    <>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 14 }}>
-        {Object.entries(overview.simulator_presets).map(([name, vals]) => (
-          <button
-            key={name}
-            type="button"
-            className="btn btn-ghost"
-            onClick={() => setFeatures((prev) => ({ ...prev, ...vals }))}
-          >
-            {name}
-          </button>
-        ))}
-        <button
-          type="button"
-          className="btn btn-ghost"
-          onClick={() => {
-            const meds: Record<string, number> = {};
-            overview.simulator_sliders.forEach((s) => (meds[s.key] = s.median));
-            setFeatures(meds);
-          }}
-        >
-          Réinitialiser (Médianes)
-        </button>
-      </div>
+  const applyPreset = (name: string) => {
+    setSelectedPreset(name);
+    if (!name) {
+      const meds: Record<string, number> = {};
+      overview.simulator_sliders.forEach((s) => (meds[s.key] = s.median));
+      setFeatures(meds);
+      return;
+    }
+    const vals = overview.simulator_presets[name];
+    if (vals) setFeatures((prev) => ({ ...prev, ...vals }));
+  };
 
-      <div className="grid-2">
-        <div className="card">
-          <div className="card-head">
-            <div className="card-title">Variables d'Entrée (Statistiques Per 90)</div>
-            <span className="badge badge-neutral mono">12 / 36 curseurs actifs</span>
-          </div>
-          <div className="sliders-grid">
-            {overview.simulator_sliders.map((s) => (
-              <div key={s.key} className="slider-box">
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 4 }}>
-                  <div>
-                    <div style={{ fontSize: 12, fontWeight: 600 }}>{s.label}</div>
-                    <div style={{ fontSize: 10, color: "var(--ink-muted)", textTransform: "uppercase" }}>{s.group}</div>
-                  </div>
-                  <span className="mono" style={{ fontWeight: 700, color: "var(--academic-blue)" }}>
-                    {(features[s.key] ?? s.median).toFixed(2)}
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min={s.min}
-                  max={s.max}
-                  step={s.step}
-                  value={features[s.key] ?? s.median}
-                  onChange={(e) => setFeatures((prev) => ({ ...prev, [s.key]: parseFloat(e.target.value) }))}
-                />
-              </div>
-            ))}
+  return (
+    <div className="grid-2">
+      <div className="card">
+        <div className="card-head">
+          <div className="card-title">Statistiques Per 90</div>
+          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+            <select
+              value={selectedPreset}
+              onChange={(e) => applyPreset(e.target.value)}
+              style={{
+                height: 32,
+                padding: "0 10px",
+                borderRadius: 6,
+                border: "1px solid var(--border-strong)",
+                background: "var(--bg-input)",
+                color: "var(--ink-primary)",
+                fontSize: 12.5,
+              }}
+            >
+              <option value="">Profil médian (Top 5)</option>
+              {Object.keys(overview.simulator_presets).map((name) => (
+                <option key={name} value={name}>{name}</option>
+              ))}
+            </select>
+            <button type="button" className="btn btn-ghost" onClick={() => applyPreset("")}>
+              Réinitialiser
+            </button>
           </div>
         </div>
 
-        <div className="card">
-          <div className="card-head">
-            <div className="card-title">Inférence Multi-Algorithmes (Calibrée)</div>
-            {pred && (
-              <span className={`badge ${pred.is_hybrid ? "badge-amber" : "badge-emerald"} mono`}>
-                {pred.is_hybrid ? `Hybride • H=${pred.entropy}` : `Pur • H=${pred.entropy}`}
-              </span>
-            )}
-          </div>
-
-          {pred && (
-            <>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  padding: "12px 14px",
-                  borderRadius: 9,
-                  background: "var(--bg-subtle)",
-                  borderLeft: `4px solid ${pred.role_color}`,
-                  marginBottom: 12,
+        <div className="sliders-grid">
+          {overview.simulator_sliders.map((s) => (
+            <div key={s.key} className="slider-box">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 4 }}>
+                <span style={{ fontSize: 12.2, fontWeight: 600 }}>{s.label}</span>
+                <span className="mono" style={{ fontSize: 12.5, fontWeight: 700, color: "var(--academic-blue)" }}>
+                  {(features[s.key] ?? s.median).toFixed(2)}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={s.min}
+                max={s.max}
+                step={s.step}
+                value={features[s.key] ?? s.median}
+                onChange={(e) => {
+                  setSelectedPreset("");
+                  setFeatures((prev) => ({ ...prev, [s.key]: parseFloat(e.target.value) }));
                 }}
-              >
-                <div>
-                  <div style={{ fontSize: 11, fontWeight: 600, color: "var(--ink-muted)", textTransform: "uppercase" }}>
-                    {pred.macro_position} • PCA ({pred.pc1}, {pred.pc2}, {pred.pc3})
-                  </div>
-                  <div style={{ fontFamily: "var(--font-serif)", fontSize: 18, fontWeight: 700 }}>
-                    {pred.role_name}
-                  </div>
-                  <div style={{ fontSize: 12, color: "var(--ink-secondary)" }}>
-                    2e rôle : <strong>{pred.role_secondaire_short}</strong> ({pred.prob_secondaire}%)
-                  </div>
-                </div>
-                <div className="mono" style={{ fontSize: 26, fontWeight: 700, color: pred.role_color }}>
-                  {pred.prob_principal}%
-                </div>
-              </div>
-
-              <div className="grid-3" style={{ gap: 8, marginBottom: 14 }}>
-                {pred.model_votes.map((v) => (
-                  <div
-                    key={v.model}
-                    style={{
-                      padding: "9px 10px",
-                      borderRadius: 8,
-                      background: "var(--bg-subtle)",
-                      border: "1px solid var(--border)",
-                    }}
-                  >
-                    <div style={{ fontSize: 10.5, fontWeight: 600, color: "var(--ink-muted)" }}>{v.model}</div>
-                    <div style={{ fontSize: 13, fontWeight: 700, margin: "3px 0" }}>{v.role_short}</div>
-                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11 }}>
-                      <strong className="mono" style={{ color: "var(--academic-blue)" }}>{v.confidence_pct}%</strong>
-                      <span style={{ color: "var(--ink-muted)" }}>{v.cv_metric}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="prob-stack" style={{ marginBottom: 12 }}>
-                {pred.probabilities.slice(0, 6).map((p) => (
-                  <div key={p.cluster_id} className="prob-row">
-                    <span className="prob-label">{p.role_short}</span>
-                    <div className="prob-track">
-                      <div className="prob-fill" style={{ width: `${p.prob_pct}%`, background: p.color }} />
-                    </div>
-                    <span className="prob-pct">{p.prob_pct}%</span>
-                  </div>
-                ))}
-              </div>
-
-              <PlotlyChart
-                height={235}
-                data={[
-                  {
-                    type: "scatterpolar",
-                    r: [...pred.radar.z_values, pred.radar.z_values[0]],
-                    theta: [...pred.radar.labels, pred.radar.labels[0]],
-                    fill: "toself",
-                    fillcolor: "rgba(30,58,138,0.16)",
-                    line: { color: pred.role_color, width: 2.2 },
-                  },
-                ]}
-                layout={{
-                  margin: { t: 22, b: 22, l: 38, r: 38 },
-                  polar: {
-                    bgcolor: "rgba(0,0,0,0)",
-                    radialaxis: { visible: true, range: [-2.2, 3], gridcolor: palette.grid, tickfont: { size: 9 } },
-                    angularaxis: { gridcolor: palette.grid, tickfont: { size: 10, color: palette.text } },
-                  },
-                  showlegend: false,
-                }}
-                config={{ displayModeBar: false }}
               />
+            </div>
+          ))}
+        </div>
+      </div>
 
-              <div style={{ marginTop: 10 }}>
-                <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-muted)", marginBottom: 6 }}>
-                  5 Sosies Statistiques les Plus Proches (PCA 7D)
-                </div>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                  {pred.similar_players.map((s) => (
-                    <span key={s.player_idx} className="badge badge-neutral">
-                      {s.player} ({s.squad} {s.season_label}){" "}
-                      <strong className="mono" style={{ color: "var(--emerald)" }}>{s.similarity_pct}%</strong>
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </>
+      <div className="card">
+        <div className="card-head">
+          <div className="card-title">Poste Prédit</div>
+          {pred && (
+            <span className={`badge ${pred.is_hybrid ? "badge-amber" : "badge-emerald"}`}>
+              {pred.is_hybrid ? "Profil hybride" : "Profil pur"}
+            </span>
           )}
         </div>
+
+        {pred && (
+          <>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                padding: "13px 15px",
+                borderRadius: 9,
+                background: "var(--bg-subtle)",
+                borderLeft: `4px solid ${pred.role_color}`,
+                marginBottom: 14,
+              }}
+            >
+              <div>
+                <div style={{ fontFamily: "var(--font-serif)", fontSize: 19, fontWeight: 700 }}>
+                  {pred.role_name}
+                </div>
+                <div style={{ fontSize: 12.2, color: "var(--ink-secondary)", marginTop: 2 }}>
+                  2e poste probable : <strong>{pred.role_secondaire_short}</strong> ({pred.prob_secondaire}%)
+                </div>
+              </div>
+              <div className="mono" style={{ fontSize: 26, fontWeight: 700, color: pred.role_color }}>
+                {pred.prob_principal}%
+              </div>
+            </div>
+
+            {/* Vote des 3 modèles */}
+            <div className="grid-3" style={{ gap: 8, marginBottom: 14 }}>
+              {pred.model_votes.map((v) => (
+                <div
+                  key={v.model}
+                  style={{
+                    padding: "9px 11px",
+                    borderRadius: 8,
+                    background: "var(--bg-subtle)",
+                    border: "1px solid var(--border)",
+                  }}
+                >
+                  <div style={{ fontSize: 10.5, fontWeight: 600, color: "var(--ink-muted)" }}>
+                    {v.model.split("—")[0].trim()}
+                  </div>
+                  <div style={{ fontSize: 13, fontWeight: 700, marginTop: 2 }}>{v.role_short}</div>
+                  <div className="mono" style={{ fontSize: 11.5, fontWeight: 700, color: "var(--academic-blue)", marginTop: 2 }}>
+                    {v.confidence_pct} %
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="prob-stack" style={{ marginBottom: 12 }}>
+              {pred.probabilities.slice(0, 5).map((p) => (
+                <div key={p.cluster_id} className="prob-row">
+                  <span className="prob-label">{p.role_short}</span>
+                  <div className="prob-track">
+                    <div className="prob-fill" style={{ width: `${p.prob_pct}%`, background: p.color }} />
+                  </div>
+                  <span className="prob-pct">{p.prob_pct}%</span>
+                </div>
+              ))}
+            </div>
+
+            <PlotlyChart
+              height={230}
+              data={[
+                {
+                  type: "scatterpolar",
+                  r: [...pred.radar.z_values, pred.radar.z_values[0]],
+                  theta: [...pred.radar.labels, pred.radar.labels[0]],
+                  fill: "toself",
+                  fillcolor: "rgba(30,58,138,0.14)",
+                  line: { color: pred.role_color, width: 2.2 },
+                },
+              ]}
+              layout={{
+                margin: { t: 20, b: 20, l: 38, r: 38 },
+                polar: {
+                  bgcolor: "rgba(0,0,0,0)",
+                  radialaxis: { visible: true, range: [-2.2, 3], gridcolor: palette.grid, tickfont: { size: 9 } },
+                  angularaxis: { gridcolor: palette.grid, tickfont: { size: 10, color: palette.text } },
+                },
+                showlegend: false,
+              }}
+              config={{ displayModeBar: false }}
+            />
+
+            <div style={{ marginTop: 10 }}>
+              <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-muted)", marginBottom: 6 }}>
+                Joueurs les plus proches
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                {pred.similar_players.map((s) => (
+                  <span key={s.player_idx} className="badge badge-neutral">
+                    {s.player} ({s.squad}) <strong className="mono" style={{ color: "var(--emerald)" }}>{s.similarity_pct}%</strong>
+                  </span>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
       </div>
-    </>
+    </div>
   );
 }
 
@@ -315,8 +319,7 @@ function GalaxySubView({
           z: players.map((p) => p.pc3),
           customdata: players.map((p) => p.idx),
           text: players.map(
-            (p) =>
-              `<b>${p.player}</b> (${p.squad} ${p.season_label})<br>${p.role_short} (${p.prob_principal}%) | H=${p.entropy}`
+            (p) => `<b>${p.player}</b> (${p.squad} ${p.season_label})<br>${p.role_short} (${p.prob_principal}%)`
           ),
           hoverinfo: "text",
           marker: {
@@ -364,47 +367,47 @@ function GalaxySubView({
         <div className="field">
           <label>Championnat</label>
           <select value={comp} onChange={(e) => setComp(e.target.value)}>
-            <option value="ALL">Tous championnats</option>
+            <option value="ALL">Tous</option>
             {overview.comps.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         </div>
         <div className="field">
           <label>Saison</label>
           <select value={season} onChange={(e) => setSeason(e.target.value)}>
-            <option value="0">Toutes saisons (9)</option>
+            <option value="0">Toutes (9)</option>
             {overview.seasons.map((s) => <option key={s.Season} value={s.Season}>{s.Season_Label}</option>)}
           </select>
         </div>
         <div className="field">
-          <label>Rôle GMM</label>
+          <label>Poste</label>
           <select value={roleId} onChange={(e) => setRoleId(e.target.value)}>
-            <option value="-1">Tous les rôles (9)</option>
+            <option value="-1">Tous (9)</option>
             {overview.roles.map((r) => <option key={r.cluster_id} value={r.cluster_id}>{r.short}</option>)}
           </select>
         </div>
         <div className="field">
-          <label>Coloration 3D</label>
+          <label>Couleur</label>
           <select value={colorMode} onChange={(e) => setColorMode(e.target.value as "role" | "entropy")}>
-            <option value="role">Par Rôle GMM</option>
-            <option value="entropy">Par Entropie (Hybridité)</option>
+            <option value="role">Par Poste</option>
+            <option value="entropy">Par Hybridité</option>
           </select>
         </div>
-        <div className="field" style={{ flex: 1, minWidth: 180 }}>
+        <div className="field" style={{ flex: 1, minWidth: 160 }}>
           <label>Recherche</label>
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Mbappé, Yamal, Rodri…" />
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Joueur ou club…" />
         </div>
-        <label style={{ display: "inline-flex", alignItems: "center", gap: 7, height: 35, padding: "0 10px", fontSize: 12.5, cursor: "pointer" }}>
+        <label style={{ display: "inline-flex", alignItems: "center", gap: 6, height: 35, padding: "0 8px", fontSize: 12.5, cursor: "pointer" }}>
           <input type="checkbox" checked={onlyHybrids} onChange={(e) => setOnlyHybrids(e.target.checked)} />
-          Hybrides seuls
+          Hybrides
         </label>
       </div>
 
       <div className="grid-main-side">
         <div className="card">
           <div className="card-head">
-            <div className="card-title">Projection PCA 3D (61,73 % de variance)</div>
-            <span className="badge badge-blue mono">
-              {listData ? `${listData.returned.toLocaleString("fr-FR")} / ${listData.total_matched.toLocaleString("fr-FR")} joueurs` : "…"}
+            <div className="card-title">Projection PCA 3D</div>
+            <span className="mono" style={{ fontSize: 12, color: "var(--ink-muted)" }}>
+              {listData ? `${listData.returned.toLocaleString("fr-FR")} joueurs` : "…"}
             </span>
           </div>
           <PlotlyChart
@@ -426,10 +429,10 @@ function GalaxySubView({
 
         <div className="card">
           <div className="card-head">
-            <div className="card-title">Dossier Individuel</div>
+            <div className="card-title">Fiche Joueur</div>
             {detail && (
-              <span className={`badge ${detail.is_hybrid ? "badge-amber" : "badge-emerald"} mono`}>
-                {detail.is_hybrid ? `Hybride • H=${detail.entropy}` : `Pur • ${detail.prob_principal}%`}
+              <span className={`badge ${detail.is_hybrid ? "badge-amber" : "badge-emerald"}`}>
+                {detail.is_hybrid ? "Hybride" : "Pur"}
               </span>
             )}
           </div>
@@ -449,24 +452,25 @@ function GalaxySubView({
                   <div>
                     <div style={{ fontFamily: "var(--font-serif)", fontSize: 18, fontWeight: 700 }}>{detail.player}</div>
                     <div style={{ fontSize: 12, color: "var(--ink-muted)" }}>
-                      {detail.squad} • {detail.comp} • {detail.season_label}
+                      {detail.squad} • {detail.season_label}
                     </div>
                   </div>
-                  <div className="mono" style={{ fontWeight: 700, fontSize: 15, color: "var(--emerald)" }}>
-                    {detail.market_value_m !== null ? `${detail.market_value_m} M€` : "N/A"}
-                  </div>
+                  {detail.market_value_m !== null && (
+                    <div className="mono" style={{ fontWeight: 700, fontSize: 15, color: "var(--emerald)" }}>
+                      {detail.market_value_m} M€
+                    </div>
+                  )}
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
                   <span className="badge badge-neutral">{detail.age ?? "—"} ans</span>
                   <span className="badge badge-neutral">{detail.min} min</span>
                   <span className="badge badge-neutral">{detail.gls}B / {detail.ast}P</span>
-                  <span className="badge badge-neutral">Pied : {detail.foot}</span>
-                  {detail.height_cm && <span className="badge badge-neutral">{detail.height_cm} cm</span>}
+                  {detail.foot !== "unknown" && <span className="badge badge-neutral">{detail.foot}</span>}
                 </div>
               </div>
 
               <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-muted)", marginBottom: 6 }}>
-                Probabilités GMM (Top 5)
+                Probabilités de Poste (GMM)
               </div>
               <div className="prob-stack" style={{ marginBottom: 14 }}>
                 {detail.probabilities.slice(0, 5).map((p) => (
@@ -481,7 +485,7 @@ function GalaxySubView({
               </div>
 
               <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-muted)", marginBottom: 6 }}>
-                Sosies Statistiques (PCA 7D)
+                Profils Similaires
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
                 {detail.similar_players.map((s) => (
@@ -545,51 +549,39 @@ function CompareSubView() {
   return (
     <>
       <div className="toolbar">
-        <div className="field" style={{ flex: 1, minWidth: 220 }}>
-          <label>Joueur A (Bleu)</label>
-          <input value={qA} onChange={(e) => { setQA(e.target.value); setIdxA(null); }} placeholder="Rechercher Joueur A…" />
+        <div className="field" style={{ flex: 1, minWidth: 210 }}>
+          <label>Joueur A</label>
+          <input value={qA} onChange={(e) => { setQA(e.target.value); setIdxA(null); }} />
           {listA && listA.players.length > 1 && (
-            <select
-              style={{ marginTop: 4 }}
-              value={resolvedA ?? ""}
-              onChange={(e) => setIdxA(Number(e.target.value))}
-            >
+            <select style={{ marginTop: 4 }} value={resolvedA ?? ""} onChange={(e) => setIdxA(Number(e.target.value))}>
               {listA.players.map((p) => (
-                <option key={p.idx} value={p.idx}>
-                  {p.player} — {p.squad} ({p.season_label})
-                </option>
+                <option key={p.idx} value={p.idx}>{p.player} — {p.squad} ({p.season_label})</option>
               ))}
             </select>
           )}
         </div>
-        <div className="field" style={{ flex: 1, minWidth: 220 }}>
-          <label>Joueur B (Ambre)</label>
-          <input value={qB} onChange={(e) => { setQB(e.target.value); setIdxB(null); }} placeholder="Rechercher Joueur B…" />
+        <div className="field" style={{ flex: 1, minWidth: 210 }}>
+          <label>Joueur B</label>
+          <input value={qB} onChange={(e) => { setQB(e.target.value); setIdxB(null); }} />
           {listB && listB.players.length > 1 && (
-            <select
-              style={{ marginTop: 4 }}
-              value={resolvedB ?? ""}
-              onChange={(e) => setIdxB(Number(e.target.value))}
-            >
+            <select style={{ marginTop: 4 }} value={resolvedB ?? ""} onChange={(e) => setIdxB(Number(e.target.value))}>
               {listB.players.map((p) => (
-                <option key={p.idx} value={p.idx}>
-                  {p.player} — {p.squad} ({p.season_label})
-                </option>
+                <option key={p.idx} value={p.idx}>{p.player} — {p.squad} ({p.season_label})</option>
               ))}
             </select>
           )}
         </div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-          <button type="button" className="btn btn-ghost" onClick={() => setPreset("Kylian Mbappé", "Lamine Yamal")}>Mbappé vs Yamal</button>
-          <button type="button" className="btn btn-ghost" onClick={() => setPreset("Rodri", "Vitinha")}>Rodri vs Vitinha</button>
-          <button type="button" className="btn btn-ghost" onClick={() => setPreset("Achraf Hakimi", "Trent Alexander-Arnold")}>Hakimi vs TAA</button>
+          <button type="button" className="btn btn-ghost" onClick={() => setPreset("Kylian Mbappé", "Lamine Yamal")}>Mbappé / Yamal</button>
+          <button type="button" className="btn btn-ghost" onClick={() => setPreset("Rodri", "Vitinha")}>Rodri / Vitinha</button>
+          <button type="button" className="btn btn-ghost" onClick={() => setPreset("Achraf Hakimi", "Trent Alexander-Arnold")}>Hakimi / TAA</button>
         </div>
       </div>
 
       {cmp && (
         <div className="grid-2">
           <div className="card">
-            <div className="card-head"><div className="card-title">Empreinte Tactique Comparée (8 Axes Z-Score)</div></div>
+            <div className="card-head"><div className="card-title">Empreinte Radar (Z-Scores)</div></div>
             <PlotlyChart
               height={370}
               data={[
@@ -625,7 +617,7 @@ function CompareSubView() {
           </div>
 
           <div className="card">
-            <div className="card-head"><div className="card-title">Tableau d'Écarts Statistiques (Per 90)</div></div>
+            <div className="card-head"><div className="card-title">Écarts Statistiques (Per 90)</div></div>
             <div className="table-wrap">
               <table className="sci-table">
                 <thead>
@@ -633,7 +625,7 @@ function CompareSubView() {
                     <th>Variable</th>
                     <th style={{ textAlign: "right" }}>{cmp.player_a.player}</th>
                     <th style={{ textAlign: "right" }}>{cmp.player_b.player}</th>
-                    <th style={{ textAlign: "right" }}>Écart ΔZ</th>
+                    <th style={{ textAlign: "right" }}>ΔZ</th>
                   </tr>
                 </thead>
                 <tbody>

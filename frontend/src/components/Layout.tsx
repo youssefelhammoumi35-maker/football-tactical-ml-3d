@@ -17,12 +17,12 @@ import {
 } from "@/components/Icons";
 
 const ROUTE_TITLES: Record<string, string> = {
-  "/": "Synthèse & Architecture ML",
+  "/": "Synthèse",
   "/donnees": "Données & Préparation",
-  "/axe-1-joueurs": "Axe 1 — Profilage Joueurs (PCA & GMM)",
-  "/axe-2-equipes": "Axe 2 — Styles d'Équipes (K-Means)",
-  "/axe-3-recrutement": "Axe 3 — Tactical Fit & Moneyball",
-  "/validation": "Benchmarks & Optimisations v2.1",
+  "/axe-1-joueurs": "Profilage Joueurs",
+  "/axe-2-equipes": "Styles d'Équipes",
+  "/axe-3-recrutement": "Recrutement & Tactical Fit",
+  "/validation": "Benchmarks & Validation",
 };
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -69,7 +69,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <div className="brand-crest">TS</div>
             <div className="brand-text">
               <div className="brand-name">TactiScope</div>
-              <div className="brand-sub">Master SDSI • FST Fès</div>
+              <div className="brand-sub">Football Analytics ML</div>
             </div>
           </div>
           <button
@@ -83,62 +83,43 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
 
         <nav aria-label="Navigation principale">
-          <div className="nav-section">Méthodologie</div>
+          <div className="nav-section">Général</div>
           <NavLink to="/" end className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}>
             <IconGrid />
-            <span className="nav-label">Synthèse & Architecture</span>
+            <span className="nav-label">Synthèse</span>
           </NavLink>
           <NavLink to="/donnees" className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}>
             <IconDatabase />
             <span className="nav-label">Données & Préparation</span>
-            <span className="nav-tag">36v</span>
           </NavLink>
 
-          <div className="nav-section">Les 3 Axes ML</div>
+          <div className="nav-section">Analyses ML</div>
           <NavLink to="/axe-1-joueurs" className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}>
             <IconUser />
-            <span className="nav-label">Axe 1 • Profilage Joueurs</span>
-            <span className="nav-tag">K=9</span>
+            <span className="nav-label">Axe 1 • Joueurs</span>
           </NavLink>
           <NavLink to="/axe-2-equipes" className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}>
             <IconCube />
-            <span className="nav-label">Axe 2 • Styles d'Équipes</span>
-            <span className="nav-tag">K=5</span>
+            <span className="nav-label">Axe 2 • Équipes</span>
           </NavLink>
           <NavLink to="/axe-3-recrutement" className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}>
             <IconTarget />
-            <span className="nav-label">Axe 3 • Tactical Fit</span>
-            <span className="nav-tag">SHAP</span>
+            <span className="nav-label">Axe 3 • Recrutement</span>
           </NavLink>
 
-          <div className="nav-section">Soutenance & Audit</div>
+          <div className="nav-section">Évaluation</div>
           <NavLink to="/validation" className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}>
             <IconChart />
-            <span className="nav-label">Benchmarks & Audit v2.1</span>
+            <span className="nav-label">Benchmarks</span>
           </NavLink>
         </nav>
 
         <div className="sidebar-card">
-          <div style={{ fontWeight: 700, color: "var(--ink-primary)", marginBottom: 6 }}>
-            Corpus & Pipeline Actifs
+          <div style={{ fontWeight: 600, color: "var(--ink-primary)", marginBottom: 4 }}>
+            Top 5 Européen • 2017–2026
           </div>
-          <div className="sidebar-card-row">
-            <span>Joueurs-saisons</span>
-            <strong className="mono">{k ? k.n_players.toLocaleString("fr-FR") : "13 114"}</strong>
-          </div>
-          <div className="sidebar-card-row">
-            <span>Équipes-saisons</span>
-            <strong className="mono">{k ? k.n_teams.toLocaleString("fr-FR") : "876"}</strong>
-          </div>
-          <div className="sidebar-card-row">
-            <span>Période Top 5</span>
-            <strong className="mono">2017–2026</strong>
-          </div>
-          <div className="sidebar-card-row">
-            <span>Match Transfermarkt</span>
-            <strong className="mono" style={{ color: "var(--emerald)" }}>
-              {k ? `${k.tm_match_rate_pct} %` : "97,5 %"}
-            </strong>
+          <div style={{ fontSize: 11.5, color: "var(--ink-muted)" }} className="mono">
+            {k ? `${k.n_players.toLocaleString("fr-FR")} joueurs · ${k.n_teams} équipes` : "13 114 joueurs · 876 équipes"}
           </div>
         </div>
       </aside>
@@ -146,7 +127,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <div className="stage">
         <header className="topbar">
           <div className="crumb">
-            <span>TactiScope ML</span>
+            <span>TactiScope</span>
             <span>/</span>
             <strong>{pageTitle}</strong>
           </div>
@@ -154,7 +135,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <div className="topbar-right">
             <button className="search-btn" type="button" onClick={() => setCmdOpen(true)}>
               <IconSearch />
-              <span>Rechercher joueur ou club…</span>
+              <span>Rechercher un joueur ou un club…</span>
               <kbd>Ctrl K</kbd>
             </button>
 
@@ -162,15 +143,11 @@ export function Layout({ children }: { children: ReactNode }) {
               className="icon-btn"
               type="button"
               onClick={toggleTheme}
-              title={theme === "light" ? "Passer en mode sombre" : "Passer en mode clair"}
+              title={theme === "light" ? "Mode sombre" : "Mode clair"}
               aria-label="Changer le thème"
             >
               {theme === "light" ? <IconMoon /> : <IconSun />}
             </button>
-
-            <a href="/docs" target="_blank" rel="noreferrer" className="btn btn-ghost">
-              OpenAPI
-            </a>
           </div>
         </header>
 
@@ -194,14 +171,14 @@ export function Layout({ children }: { children: ReactNode }) {
             <div style={{ maxHeight: 360, overflowY: "auto", padding: 8 }}>
               {query.trim().length < 2 ? (
                 <div style={{ padding: 18, textAlign: "center", color: "var(--ink-muted)", fontSize: 12.5 }}>
-                  Tape au moins 2 caractères pour explorer 13 114 joueurs et 876 équipes.
+                  Saisis au moins 2 caractères pour rechercher.
                 </div>
               ) : (
                 <>
                   {searchRes?.players && searchRes.players.length > 0 && (
                     <>
                       <div style={{ fontSize: 10.5, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-muted)", padding: "6px 10px" }}>
-                        Joueurs — Ouvrir dans Axe 1 (Galaxie 3D)
+                        Joueurs
                       </div>
                       {searchRes.players.map((p) => (
                         <div
@@ -229,7 +206,7 @@ export function Layout({ children }: { children: ReactNode }) {
                   {searchRes?.teams && searchRes.teams.length > 0 && (
                     <>
                       <div style={{ fontSize: 10.5, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-muted)", padding: "8px 10px 6px" }}>
-                        Clubs — Ouvrir dans Axe 3 (Scouting Tactical Fit)
+                        Clubs
                       </div>
                       {searchRes.teams.map((t) => (
                         <div

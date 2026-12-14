@@ -41,11 +41,12 @@ def health_check():
 
 @router.get("/overview")
 def get_overview():
+    winsor = registry.preprocess_pipeline.named_steps["winsorizer"]
     sliders = [
         {
             **s,
-            "min": round(float(registry.feature_p05[s["key"]]), 2),
-            "max": round(float(registry.feature_p95[s["key"]] * 1.15), 2),
+            "min": round(float(winsor.lower_bounds_[registry.feat_index[s["key"]]]), 2),
+            "max": round(float(winsor.upper_bounds_[registry.feat_index[s["key"]]]), 2),
             "median": round(float(registry.feature_medians[s["key"]]), 2),
         }
         for s in SIMULATOR_SLIDER_FEATURES
