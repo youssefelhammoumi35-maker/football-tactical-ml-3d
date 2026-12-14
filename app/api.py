@@ -20,7 +20,7 @@ WEB_DIST_DIR = Path(__file__).resolve().parent / "web"
 
 def create_app() -> FastAPI:
     application = FastAPI(
-        title="TactiScope — Football Tactical Intelligence Platform",
+        title="YYI-Tactical Fit — Football Tactical Intelligence Platform",
         version="3.0.0",
         description=(
             "Backend FastAPI modulaire servant les modèles ML (PCA 7D, GMM K=9, HistGB Temperature Scaling, "

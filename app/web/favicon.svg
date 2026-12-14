@@ -1,7 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#1e3a8a"/>
-  <rect x="12" y="16" width="40" height="32" rx="3" fill="none" stroke="#ffffff" stroke-width="3"/>
-  <line x1="32" y1="16" x2="32" y2="48" stroke="#ffffff" stroke-width="3"/>
-  <circle cx="32" cy="32" r="6" fill="none" stroke="#ffffff" stroke-width="3"/>
-  <circle cx="44" cy="25" r="4" fill="#f59e0b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="shieldBg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0b1836"/>
+    </linearGradient>
+    <linearGradient id="passLine" x1="18" y1="36" x2="46" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <!-- Blason tactique -->
+  <path d="M32 3L55 11.5V31.5C55 45.8 45.2 55.6 32 61C18.8 55.6 9 45.8 9 31.5V11.5L32 3Z" fill="url(#shieldBg)" stroke="#60a5fa" stroke-opacity="0.5" stroke-width="1.8"/>
+  <!-- Lignes de terrain en filigrane -->
+  <line x1="13" y1="26" x2="51" y2="26" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.2"/>
+  <circle cx="32" cy="26" r="7.5" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.2"/>
+  <!-- Réseau tactique & triangle de passes -->
+  <path d="M20 35L32 21L44 16L38 33Z" fill="#10b981" fill-opacity="0.18" stroke="url(#passLine)" stroke-width="1.9" stroke-linejoin="round"/>
+  <line x1="20" y1="35" x2="32" y2="21" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+  <line x1="32" y1="21" x2="44" y2="16" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+  <!-- Nœuds tactiques -->
+  <circle cx="20" cy="35" r="3.2" fill="#60a5fa" stroke="#ffffff" stroke-width="1.3"/>
+  <circle cx="38" cy="33" r="2.8" fill="#34d399" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="32" cy="21" r="3.4" fill="#10b981" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="44" cy="16" r="3.8" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+  <!-- Bandeau discret + monogramme YYI -->
+  <line x1="16" y1="40.5" x2="48" y2="40.5" stroke="#60a5fa" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="32" y="51.5" text-anchor="middle" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.4">YYI</text>
 </svg>

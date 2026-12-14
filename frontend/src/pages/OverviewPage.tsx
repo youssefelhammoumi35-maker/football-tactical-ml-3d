@@ -126,7 +126,7 @@ export function OverviewPage() {
           </div>
           <h3 style={{ fontSize: 16, marginBottom: 4 }}>Profilage des Joueurs</h3>
           <p style={{ fontSize: 12.5, color: "var(--ink-muted)" }}>
-            Simulateur temps réel (GMM + HistGB), Galaxie PCA 3D et comparateur Radar.
+            Simulateur temps réel (GMM + HistGB) et Galaxie PCA 3D des 9 postes.
           </p>
         </div>
 

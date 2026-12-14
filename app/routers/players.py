@@ -78,6 +78,29 @@ def get_player_detail(player_idx: int):
         .tolist()
     )
 
+    key_stat_fields = [
+        ("Expected_npxG_p90", "npxG / 90"),
+        ("Expected_xAG_p90", "xAG / 90"),
+        ("Standard_Sh/90", "Tirs / 90"),
+        ("SCA_SCA_p90", "Création (SCA / 90)"),
+        ("Progression_PrgC_p90", "Conduites prog. / 90"),
+        ("Progression_PrgP_p90", "Passes prog. / 90"),
+        ("Total_Cmp_p90", "Passes réussies / 90"),
+        ("Total_Cmp%", "% Passes réussies"),
+        ("Take-Ons_Att_p90", "Dribbles tentés / 90"),
+        ("Tkl_Mid 3rd_p90", "Tacles médian / 90"),
+        ("Int__p90", "Interceptions / 90"),
+        ("Clr__p90", "Dégagements / 90"),
+    ]
+    stats = [
+        {
+            "key": col,
+            "label": lbl,
+            "value": round(float(r[col]), 2) if (col in r and pd.notna(r[col])) else None,
+        }
+        for col, lbl in key_stat_fields
+    ]
+
     return {
         "idx": player_idx,
         "player": r["Player"],
@@ -109,6 +132,7 @@ def get_player_detail(player_idx: int):
         "pc1": round(float(r["PC1"]), 3),
         "pc2": round(float(r["PC2"]), 3),
         "pc3": round(float(r["PC3"]), 3),
+        "stats": stats,
         "probabilities": registry.player_probabilities(player_idx),
         "radar": registry.player_radar_payload(player_idx),
         "similar_players": registry.nearest_players_pca(registry.x_pca[player_idx], top_k=5, exclude_idx=player_idx),

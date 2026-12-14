@@ -6,11 +6,11 @@ import { PlotlyChart } from "@/components/PlotlyChart";
 import { useTheme } from "@/context/ThemeContext";
 import type { OverviewResponse, PlayerRecord, PredictRoleResponse } from "@/types/api";
 
-type SubTab = "simulator" | "galaxy" | "compare";
+type SubTab = "simulator" | "galaxy";
 
 export function PlayersPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialTab = (searchParams.get("tab") as SubTab) || "simulator";
+  const initialTab: SubTab = searchParams.get("tab") === "galaxy" ? "galaxy" : "simulator";
   const [tab, setTab] = useState<SubTab>(initialTab);
   const urlPlayerIdx = searchParams.get("player") ? Number(searchParams.get("player")) : null;
 
@@ -21,8 +21,8 @@ export function PlayersPage() {
   });
 
   useEffect(() => {
-    const t = searchParams.get("tab") as SubTab | null;
-    if (t && (t === "simulator" || t === "galaxy" || t === "compare")) {
+    const t = searchParams.get("tab");
+    if (t === "simulator" || t === "galaxy") {
       setTab(t);
     }
   }, [searchParams]);
@@ -39,7 +39,7 @@ export function PlayersPage() {
       <div className="page-head">
         <div>
           <h1>Axe 1 — Profilage des Joueurs</h1>
-          <p>Prédiction de poste en temps réel, exploration PCA 3D des 9 rôles GMM et comparaison Radar.</p>
+          <p>Prédiction de poste en temps réel et exploration PCA 3D des 9 rôles GMM.</p>
         </div>
       </div>
 
@@ -50,14 +50,10 @@ export function PlayersPage() {
         <button type="button" className={`tab-btn ${tab === "galaxy" ? "active" : ""}`} onClick={() => changeTab("galaxy")}>
           Galaxie PCA 3D
         </button>
-        <button type="button" className={`tab-btn ${tab === "compare" ? "active" : ""}`} onClick={() => changeTab("compare")}>
-          Comparateur Radar
-        </button>
       </div>
 
       {tab === "simulator" && <SimulatorSubView overview={overview} />}
       {tab === "galaxy" && <GalaxySubView overview={overview} initialPlayerIdx={urlPlayerIdx} />}
-      {tab === "compare" && <CompareSubView />}
     </>
   );
 }
@@ -298,6 +294,13 @@ function GalaxySubView({
       }),
   });
 
+  // Quand on tape une recherche, réinitialiser le clic précédent pour afficher immédiatement le joueur cherché
+  useEffect(() => {
+    if (search.trim().length >= 2) {
+      setSelectedIdx(null);
+    }
+  }, [search]);
+
   const activeIdx = selectedIdx ?? listData?.players[0]?.idx ?? null;
 
   const { data: detail } = useQuery({
@@ -392,10 +395,25 @@ function GalaxySubView({
             <option value="entropy">Par Hybridité</option>
           </select>
         </div>
-        <div className="field" style={{ flex: 1, minWidth: 160 }}>
-          <label>Recherche</label>
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Joueur ou club…" />
+        <div className="field" style={{ flex: 1, minWidth: 190 }}>
+          <label>Rechercher un joueur</label>
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Mbappé, Yamal, Rodri, Hakimi…" />
         </div>
+        {search.trim().length >= 2 && listData && listData.players.length > 1 && (
+          <div className="field" style={{ minWidth: 200 }}>
+            <label>Sélection ({listData.players.length})</label>
+            <select
+              value={activeIdx ?? ""}
+              onChange={(e) => setSelectedIdx(Number(e.target.value))}
+            >
+              {listData.players.slice(0, 20).map((p) => (
+                <option key={p.idx} value={p.idx}>
+                  {p.player} — {p.squad} ({p.season_label})
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
         <label style={{ display: "inline-flex", alignItems: "center", gap: 6, height: 35, padding: "0 8px", fontSize: 12.5, cursor: "pointer" }}>
           <input type="checkbox" checked={onlyHybrids} onChange={(e) => setOnlyHybrids(e.target.checked)} />
           Hybrides
@@ -469,6 +487,35 @@ function GalaxySubView({
                 </div>
               </div>
 
+              {detail.stats && detail.stats.length > 0 && (
+                <div style={{ marginBottom: 14 }}>
+                  <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-muted)", marginBottom: 6 }}>
+                    Statistiques Clés (Per 90)
+                  </div>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 6 }}>
+                    {detail.stats.map((st) => (
+                      <div
+                        key={st.key}
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          padding: "5px 8px",
+                          borderRadius: 6,
+                          background: "var(--bg-subtle)",
+                          fontSize: 11.8,
+                        }}
+                      >
+                        <span style={{ color: "var(--ink-secondary)" }}>{st.label}</span>
+                        <strong className="mono" style={{ color: "var(--ink-primary)" }}>
+                          {st.value !== null ? st.value : "—"}
+                        </strong>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", color: "var(--ink-muted)", marginBottom: 6 }}>
                 Probabilités de Poste (GMM)
               </div>
@@ -507,151 +554,6 @@ function GalaxySubView({
           )}
         </div>
       </div>
-    </>
-  );
-}
-
-/* ── 3. COMPARATEUR RADAR ────────────────────────────────────────────────── */
-function CompareSubView() {
-  const { palette } = useTheme();
-  const [qA, setQA] = useState("Kylian Mbappé");
-  const [qB, setQB] = useState("Lamine Yamal");
-  const [idxA, setIdxA] = useState<number | null>(null);
-  const [idxB, setIdxB] = useState<number | null>(null);
-
-  const { data: listA } = useQuery({
-    queryKey: ["cmp-search", qA],
-    queryFn: () => api.players({ search: qA, limit: 8 }),
-    enabled: qA.trim().length >= 2,
-  });
-  const { data: listB } = useQuery({
-    queryKey: ["cmp-search", qB],
-    queryFn: () => api.players({ search: qB, limit: 8 }),
-    enabled: qB.trim().length >= 2,
-  });
-
-  const resolvedA = idxA ?? listA?.players[0]?.idx ?? null;
-  const resolvedB = idxB ?? listB?.players[0]?.idx ?? null;
-
-  const { data: cmp } = useQuery({
-    queryKey: ["compare", resolvedA, resolvedB],
-    queryFn: () => api.compare(resolvedA!, resolvedB!),
-    enabled: resolvedA !== null && resolvedB !== null,
-  });
-
-  const setPreset = (a: string, b: string) => {
-    setIdxA(null);
-    setIdxB(null);
-    setQA(a);
-    setQB(b);
-  };
-
-  return (
-    <>
-      <div className="toolbar">
-        <div className="field" style={{ flex: 1, minWidth: 210 }}>
-          <label>Joueur A</label>
-          <input value={qA} onChange={(e) => { setQA(e.target.value); setIdxA(null); }} />
-          {listA && listA.players.length > 1 && (
-            <select style={{ marginTop: 4 }} value={resolvedA ?? ""} onChange={(e) => setIdxA(Number(e.target.value))}>
-              {listA.players.map((p) => (
-                <option key={p.idx} value={p.idx}>{p.player} — {p.squad} ({p.season_label})</option>
-              ))}
-            </select>
-          )}
-        </div>
-        <div className="field" style={{ flex: 1, minWidth: 210 }}>
-          <label>Joueur B</label>
-          <input value={qB} onChange={(e) => { setQB(e.target.value); setIdxB(null); }} />
-          {listB && listB.players.length > 1 && (
-            <select style={{ marginTop: 4 }} value={resolvedB ?? ""} onChange={(e) => setIdxB(Number(e.target.value))}>
-              {listB.players.map((p) => (
-                <option key={p.idx} value={p.idx}>{p.player} — {p.squad} ({p.season_label})</option>
-              ))}
-            </select>
-          )}
-        </div>
-        <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-          <button type="button" className="btn btn-ghost" onClick={() => setPreset("Kylian Mbappé", "Lamine Yamal")}>Mbappé / Yamal</button>
-          <button type="button" className="btn btn-ghost" onClick={() => setPreset("Rodri", "Vitinha")}>Rodri / Vitinha</button>
-          <button type="button" className="btn btn-ghost" onClick={() => setPreset("Achraf Hakimi", "Trent Alexander-Arnold")}>Hakimi / TAA</button>
-        </div>
-      </div>
-
-      {cmp && (
-        <div className="grid-2">
-          <div className="card">
-            <div className="card-head"><div className="card-title">Empreinte Radar (Z-Scores)</div></div>
-            <PlotlyChart
-              height={370}
-              data={[
-                {
-                  type: "scatterpolar",
-                  name: `${cmp.player_a.player} (${cmp.player_a.season_label})`,
-                  r: [...cmp.player_a.radar.z_values, cmp.player_a.radar.z_values[0]],
-                  theta: [...cmp.player_a.radar.labels, cmp.player_a.radar.labels[0]],
-                  fill: "toself",
-                  fillcolor: "rgba(30,58,138,0.16)",
-                  line: { color: "#1e3a8a", width: 2.3 },
-                },
-                {
-                  type: "scatterpolar",
-                  name: `${cmp.player_b.player} (${cmp.player_b.season_label})`,
-                  r: [...cmp.player_b.radar.z_values, cmp.player_b.radar.z_values[0]],
-                  theta: [...cmp.player_b.radar.labels, cmp.player_b.radar.labels[0]],
-                  fill: "toself",
-                  fillcolor: "rgba(180,83,9,0.16)",
-                  line: { color: "#b45309", width: 2.3 },
-                },
-              ]}
-              layout={{
-                margin: { t: 28, b: 36, l: 48, r: 48 },
-                legend: { orientation: "h", y: -0.14 },
-                polar: {
-                  bgcolor: "rgba(0,0,0,0)",
-                  radialaxis: { visible: true, range: [-2.2, 3.2], gridcolor: palette.grid },
-                  angularaxis: { gridcolor: palette.grid },
-                },
-              }}
-            />
-          </div>
-
-          <div className="card">
-            <div className="card-head"><div className="card-title">Écarts Statistiques (Per 90)</div></div>
-            <div className="table-wrap">
-              <table className="sci-table">
-                <thead>
-                  <tr>
-                    <th>Variable</th>
-                    <th style={{ textAlign: "right" }}>{cmp.player_a.player}</th>
-                    <th style={{ textAlign: "right" }}>{cmp.player_b.player}</th>
-                    <th style={{ textAlign: "right" }}>ΔZ</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {cmp.deltas.map((d) => (
-                    <tr key={d.label}>
-                      <td>{d.label}</td>
-                      <td className="mono" style={{ textAlign: "right" }}>{d.a_raw}</td>
-                      <td className="mono" style={{ textAlign: "right" }}>{d.b_raw}</td>
-                      <td
-                        className="mono"
-                        style={{
-                          textAlign: "right",
-                          fontWeight: 700,
-                          color: d.diff_z >= 0 ? "var(--academic-blue)" : "var(--amber)",
-                        }}
-                      >
-                        {d.diff_z > 0 ? "+" : ""}{d.diff_z}σ
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }

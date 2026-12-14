@@ -210,6 +210,7 @@ export interface PlayerDetailResponse {
   pc1: number;
   pc2: number;
   pc3: number;
+  stats?: Array<{ key: string; label: string; value: number | null }>;
   probabilities: RoleProbItem[];
   radar: { labels: string[]; keys: string[]; z_values: number[]; raw_values: number[] };
   similar_players: SimilarPlayerItem[];
@@ -246,6 +247,7 @@ export interface PredictRoleResponse {
   pc1: number;
   pc2: number;
   pc3: number;
+  stats?: Array<{ key: string; label: string; value: number | null }>;
   probabilities: RoleProbItem[];
   radar: { labels: string[]; z_values: number[] };
   similar_players: SimilarPlayerItem[];
@@ -296,6 +298,28 @@ export interface TeamTrajectoryResponse {
     verticalite: number;
     pressing_haut: number;
   }>;
+}
+
+export interface TeamDetailResponse {
+  squad: string;
+  comp: string;
+  season: number;
+  season_label: string;
+  n_players: number;
+  style_id: number;
+  style_name: string;
+  style_short: string;
+  style_color: string;
+  style_description: string;
+  possession: number;
+  verticalite: number;
+  pressing_haut: number;
+  possession_100: number;
+  verticalite_100: number;
+  pressing_haut_100: number;
+  stats: Array<{ key: string; label: string; value: number }>;
+  key_players: Array<{ idx: number; player: string; role_short: string; min: number; age: number | null }>;
+  available_seasons: Array<{ season: number; season_label: string; style_short: string }>;
 }
 
 export interface ShapDriver {

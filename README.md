@@ -1,4 +1,4 @@
-# TactiScope v3.0 — Analyse Tactique en Football par Machine Learning
+# YYI-Tactical Fit — Analyse Tactique en Football par Machine Learning
 
 **Projet de TP / Fin de Module — Master SDSI (S1)**  
 **Université Sidi Mohamed Ben Abdellah — Faculté des Sciences et Techniques de Fès (FST Fès)**  
@@ -8,7 +8,7 @@
 
 ## Vue d'ensemble
 
-**TactiScope** est une plateforme académique et analytique de Machine Learning couvrant **9 saisons du Top 5 Européen (`2017-18` → `2025-26`)**, enrichie avec les valorisations historiques **Transfermarkt**.
+**YYI-Tactical Fit** est une plateforme académique et analytique de Machine Learning couvrant **9 saisons du Top 5 Européen (`2017-18` → `2025-26`)**, enrichie avec les valorisations historiques **Transfermarkt**.
 
 - **`13 114` joueurs-saisons** (`11 889` en entraînement sur 8 saisons complètes + `1 225` en inférence hors-échantillon `2025-26`)
 - **`876` équipes-saisons** (`780` en entraînement + `96` clubs `2025-26`)

@@ -3,6 +3,7 @@ import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/api/client";
 import { useTheme } from "@/context/ThemeContext";
+import { BrandLogo } from "@/components/BrandLogo";
 import {
   IconChart,
   IconCube,
@@ -59,16 +60,16 @@ export function Layout({ children }: { children: ReactNode }) {
   }, []);
 
   const k = overview?.kpis;
-  const pageTitle = ROUTE_TITLES[location.pathname] ?? "TactiScope";
+  const pageTitle = ROUTE_TITLES[location.pathname] ?? "YYI-Tactical Fit";
 
   return (
     <div className={`shell ${collapsed ? "collapsed" : ""}`}>
       <aside className="sidebar">
         <div className="brand-bar">
           <div className="brand-id">
-            <div className="brand-crest">TS</div>
+            <BrandLogo size={38} />
             <div className="brand-text">
-              <div className="brand-name">TactiScope</div>
+              <div className="brand-name">YYI-Tactical Fit</div>
               <div className="brand-sub">Football Analytics ML</div>
             </div>
           </div>
@@ -127,7 +128,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <div className="stage">
         <header className="topbar">
           <div className="crumb">
-            <span>TactiScope</span>
+            <span>YYI-Tactical Fit</span>
             <span>/</span>
             <strong>{pageTitle}</strong>
           </div>

@@ -8,6 +8,7 @@ import type {
   PlayersListResponse,
   PredictRoleResponse,
   ScoutingResponse,
+  TeamDetailResponse,
   TeamRecord,
   TeamTrajectoryResponse,
 } from "@/types/api";
@@ -55,6 +56,11 @@ export const api = {
   },
   teamTrajectory: (squad: string) =>
     request<TeamTrajectoryResponse>(`/api/teams/trajectory/${encodeURIComponent(squad)}`),
+  teamDetail: (squad: string, season?: number | string) => {
+    const sp = new URLSearchParams({ squad });
+    if (season && Number(season) > 0) sp.set("season", String(season));
+    return request<TeamDetailResponse>(`/api/teams/detail?${sp.toString()}`);
+  },
   recommend: (params: Record<string, string | number | undefined>) => {
     const sp = new URLSearchParams();
     Object.entries(params).forEach(([k, v]) => {
